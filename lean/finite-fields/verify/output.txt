@@ -1,0 +1,4 @@
+q=3: 9 pairs, 0 mismatches, J=[-2, 0, 2]
+q=9: 81 pairs, 0 mismatches, J=[-2, 0, 2, 4]
+q=27: 729 pairs, 0 mismatches, J=[-2, 0, 2, 4]
+Theorem 2: 819 pairs checked.

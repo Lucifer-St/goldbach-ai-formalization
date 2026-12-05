@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "AI-assisted Lean 4 formalization of Goldbach sub-lemmas: papers, proofs and experiments"
+authors:
+  - family-names: Liu
+    given-names: Xingyun
+version: 1.0.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/Lucifer-St/goldbach-ai-formalization"
+keywords: [Lean 4, formalization, finite fields, Goldbach, large language models, multi-agent]

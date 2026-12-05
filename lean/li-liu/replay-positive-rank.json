@@ -1,0 +1,107 @@
+[
+  {
+    "name": "ControlledLine",
+    "sha256": "7d61fed71b0fdf2d8fcd11e39f17d81ffe0dabc0a34a7844f1922208af47d31f",
+    "exit": 0,
+    "seconds": 4.56,
+    "output": "replaying ControlledLine"
+  },
+  {
+    "name": "FullSpaceBudget",
+    "sha256": "c62e1b781a9e60686f6d02241f547a68db60ce573b4a6777a53ba2faaf7427e7",
+    "exit": 0,
+    "seconds": 3.3,
+    "output": "replaying FullSpaceBudget"
+  },
+  {
+    "name": "SquareRootRank",
+    "sha256": "dda8425e310e54d41a03bd86d7c610e51cfc51c79b0b553252a062399f624d42",
+    "exit": 0,
+    "seconds": 3.19,
+    "output": "replaying SquareRootRank"
+  },
+  {
+    "name": "ProperPowerBudget",
+    "sha256": "22ac319ef93e4e75eef03f6f3c6bf941cd4badb5670b5a94014e69c074927b15",
+    "exit": 0,
+    "seconds": 3.16,
+    "output": "replaying ProperPowerBudget"
+  },
+  {
+    "name": "SignedTailBridge",
+    "sha256": "ef57097bda46d6e2fdfa61fd5e680622ff887fd582edf91f520077871de2da55",
+    "exit": 0,
+    "seconds": 3.06,
+    "output": "replaying SignedTailBridge"
+  },
+  {
+    "name": "SignedTailGeometry",
+    "sha256": "9bd011c34d5444c3ad9f04333ffc9a2d35883349e0276bf55c002e04df2a57be",
+    "exit": 0,
+    "seconds": 3.06,
+    "output": "replaying SignedTailGeometry"
+  },
+  {
+    "name": "LowRankDirection",
+    "sha256": "88c61b8f80319b34773f575416adc19e66478cbc42904c4c40d8962d8a9ccae3",
+    "exit": 0,
+    "seconds": 3.34,
+    "output": "replaying LowRankDirection"
+  },
+  {
+    "name": "SignedBinBranch",
+    "sha256": "11a84ea80e472d6e4eadb2dccb7ddf142d861172055f4a7248b36943b9ca4176",
+    "exit": 0,
+    "seconds": 3.16,
+    "output": "replaying SignedBinBranch"
+  },
+  {
+    "name": "SignedBinFacts",
+    "sha256": "16813bca4f3e53ffdc8dd506b494ce5c7c42dce317467d5c370b34a3193b08bb",
+    "exit": 0,
+    "seconds": 3.08,
+    "output": "replaying SignedBinFacts"
+  },
+  {
+    "name": "SignedBinWitness",
+    "sha256": "707467bc0872da1145e5fdbeaebf673801dd9c4c077dd73151d44c6b7b56c6fe",
+    "exit": 0,
+    "seconds": 3.08,
+    "output": "replaying SignedBinWitness"
+  },
+  {
+    "name": "AnalyticBumpBudget",
+    "sha256": "219e318d28fe343bcbb23a6f1f93fe616ff10ecec6301bc17adc4cae9e2b1461",
+    "exit": 0,
+    "seconds": 3.16,
+    "output": "replaying AnalyticBumpBudget"
+  },
+  {
+    "name": "ClipStability",
+    "sha256": "85ded5fa8c81db43d03d5785db2fc9ab5ec5d8f59fc5e06bdbe4d25995fcf388",
+    "exit": 0,
+    "seconds": 3.28,
+    "output": "replaying ClipStability"
+  },
+  {
+    "name": "FrozenSignedTail",
+    "sha256": "697346468aad3ee59952807abf78e649622d2cf524cdda6f07f341d2dccefb01",
+    "exit": 0,
+    "seconds": 3.25,
+    "output": "replaying FrozenSignedTail"
+  },
+  {
+    "name": "FrozenSignedHard",
+    "sha256": "425a1a4db24ba4d087e0de3aa3b9b5f3eaf5da67b8d948d193ed4896c0d039bb",
+    "exit": 0,
+    "seconds": 4.11,
+    "output": "replaying FrozenSignedHard"
+  },
+  {
+    "name": "UniformConstants",
+    "sha256": "9753b7e48ddd5c02d5e2e9ed1d4b191f66e990923ac3b33de1fca8f8ce5e82a3",
+    "exit": 0,
+    "seconds": 3.16,
+    "output": "replaying UniformConstants"
+  }
+]

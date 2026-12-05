@@ -1,0 +1,149 @@
+[
+  {
+    "module": "MovingError",
+    "source_sha256": "ce1979d8e7290ff25c74988a67356f074e3025769fecbf65c2f807543b5ba2cd",
+    "code": 0,
+    "seconds": 6.08,
+    "log": "replaying MovingError"
+  },
+  {
+    "module": "ShiftedBessel",
+    "source_sha256": "dec6ea02379c12b849823facd889e62081a17c2ee0ec596eb596e995a9b7fd0e",
+    "code": 0,
+    "seconds": 6.33,
+    "log": "replaying ShiftedBessel"
+  },
+  {
+    "module": "ProductPhase",
+    "source_sha256": "85f805c8b5c04686ca549b4f2b101b2c7e2caf533218f182fa0d9cd87762e3ca",
+    "code": 0,
+    "seconds": 6.28,
+    "log": "replaying ProductPhase"
+  },
+  {
+    "module": "ActualShiftedEnergy",
+    "source_sha256": "d9e17e4c935999a63a18793b12ac7ab79b8115574de0a6768f0554340572c0be",
+    "code": 0,
+    "seconds": 111.5,
+    "log": "replaying ActualShiftedEnergy"
+  },
+  {
+    "module": "SingularMatch",
+    "source_sha256": "e6ed9b9da8126ee6f87f036335c222f8a79fcf4a9de5102d899f9795ab643650",
+    "code": 0,
+    "seconds": 21.56,
+    "log": "replaying SingularMatch"
+  },
+  {
+    "module": "ModelSingular",
+    "source_sha256": "2062399ef5701bbcc2e50b19130a27e3826d7cd0e5274c4405783d63d2baa983",
+    "code": 0,
+    "seconds": 6.75,
+    "log": "replaying ModelSingular"
+  },
+  {
+    "module": "ArithmeticPrefixes",
+    "source_sha256": "745ff81222faf1a8f63a283e19b8df3eb0c58b7a7f31adcdfc316b904e056293",
+    "code": 0,
+    "seconds": 6.75,
+    "log": "replaying ArithmeticPrefixes"
+  },
+  {
+    "module": "PointwiseCentering",
+    "source_sha256": "fc385c8646e0d373441ef93bc204f5d248737e4d4c1f9f7c9b2cf8663011710b",
+    "code": 0,
+    "seconds": 6.88,
+    "log": "replaying PointwiseCentering"
+  },
+  {
+    "module": "FrozenWindow",
+    "source_sha256": "5dcef734bf2db24aa20294554140958e7d34b9bc1b0cefb7a653a7ef1b47cc16",
+    "code": 0,
+    "seconds": 6.67,
+    "log": "replaying FrozenWindow"
+  },
+  {
+    "module": "FrozenCenter",
+    "source_sha256": "52bfdc981f071a162a950193e0ef3462b67b6f0b0f5dc2eee1b47d60f9e44f73",
+    "code": 0,
+    "seconds": 6.69,
+    "log": "replaying FrozenCenter"
+  },
+  {
+    "module": "SampledWindow",
+    "source_sha256": "5f03764560099c4621f68de3c62a3e9f17bb9980789b5f03982c5e1b888a27a5",
+    "code": 0,
+    "seconds": 6.86,
+    "log": "replaying SampledWindow"
+  },
+  {
+    "module": "CovarianceBudget",
+    "source_sha256": "f999c61593b54ea69e8dbd7d8133c040cb71e9b95864986d0cfe60ba481d3a8a",
+    "code": 0,
+    "seconds": 8.02,
+    "log": "replaying CovarianceBudget"
+  },
+  {
+    "module": "UniformGate",
+    "source_sha256": "45cf0609f3c5bb245467559bf5f2267a61cf5b8917ab4c91f8c6c84ad9db2922",
+    "code": 0,
+    "seconds": 5.14,
+    "log": "replaying UniformGate"
+  },
+  {
+    "module": "FrontierModel.Barrier2",
+    "source_sha256": "d9f65dcc3a8cad26bd1ee0b060a6b9b7d793d449fdb0c39f1862029f6ed3ae20",
+    "code": 0,
+    "seconds": 6.66,
+    "log": "replaying FrontierModel.Barrier2"
+  },
+  {
+    "module": "Dilution",
+    "source_sha256": "f84b85143ad091d2bc88cd21e51dfd495489fd03e11188aa6ec5a4ae608ff8c8",
+    "code": 0,
+    "seconds": 6.8,
+    "log": "replaying Dilution"
+  },
+  {
+    "module": "FrontierModel.Fourier",
+    "source_sha256": "9d51191b32ab4c16f0c100f0acbd5014fbdcfd0769214484e22d29bef78594f5",
+    "code": 0,
+    "seconds": 6.58,
+    "log": "replaying FrontierModel.Fourier"
+  },
+  {
+    "module": "FiniteResidual",
+    "source_sha256": "19977bcc87d3c4e8ef7d187861b529526f154b74206e73e033ed29a7e68aae65",
+    "code": 0,
+    "seconds": 6.77,
+    "log": "replaying FiniteResidual"
+  },
+  {
+    "module": "PrimeConsequence",
+    "source_sha256": "ac38b885860d758878dfdddc5b13ba2eb5591cbfa2dc6271bab9c096df224f1a",
+    "code": 0,
+    "seconds": 6.59,
+    "log": "replaying PrimeConsequence"
+  },
+  {
+    "module": "UniformCovariance",
+    "source_sha256": "fb3b1431816941df514735c869d1e8a2821e96489e396938e934d5dd966ebacd",
+    "code": 0,
+    "seconds": 6.8,
+    "log": "replaying UniformCovariance"
+  },
+  {
+    "module": "SignedTailOutcome",
+    "source_sha256": "c2d2c63e02fb55702beb56186399c4cf7de5d6aaed6748102981d859ecf52ca9",
+    "code": 0,
+    "seconds": 6.59,
+    "log": "replaying SignedTailOutcome"
+  },
+  {
+    "module": "OfficialInput",
+    "source_sha256": "985320bfdaf467748744de93b01b871572286335f349fb1a8e1331f1c1982caa",
+    "code": 0,
+    "seconds": 7.14,
+    "log": "replaying OfficialInput"
+  }
+]

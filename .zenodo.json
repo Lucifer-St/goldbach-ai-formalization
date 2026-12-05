@@ -1,0 +1,9 @@
+{
+  "title": "AI-assisted Lean 4 formalization of Goldbach sub-lemmas: papers, proofs and experiments",
+  "upload_type": "software",
+  "creators": [{"name": "Liu, Xingyun"}],
+  "description": "Lean 4 sources, verification scripts, replay manifests and the two accompanying preprints from an eight-day study of a human-directed LLM multi-agent team on the public goldbach-proofs formalization project. Includes two officially accepted finite-field proofs, Li-Liu signed-tail obstruction modules, a kernel checkpoint experiment and platform tooling. The Goldbach conjecture itself remains open.",
+  "license": "Apache-2.0",
+  "keywords": ["Lean 4", "formalization", "finite fields", "Goldbach", "large language models", "multi-agent"],
+  "related_identifiers": [{"identifier": "https://github.com/CGandGameEngineLearner/goldbach-proofs", "relation": "isSupplementTo", "scheme": "url"}]
+}

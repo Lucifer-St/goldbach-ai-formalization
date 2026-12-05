@@ -1,0 +1,606 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks%
+  \do\/\do\-\do\_\do\.\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9%
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m%
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\charF}{\operatorname{char}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Quadratic--Cubic Irreducible Slices over Finite Fields]{Simultaneous Irreducibility of Quadratic--Cubic Slices over Finite Fields, with a Lean~4 Formalization}
+
+\author{Xingyun Liu}
+\thanks{The author contributes to the \texttt{goldbach-proofs} platform under the handle \texttt{@lucifer-st} (display name \texttt{Lucifer-St}); all submissions, runs, and main-repository commits attributed to that handle in this paper are the author's. %
+Machine-checked Lean~4 proofs were accepted into the public repository \url{https://github.com/CGandGameEngineLearner/goldbach-proofs} under commits \texttt{8ea48bcb} and \texttt{5abad632}.}
+
+\date{December 5, 2026}
+
+\subjclass[2020]{Primary 11T06; Secondary 11T24, 11P32, 68V20}
+\keywords{Finite fields, irreducible polynomials, function-field Goldbach problem, character sums, Artin--Schreier theory, Lean~4, Mathlib}
+
+\begin{document}
+
+\begin{abstract}
+Over a finite field $F$ of characteristic~$3$ and order $q$, let $R(c,d)$ count the monic irreducible quadratics $g$ for which $X^3+X^2+cX+d-g$ is also irreducible. We derive the exact identity
+\[
+  12R(c,d)=2(q-1)^2+K+qJ.
+\]
+Here $e^3=c^2-d$, $K$ is a ternary Kloosterman-type sum, and $J$ is a sum of trace weights over the square roots of $e-c$. The change of variables $z=t+u$ isolates the term $qJ$.
+For the separate target $X^3+1$, we prove that fixing the linear coefficient of $g$ at $a=-1$ in characteristic~$3$ gives no representations: the quadratic and cubic discriminants coincide, while their irreducibility requires opposite quadratic characters.
+On regular slices over odd-order fields, the machine-checked proof gives a count of $q/6+O(\sqrt q)$ using a Stepanov bound. Both statements were posed by the public \texttt{goldbach-proofs} project. We give Lean~4 proofs of both and an independent finite-field check of the exact identity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Additive problems for irreducible polynomials over finite fields are a standard function-field counterpart to additive prime number theory.
+A polynomial analogue of the binary Goldbach problem asks how many ways a target polynomial $H \in F[X]$ can be written as a sum of two irreducible polynomials of prescribed degrees.
+When $\deg H = 3$ and one summand is a monic quadratic $g(X) = X^2 + aX + b$, the complementary summand $H(X) - g(X)$ is again a monic cubic. The problem then reduces to counting pairs $(a,b) \in F^2$, or values $b \in F$ along a slice with $a \in F$ fixed, for which both $g$ and $H - g$ are irreducible.
+
+In this paper we prove two counting results for such quadratic--cubic pairs and describe their formalization in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}.
+Both problem statements came as frozen targets from the public crowdsourced formalization project \texttt{goldbach-proofs}:\footnote{\url{https://github.com/CGandGameEngineLearner/goldbach-proofs} (accessed December 2026).}
+\begin{itemize}
+  \item \texttt{L-goldbach-blue-\allowbreak cubic-quadratic-\allowbreak goldbach-slices} (Theorem~\ref{thm:slices}), asking for a uniform $O(\sqrt{q})$ error bound around $q/6$ on regular slices of $H(X) = X^3 + 1$ over any finite field of odd order, together with exact vanishing on the exceptional characteristic-$3$ slice $a = -1$;
+  \item \texttt{L-goldbach-blue-\allowbreak char3-cubic-\allowbreak goldbach-secondary-term} (Theorem~\ref{thm:char3}), asking for an exact formula for $12 R(c,d)$ over any finite field of characteristic~$3$ for $H(X) = X^3 + X^2 + cX + d$.
+\end{itemize}
+The public project supplied both statements. Our proofs and verification artifacts are as follows.
+\begin{enumerate}
+  \item For Theorem~\ref{thm:char3}, we express cubic irreducibility as an absolute-trace condition. A change of variables separates the contribution from $t^2=e-c$ and evaluates the double sum exactly.
+  \item For Theorem~\ref{thm:slices}, comparing the two discriminants gives exact vanishing on the exceptional slice. On regular slices the Lean proof applies an upstream Stepanov lemma to bound four character sums; the coefficient $69$ records the bound obtained along that formalization route.
+  \item Both proofs pass the Lean~4.36.0 kernel. The exact identity uses only Mathlib, and a separate script checks it by direct enumeration over $\F_3$, $\F_9$, and $\F_{27}$ (Section~\ref{sec:numeric}).
+\end{enumerate}
+
+Sections~\ref{sec:thm1} and~\ref{sec:thm2} state Theorems~\ref{thm:slices} and~\ref{thm:char3} as they appear in the frozen Lean declarations, and Section~\ref{sec:proofs} gives the proofs.
+Sections~\ref{sec:lean} and~\ref{sec:numeric} describe the Lean~4 formalizations, verification receipts, and finite-field check over $\F_3$, $\F_9$, and $\F_{27}$.
+Section~\ref{sec:related} places the exact identity alongside earlier counts and compares the regular-slice bound with the classical Weil estimate.
+
+\section{Theorem 1: Quadratic--Cubic Slices in Odd Characteristic}\label{sec:thm1}
+
+Let $F$ be a finite field of odd cardinality $q = |F|$, which is equivalent to $2 \neq 0$ in $F$.
+For any $a, b \in F$, set
+\begin{align*}
+  g_{a,b}(X) &:= X^2 + aX + b \in F[X], \\
+  h_{a,b}(X) &:= X^3 + 1 - g_{a,b}(X) = X^3 - X^2 - aX + (1 - b) \in F[X].
+\end{align*}
+For each fixed linear coefficient $a \in F$, define the slice count
+\[
+  N_a(F) := \#\bigl\{b \in F : g_{a,b} \text{ is irreducible in } F[X]
+  \text{ and } h_{a,b} \text{ is irreducible in } F[X]\bigr\}.
+\]
+
+\begin{theorem}[Quadratic--cubic slice count; \texttt{Conjectures.\allowbreak Goldbach.\allowbreak BlueCubic\allowbreak Quadratic\allowbreak GoldbachSlices}]\label{thm:slices}
+There exists an absolute constant $C > 0$ (explicitly, $C = 69$) such that for every finite field $F$ with $2 \neq 0$ in $F$ and every $a \in F$, writing $q = |F|$:
+\begin{enumerate}
+  \item \textup{(Regular slices)} If either $\charF(F) \neq 3$ and $3a + 1 \neq 0$, or $\charF(F) = 3$ and $a \neq -1$, then
+  \[
+    \left| N_a(F) - \frac{q}{6} \right| \le 69\sqrt{q}.
+  \]
+  \item \textup{(Exceptional characteristic-$3$ slice)} If $\charF(F) = 3$ and $a = -1$, then
+  \[
+    N_{-1}(F) = 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Omitted degenerate slice in characteristic $\neq 3$]\label{rem:degenerate-slice}
+When $\charF(F) \neq 3$ and $3a + 1 = 0$ (that is, $a = -1/3$), Theorem~\ref{thm:slices} makes no claim, matching the frozen platform statement.
+Viewed as a quadratic in $b$, the cubic discriminant $\Delta_3(a,b)$ has $b$-discriminant $16(3a+1)^3$ (Lemma~\ref{lem:disc-identity}). At $3a + 1 = 0$ this vanishes, so $\Delta_3(a,b)$ becomes a constant multiple of a square in $F[b]$ and the corresponding quadratic character sum collapses.
+\end{remark}
+
+\begin{remark}[Constant $69$]
+We do not claim that the constant $69$ is optimal; Section~\ref{sec:related} records a stronger bound obtained on paper from Weil's estimate.
+Our proof gives $|N_a(F) - q/6| \le 60\sqrt{q} + 9 \le 69\sqrt{q}$ from a $72\sqrt{q}$ bound on each of four character sums of degree at most~$3$ (via a degree-tripling adapter to an existing Stepanov-method lemma) and a ramified-locus error of at most~$54$.
+Using the sharp Weil bound $(\deg f - 1)\sqrt{q}$ would lower the leading constant, at the cost of a heavier formalization dependency.
+\end{remark}
+
+\section{Theorem 2: Exact Secondary Term in Characteristic Three}\label{sec:thm2}
+
+Now let $F$ be a finite field of characteristic~$3$ with cardinality $q = |F| = 3^m$, where $m = \log_3 q = \lfloor \log_3 q \rfloor \ge 1$.
+Recall that the absolute trace $\Tr_{F/\F_3} : F \to \F_3$ is given by $\Tr_{F/\F_3}(z) = \sum_{j=0}^{m-1} z^{3^j}$.
+Define $r : F \to \Z$ by
+\[
+  r(z) := \begin{cases}
+    2 & \text{if } \sum_{j=0}^{m-1} z^{3^j} = 0, \\
+    -1 & \text{otherwise.}
+  \end{cases}
+\]
+For $c, d \in F$, set $H_{c,d}(X) := X^3 + X^2 + cX + d \in F[X]$, and let
+\begin{multline*}
+  R(c,d) := \#\bigl\{(a,b) \in F \times F : g_{a,b} \text{ is irreducible in } F[X] \\
+  \text{and } H_{c,d} - g_{a,b} \text{ is irreducible in } F[X]\bigr\},
+\end{multline*}
+where again $g_{a,b}(X) = X^2 + aX + b$.
+
+\begin{theorem}[Exact characteristic-$3$ count; \texttt{Conjectures.\allowbreak Goldbach.\allowbreak BlueChar3\allowbreak CubicGoldbach\allowbreak SecondaryTerm}]\label{thm:char3}
+Let $F$ be a finite field of characteristic~$3$ with $q = |F|$, and let $c, d, e \in F$ satisfy $e^3 = c^2 - d$.
+Set $v := e - c$, and define
+\[
+  K := \sum_{u \in F^\times} r\!\left(u + \frac{v}{u}\right), \qquad
+  J := \sum_{\substack{y \in F \\ y^2 = v}} r(y).
+\]
+Then the exact identity
+\[
+  12 R(c,d) = 2(q - 1)^2 + K + qJ
+\]
+holds in $\Z$.
+\end{theorem}
+
+\begin{remark}[Universality and interpretation of the secondary term]
+Since the Frobenius map $e \mapsto e^3$ is an automorphism of $F$ in characteristic~$3$, every pair $(c,d) \in F^2$ has a unique $e \in F$ with $e^3 = c^2 - d$. Theorem~\ref{thm:char3} therefore applies to all monic cubics $X^3 + X^2 + cX + d$ over $\F_{3^m}$.
+Dividing by~$12$ gives the main term $\frac{1}{6}(q-1)^2$ and an exact $O(q)$ secondary term $\frac{q}{12} J$ with $J \in \{-2, 0, 2, 4\}$. Indeed, if $v = 0$ then $y = 0$ is the unique root and $J = r(0) = 2$; if $v \in (F^\times)^2$ then the two roots $\pm y$ satisfy $\Tr(-y) = -\Tr(y)$, so either both have zero trace ($J = 4$) or both have nonzero trace ($J = -2$); if $v \notin F^{\square}$ the sum is empty ($J = 0$). %
+For $H_{0,1}(X) = X^3 + X^2 + 1$ ($c=0, d=1$), we have $e^3 = -1$, so $e = -1$ and $v = -1$.
+The proof of Theorem~\ref{thm:char3} is elementary and exact: it uses neither Weil nor Stepanov bounds and imports only Mathlib.
+\end{remark}
+
+\section{Proofs of Theorems~\ref{thm:slices} and~\ref{thm:char3}}\label{sec:proofs}
+
+Throughout this section, for a finite field $F$ with $2 \neq 0$, we denote by $\chi : F \to \{-1, 0, 1\} \subset \Z$ the quadratic character of $F$, defined by $\chi(0) = 0$, $\chi(t) = 1$ if $t \in (F^\times)^2$, and $\chi(t) = -1$ if $t \in F \setminus F^{\square}$, where $F^{\square} := \{s^2 : s \in F\}$.
+We also write $\chi(t)$ for its cast into $\R$ when convenient.
+
+\subsection{Proof of Theorem~\ref{thm:slices}}\label{subsec:proof1}
+
+We first record the quadratic and cubic irreducibility criteria over an arbitrary finite field $F$ of odd order.
+
+\begin{lemma}[Quadratic root count and irreducibility]\label{lem:quad-irred}
+Let $F$ be a finite field with $2 \neq 0$, and let $u, v \in F$.
+Then
+\[
+  \#\{x \in F : x^2 + ux + v = 0\} = \chi(u^2 - 4v) + 1.
+\]
+Consequently, $X^2 + uX + v \in F[X]$ is irreducible if and only if $u^2 - 4v \notin F^{\square}$, equivalently $\chi(u^2 - 4v) = -1$.
+\end{lemma}
+
+\begin{proof}
+Completing the square gives a bijection $x \mapsto 2x + u$ (with inverse $y \mapsto (y - u)/2$) between $\{x \in F : x^2 + ux + v = 0\}$ and $\{y \in F : y^2 = u^2 - 4v\}$.
+The latter set has cardinality $\chi(u^2 - 4v) + 1$.
+Since a degree-$2$ polynomial over a field is irreducible if and only if it has no roots in $F$, irreducibility is equivalent to $\chi(u^2 - 4v) = -1$, i.e., $u^2 - 4v \notin F^{\square}$.
+\end{proof}
+
+\begin{lemma}[Discriminant of an irreducible cubic over a finite field]\label{lem:square-discr}
+Let $F$ be a finite field, and let $P(X) = X^3 + uX^2 + vX + w \in F[X]$ be an irreducible monic cubic with discriminant $\disc(P) \neq 0$.
+Then $\disc(P) \in F^{\square}$.
+\end{lemma}
+
+\begin{proof}
+Let $K = F[X]/(P)$ be the degree-$3$ extension generated by a root of $P$.
+Because $F$ is finite, every finite extension $K/F$ is normal, so $P$ splits completely in $K[X]$ as $(X - x)(X - y)(X - z)$ for some $x, y, z \in K$.
+Writing $\delta := (x-y)(x-z)(y-z) \in K$, we have $\disc(P) = \delta^2$ in $K$.
+Taking the field norm $N_{K/F} : K \to F$ and using $[K : F] = 3$ yields
+\[
+  \disc(P)^3 = N_{K/F}(\disc(P)) = N_{K/F}(\delta^2) = N_{K/F}(\delta)^2.
+\]
+Since $\disc(P) \neq 0$, we obtain $\disc(P) = \bigl(N_{K/F}(\delta) / \disc(P)\bigr)^2 \in F^{\square}$.
+\end{proof}
+
+\begin{lemma}[Cubic irreducibility indicator]\label{lem:cubic-indicator}
+Let $F$ be a finite field with $2 \neq 0$, and let $P(X) = X^3 + uX^2 + vX + w \in F[X]$ satisfy $\disc(P) \neq 0$.
+Then
+\[
+  3 \cdot \1_{\mathrm{irred}}(P) = 2 + \chi(\disc(P)) - \#\{x \in F : P(x) = 0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $P$ is irreducible, then $P$ has no roots in $F$, and Lemma~\ref{lem:square-discr} together with $\disc(P) \neq 0$ implies $\chi(\disc(P)) = 1$, so both sides equal~$3$.
+Otherwise, since $\deg P = 3$, $P$ has a root $t \in F$.
+Factor $P(X) = (X - t) Q(X)$ with $Q(X) = X^2 + BX + C$, where $B = u + t$ and $C = v + ut + t^2$.
+A direct polynomial identity gives $\disc(P) = (B^2 - 4C)\, Q(t)^2$.
+Because $\disc(P) \neq 0$, we have $Q(t) \neq 0$, so $t$ is not a root of $Q$ and $\chi(\disc(P)) = \chi(B^2 - 4C) \chi(Q(t))^2 = \chi(B^2 - 4C)$.
+By Lemma~\ref{lem:quad-irred},
+\begin{align*}
+  \#\{x \in F : P(x) = 0\}
+  &= 1 + \#\{x \in F : Q(x) = 0\} \\
+  &= 1 + \bigl(\chi(B^2 - 4C) + 1\bigr) = 2 + \chi(\disc(P)),
+\end{align*}
+so both sides equal~$0$.
+\end{proof}
+
+We now specialize to $g_{a,b}(X) = X^2 + aX + b$ and $h_{a,b}(X) = X^3 - X^2 - aX + (1-b)$.
+Define polynomials in $F[Y]$ (where $Y$ represents the slice parameter $b$):
+\begin{align*}
+  L_a(Y) &:= a^2 - 4Y, \\
+  \Delta_a(Y) &:= -27Y^2 + (50 - 18a)Y + (a^2 + 4a^3 + 18a - 23), \\
+  f_a(X) &:= X^3 - X^2 - aX + 1.
+\end{align*}
+By direct expansion, $L_a(b) = \disc(g_{a,b})$, $\Delta_a(b) = \disc(h_{a,b})$, and $h_{a,b}(x) = 0 \iff f_a(x) = b$.
+
+\begin{lemma}[Discriminant algebra and geometric non-squareness]\label{lem:disc-identity}
+Over any field $K$ with $2 \neq 0$:
+\begin{enumerate}
+  \item $(50 - 18a)^2 - 4(-27)(a^2 + 4a^3 + 18a - 23) = 16(3a+1)^3$.
+  \item If $\charF(K) = 3$, then $L_a(Y) = a^2 - Y$ and $\Delta_a(Y) = (a^2 + a^3 + 1) - Y$; in particular, $\Delta_{-1}(Y) = L_{-1}(Y)$.
+  \item Let $E$ be any extension field of $K$ (in particular $E = \overline{F}$). Assume either ($\charF(K) \neq 3$ and $3a + 1 \neq 0$) or ($\charF(K) = 3$ and $a \neq -1$). Then none of the four polynomials
+  \[
+    L_a(Y), \qquad \Delta_a(Y), \qquad L_a(Y)\Delta_a(Y), \qquad L_a(f_a(X))
+  \]
+  is a square in $E[Y]$ (resp.\ $E[X]$), and each has degree between $1$ and $3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(1) and~(2) are direct ring identities.
+For part~(3), note that $3a + 1 \neq 0$ holds in both regular cases (in characteristic~$3$, $3a + 1 = 1 \neq 0$).
+Over $E$, a polynomial of odd degree cannot be a square, and a quadratic $AY^2 + BY + D$ with $B^2 - 4AD \neq 0$ cannot be a square (if $AY^2 + BY + D = (uY + v)^2$, then $B^2 - 4AD = (2uv)^2 - 4u^2 v^2 = 0$).
+Checking each of the four polynomials:
+\begin{itemize}
+  \item $L_a(Y) = a^2 - 4Y$ has degree~$1$ (odd).
+  \item $\Delta_a(Y)$ has discriminant $16(3a+1)^3 \neq 0$ by~(1) (and degree~$2$ if $\charF(K) \neq 3$, or degree~$1$ if $\charF(K) = 3$), hence is not a square in $E[Y]$.
+  \item If $\charF(K) \neq 3$, then $\deg(L_a \Delta_a) = 1 + 2 = 3$ (odd). If $\charF(K) = 3$ and $a \neq -1$, part~(2) gives $L_a(Y)\Delta_a(Y) = (a^2 - Y)(a^2 + a^3 + 1 - Y)$, a monic quadratic whose discriminant is $(a^3 + 1)^2 = (a + 1)^6 \neq 0$.
+  \item $L_a(f_a(X)) = a^2 - 4(X^3 - X^2 - aX + 1)$ has leading term $-4X^3$, hence degree~$3$ (odd). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slices}(2)]
+Suppose $\charF(F) = 3$ and $a = -1$, and assume toward a contradiction that some $b \in F$ makes both $g_{-1,b}$ and $h_{-1,b}$ irreducible.
+By Lemma~\ref{lem:quad-irred}, $L_{-1}(b) \notin F^{\square}$, which in particular implies $L_{-1}(b) \neq 0$.
+By Lemma~\ref{lem:disc-identity}(2), $\disc(h_{-1,b}) = \Delta_{-1}(b) = L_{-1}(b) \neq 0$.
+Applying Lemma~\ref{lem:square-discr} to the irreducible cubic $h_{-1,b}$ forces $\Delta_{-1}(b) \in F^{\square}$, contradicting $L_{-1}(b) \notin F^{\square}$.
+Hence $N_{-1}(F) = 0$.
+\end{proof}
+
+To prove part~(1) of Theorem~\ref{thm:slices}, we combine the two indicators and apply a uniform character-sum bound.
+
+\begin{lemma}[Uniform Stepanov character-sum bound]\label{lem:char-sum}
+Let $F$ be a finite field of odd cardinality $q$, and let $f \in F[X]$ satisfy $1 \le \deg f \le 3$ such that $f$ is not a square in $\overline{F}[X]$.
+Then
+\[
+  \left|\sum_{x \in F} \chi(f(x))\right| \le 72\sqrt{q}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $q \le 54$, the triangle inequality gives $|\sum_{x \in F} \chi(f(x))| \le q \le 54 \le 72\sqrt{q}$.
+Assume now $q > 54$.
+Since $\deg f \le 3 < q$ and $f \neq 0$, there exists $a_0 \in F$ with $f(a_0) \neq 0$.
+Set $g(X) := f(X + a_0)^3 \in F[X]$.
+Then $g(0) = f(a_0)^3 \neq 0$, $3 \le \deg g = 3\deg f \le 9$, and $g$ is not a square in $\overline{F}[X]$ (if $f(X+a_0)^3 = w^2$ in $\overline{F}[X]$, dividing by $f(X+a_0)^2$ would force $f(X+a_0)$, and hence $f(X)$, to be a square in $\overline{F}[X]$).
+Moreover, since $\chi(t)^3 = \chi(t)$ for every $t \in F$, shifting $x \mapsto x + a_0$ yields
+\[
+  \sum_{x \in F} \chi(f(x)) = \sum_{x \in F} \chi(f(x + a_0)) = \sum_{x \in F} \chi(g(x)).
+\]
+Applying the upstream Stepanov bound (\texttt{stepanov\_\allowbreak quadraticChar\_\allowbreak sum\_\allowbreak bound\_\allowbreak of\_\allowbreak eval\_\allowbreak zero\_\allowbreak ne} in \texttt{Conjectures.\allowbreak Goldbach.\allowbreak FareyHyperbola\allowbreak Rectangles}) to $g$ gives
+\[
+  \left|\sum_{x \in F} \chi(g(x))\right| \le 4 (\deg g) \lceil\sqrt{q}\rceil \le 36(\sqrt{q} + 1) \le 72\sqrt{q},
+\]
+since $\sqrt{q} \ge 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slices}(1)]
+Assume the regularity hypothesis: either ($\charF(F) \neq 3$ and $3a + 1 \neq 0$) or ($\charF(F) = 3$ and $a \neq -1$).
+Write $u(b) := \chi(L_a(b))$, $v(b) := \chi(\Delta_a(b))$, $R_a(b) := \#\{x \in F : f_a(x) = b\}$, and $z(b) := \1_{\mathrm{good}}(a,b) \in \{0,1\}$, so that $\sum_{b \in F} z(b) = N_a(F)$.
+Set
+\[
+  e(b) := 6 z(b) - (1 - u(b))\bigl(2 + v(b) - R_a(b)\bigr).
+\]
+Let $B := \{b \in F : L_a(b)\Delta_a(b) = 0\}$.
+By Lemma~\ref{lem:disc-identity}(3), $L_a \Delta_a$ is nonzero of degree at most~$3$, so $|B| \le 3$.
+For any $b \notin B$, both $L_a(b) \neq 0$ and $\Delta_a(b) \neq 0$:
+\begin{itemize}
+  \item If $u(b) = 1$, then $g_{a,b}$ is reducible by Lemma~\ref{lem:quad-irred}, so $z(b) = 0$ and $1 - u(b) = 0$, giving $e(b) = 0$.
+  \item If $u(b) = -1$, then $g_{a,b}$ is irreducible, so $z(b) = \1_{\mathrm{irred}}(h_{a,b})$, and Lemma~\ref{lem:cubic-indicator} yields $3 z(b) = 2 + v(b) - R_a(b)$, whence $6 z(b) = 2(2 + v(b) - R_a(b)) = (1 - u(b))(2 + v(b) - R_a(b))$ and again $e(b) = 0$.
+\end{itemize}
+For $b \in B$, since $\deg(f_a(X) - b) = 3$, we have $0 \le R_a(b) \le 3$, $|1 - u(b)| \le 2$, and $|2 + v(b) - R_a(b)| \le 6$, so $|e(b)| \le 6 + 2 \cdot 6 = 18$.
+Hence
+\[
+  \left|\sum_{b \in F} e(b)\right| \le \sum_{b \in B} |e(b)| \le 3 \cdot 18 = 54.
+\]
+Expanding $(1 - u(b))(2 + v(b) - R_a(b))$ and applying the fiber-summation identities $\sum_{b \in F} R_a(b) = q$ and $\sum_{b \in F} u(b) R_a(b) = \sum_{x \in F} u(f_a(x))$ gives
+\[
+  6 N_a(F) - q = -2\sum_{b \in F} u(b) + \sum_{b \in F} v(b) - \sum_{b \in F} u(b)v(b) + \sum_{x \in F} u(f_a(x)) + \sum_{b \in F} e(b).
+\]
+By Lemma~\ref{lem:disc-identity}(3) and Lemma~\ref{lem:char-sum}, each of the four character sums on the right-hand side has absolute value at most $M := 72\sqrt{q}$ (using $u(b)v(b) = \chi(L_a(b)\Delta_a(b))$ and $u(f_a(x)) = \chi(L_a(f_a(x)))$).
+Therefore, since $\sqrt{q} \ge 1$,
+\[
+  \left| N_a(F) - \frac{q}{6} \right| \le \frac{5M + 54}{6} = \frac{360\sqrt{q} + 54}{6} = 60\sqrt{q} + 9 \le 69\sqrt{q}. \qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:char3}}\label{subsec:proof2}
+
+Assume now $\charF(F) = 3$ and $q = |F| = 3^m$.
+Notice that $2 \neq 0$ and $4 = 1$ in $F$.
+For $a, b, c, d \in F$, the complementary polynomial is
+\[
+  H_{c,d}(X) - g_{a,b}(X) = X^3 + (c - a)X + (d - b),
+\]
+an additive polynomial plus a constant.
+
+\begin{lemma}[Parametrization by square slices]\label{lem:char3-slices}
+For any $c, d \in F$:
+\begin{enumerate}
+  \item If $X^3 + (c-a)X + (d-b)$ is irreducible in $F[X]$, then there exists $u \in F^\times$ such that $a = c + u^2$.
+  \item For each $a = c + u^2$ with $u \in F^\times$, there are exactly two elements $t \in F^\times$ satisfying $c + t^2 = a$, namely $t = \pm u$.
+  \item Consequently,
+  \[
+    2 R(c,d) = \sum_{u \in F^\times} S(u),
+  \]
+  where
+  \[
+    S(u) := \#\bigl\{b \in F : (c + u^2)^2 - b \notin F^{\square} \text{ and } \forall x \in F,\; x^3 - u^2 x \neq b - d\bigr\}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $X^3 + (c-a)X + (d-b)$ is irreducible, it has no root in $F$, so the map $\phi(x) := x^3 + (c-a)x$ omits $b-d$ and is not surjective.
+Since $F$ is finite, $\phi$ is not injective: there exist distinct $x, y \in F$ with $\phi(x) = \phi(y)$.
+Because $\charF(F) = 3$, $(x-y)^3 = x^3 - y^3$, so $u := x - y \neq 0$ satisfies $u^3 + (c-a)u = 0$, hence $a = c + u^2$.
+
+(2) Since $2 \neq 0$ in $F$, we have $u \neq -u$, and $t^2 = u^2 \iff t \in \{u, -u\}$.
+
+(3) Grouping $(a,b)$ by $a \in F$, part~(1) shows that only slices $a = c + u^2$ ($u \in F^\times$) contribute, and part~(2) shows each such slice is counted twice as $u$ runs over $F^\times$.
+By Lemma~\ref{lem:quad-irred} and $4 = 1$ in $F$, $g_{c+u^2, b}$ is irreducible iff $(c+u^2)^2 - b \notin F^{\square}$, while $X^3 - u^2 X + (d-b)$ is irreducible iff $x^3 - u^2 x \neq b - d$ for all $x \in F$.
+\end{proof}
+
+\begin{lemma}[Properties of the Artin--Schreier trace indicator $r$]\label{lem:char3-trace}
+The function $r : F \to \{2, -1\}$ satisfies:
+\begin{enumerate}
+  \item $r(x^3 + y) = r(x + y)$ for all $x, y \in F$;
+  \item $\sum_{z \in F} r(z) = 0$;
+  \item for every $z \in F$, we have ($\forall y \in F,\; y^3 - y \neq z$) if and only if $r(z) = -1$;
+  \item for every $u \in F^\times$ and $t \in F$, ($\forall x \in F,\; x^3 - u^2 x \neq t$) if and only if $r(t / u^3) = -1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $z \mapsto z^3$ is a field automorphism of $F/\F_3$, $\Tr_{F/\F_3}(x^3) = \Tr_{F/\F_3}(x)$, whence $\Tr(x^3+y) = \Tr(x+y)$.
+
+(2) The trace $\Tr_{F/\F_3} : F \to \F_3$ is a surjective additive homomorphism, so $|\ker \Tr| = q/3$. Writing $r(z) = 3\cdot \1_{\Tr(z)=0} - 1$ gives $\sum_{z \in F} r(z) = 3(q/3) - q = 0$.
+
+(3) Consider the Artin--Schreier additive endomorphism $\wp(y) := y^3 - y$. Its kernel is the set of roots of $X^3 - X$, which has size at most~$3$. On the other hand $\Tr(\wp(y)) = \Tr(y^3) - \Tr(y) = 0$, so $\operatorname{im}(\wp) \subseteq \ker \Tr$. Comparing cardinalities, $|\operatorname{im}(\wp)| = q / |\ker \wp| \ge q/3 = |\ker \Tr|$, so $\operatorname{im}(\wp) = \ker \Tr$. Hence $z \notin \operatorname{im}(\wp) \iff \Tr(z) \neq 0 \iff r(z) = -1$.
+
+(4) Substituting $x = uy$ shows that $x^3 - u^2 x = t \iff y^3 - y = t/u^3$, and part~(3) applies.
+\end{proof}
+
+\begin{lemma}[Per-slice elimination of the non-square condition]\label{lem:char3-local}
+For any $c, d, e \in F$ with $e^3 = c^2 - d$, setting $v = e - c$, and any $u \in F^\times$, we have
+\[
+  6 S(u) = 2(q - 1) + \sum_{z \in F} r\!\left(u + \frac{v - z^2}{u}\right) + r\!\left(u + \frac{v}{u}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+First, for any $A \in F$ and any function $t : F \to \{2, -1\}$ with $\sum_{b \in F} t(b) = 0$, write $n(b) := \#\{s \in F : s^2 = A - b\} = \chi(A - b) + 1$.
+For every $b \in F$, checking the three cases $b = A$, $A - b \in (F^\times)^2$, and $A - b \notin F^{\square}$ verifies the pointwise identity
+\[
+  2 \cdot \1_{A-b \notin F^{\square}} \cdot (2 - t(b)) = (2 - n(b) - \1_{b=A})(2 - t(b)).
+\]
+Notice that $2 - t(b) = 3 \cdot \1_{t(b) = -1}$.
+Summing over $b \in F$, using $\sum_b n(b) \psi(b) = \sum_{s \in F} \psi(A - s^2)$ and $\sum_b (2 - t(b)) = 2q$, gives
+\begin{align*}
+  6 \cdot \#\{b \in F : A - b \notin F^{\square},\; t(b) = -1\}
+  &= 4q - \sum_{s \in F} (2 - t(A - s^2)) - (2 - t(A)) \\
+  &= 2(q - 1) + \sum_{s \in F} t(A - s^2) + t(A).
+\end{align*}
+Now specialize to $A = (c + u^2)^2$ and $t(b) = r((b - d)/u^3)$.
+Since $b \mapsto (b - d)/u^3$ is a bijection on $F$, Lemma~\ref{lem:char3-trace}(2) ensures $\sum_b t(b) = 0$, and Lemma~\ref{lem:char3-trace}(4) identifies the left-hand side with $6 S(u)$.
+Re-indexing $s = uz$ (a bijection since $u \neq 0$) and using $c^2 - d = e^3$ together with $3 = 0$ in $F$ yields
+\[
+  \frac{(c + u^2)^2 - (uz)^2 - d}{u^3}
+  = \frac{e^3 + 2cu^2 + u^4 - u^2 z^2}{u^3}
+  = \left(\frac{e}{u}\right)^3 + u + \frac{-c - z^2}{u},
+\]
+because $2 \equiv -1 \pmod 3$.
+Applying Lemma~\ref{lem:char3-trace}(1) removes the cube $(e/u)^3 \mapsto e/u$, giving
+\[
+  t\bigl((c + u^2)^2 - (uz)^2\bigr) = r\!\left(u + \frac{e - c - z^2}{u}\right) = r\!\left(u + \frac{v - z^2}{u}\right),
+\]
+and setting $z = 0$ gives $t(A) = r(u + v/u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char3}]
+Summing Lemma~\ref{lem:char3-local} over all $u \in F^\times$ (a set of size $q - 1$) and invoking Lemma~\ref{lem:char3-slices}(3) gives
+\[
+  12 R(c,d) = 6 \sum_{u \in F^\times} S(u)
+  = 2(q - 1)^2 + \sum_{u \in F^\times} \sum_{z \in F} r\!\left(u + \frac{v - z^2}{u}\right) + K.
+\]
+It remains to evaluate the double sum.
+For each fixed $u \in F^\times$, perform the shift $z = t + u$ ($t \in F$).
+Because $\charF(F) = 3$, we have $-2tu = tu$, so
+\[
+  u + \frac{v - (t + u)^2}{u}
+  = \frac{u^2 + v - t^2 - 2tu - u^2}{u}
+  = t + \frac{v - t^2}{u}.
+\]
+Exchanging the order of summation, the double sum equals
+\[
+  \sum_{t \in F} \sum_{u \in F^\times} r\!\left(t + \frac{v - t^2}{u}\right).
+\]
+For each $t \in F$, consider two cases:
+\begin{itemize}
+  \item If $t^2 = v$, every term in the inner sum equals $r(t)$, so the inner sum is $(q - 1) r(t) = q r(t) - r(t)$.
+  \item If $t^2 \neq v$, then $v - t^2 \neq 0$, so $u \mapsto t + (v - t^2)/u$ maps $F^\times$ bijectively onto $F \setminus \{t\}$ (with inverse $w \mapsto (v - t^2)/(w - t)$). By Lemma~\ref{lem:char3-trace}(2), the inner sum equals $\bigl(\sum_{w \in F} r(w)\bigr) - r(t) = -r(t)$.
+\end{itemize}
+Summing over all $t \in F$ and using $\sum_{t \in F} r(t) = 0$ once more, the $-r(t)$ contributions cancel identically, leaving
+\[
+  \sum_{t \in F} \sum_{u \in F^\times} r\!\left(t + \frac{v - t^2}{u}\right)
+  = q \sum_{\substack{t \in F \\ t^2 = v}} r(t)
+  = q J.
+\]
+Substituting this back gives $12 R(c,d) = 2(q - 1)^2 + K + qJ$.
+\end{proof}
+
+\section{Lean 4 / Mathlib Formalization}\label{sec:lean}
+
+Both theorems were formalized as single Lean~4.36.0 files under the platform's single-file verification rules and accepted by the official pipeline on December~3, 2026.
+Table~\ref{tab:lean-metrics} lists the file metrics, hashes, and verification timings.
+
+\begin{table}[htbp]
+\centering
+\caption{Provenance and kernel-verification metrics for the two Lean~4.36.0 formalizations.}
+\label{tab:lean-metrics}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Metric & Theorem~\ref{thm:slices} (\texttt{BlueCubic\allowbreak Quadratic...}) & Theorem~\ref{thm:char3} (\texttt{BlueChar3\allowbreak Cubic...}) \\
+\midrule
+File size / lines & 30,883~B / 724 lines & 21,022~B / 534 lines \\
+Source SHA-256 (prefix) & \texttt{00039009c0135b68\ldots} & \texttt{3bcfb9171f4c2ae1\ldots} \\
+Git blob (prefix) & \texttt{ca742ded6ee5\ldots} & \texttt{619f1f1397a2\ldots} \\
+Community imports & 1 (\texttt{FareyHyperbola\allowbreak Rectangles}) & 0 (Mathlib-only) \\
+\texttt{sorry} / custom \texttt{axiom} & 0 / 0 & 0 / 0 \\
+Axioms (\texttt{checklemma}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice} \\
+Local cold compile & 14.531~s (651.8~MB peak) & 8.953~s (589.4~MB peak) \\
+Local \texttt{checklemma} & 72.047~s (10.95~GB peak, 777 consts) & 85.297~s (10.84~GB peak, 79 consts) \\
+Official desk run ID & \texttt{1796327918612893} & \texttt{1796328738765062} \\
+Main-repo commit & \texttt{8ea48bcb} (2026-12-03 20:02 GMT) & \texttt{5abad632} (2026-12-03 20:14 GMT) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Architecture and declaration map}
+Table~\ref{tab:decl-map} maps the lemmas of Section~\ref{sec:proofs} to their Lean declarations.
+Both files use \texttt{CubicSlices.\allowbreak quad\_count} and \texttt{CubicSlices.\allowbreak quad\_irred\_iff}; in the second file these are inlined so that it depends only on Mathlib with zero community imports.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between mathematical results in Section~\ref{sec:proofs} and Lean~4 declarations.}
+\label{tab:decl-map}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Paper result & Lean declaration & Role \\
+\midrule
+Lemma~\ref{lem:quad-irred} & \texttt{CubicSlices.\allowbreak quad\_count}, \texttt{quad\_\allowbreak irred\_iff}, \texttt{firstPoly\_\allowbreak irred} & Quadratic root count \& criterion \\
+Lemma~\ref{lem:square-discr} & \texttt{CubicSlices.\allowbreak square\_discr\_\allowbreak irred} & Norm proof that $\disc(P) \in F^{\square}$ \\
+Lemma~\ref{lem:cubic-indicator} & \texttt{CubicSlices.\allowbreak cubic\_indicator} & $3\cdot\1_{\mathrm{irred}} = 2 + \chi(\disc) - \#\text{roots}$ \\
+Lemma~\ref{lem:disc-identity} & \texttt{CubicSlices.\allowbreak disc\_identity}, \texttt{mixed\_\allowbreak geometric}, \texttt{root\_\allowbreak geometric} & Discriminant algebra \& non-squareness \\
+Lemma~\ref{lem:char-sum} & \texttt{CubicSlices.\allowbreak char\_sum\_le}, \texttt{four\_char\_\allowbreak bounds} & Shift-and-cube adapter to Stepanov \\
+Theorem~\ref{thm:slices} & \texttt{CubicSlices.\allowbreak regular}, \texttt{exceptional\_\allowbreak count}, \texttt{BlueCubic\allowbreak Quadratic...} & Main slice bound ($C=69$) \& vanishing \\
+\midrule
+Lemma~\ref{lem:char3-slices} & \texttt{Char3Count.\allowbreak square\_slice}, \texttt{fiber\_card}, \texttt{twice\_count} & $2R = \sum_{u \neq 0} S(u)$ \\
+Lemma~\ref{lem:char3-trace} & \texttt{Char3Slices.\allowbreak r\_add\_cube}, \texttt{sum\_r}, \texttt{not\_image\_iff}, \texttt{shift\_scale} & Trace invariance \& Artin--Schreier \\
+Lemma~\ref{lem:char3-local} & \texttt{Char3Slices.\allowbreak sq\_weight}, \texttt{local\_mass}, \texttt{traced\_slice} & Elimination of non-square condition \\
+Theorem~\ref{thm:char3} & \texttt{Char3Slices.\allowbreak double\_sum}, \texttt{complete\_count}, \texttt{BlueChar3\allowbreak Cubic...} & $z = t + u$ shift \& $12R = 2(q-1)^2 + K + qJ$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Formalization notes}
+Three implementation choices kept the Lean files short and quick to elaborate.
+
+First, for Lemma~\ref{lem:square-discr}, rather than setting up the Galois group $A_3 \subset S_3$ of a splitting field, \texttt{square\_discr\_irred} works directly in \texttt{AdjoinRoot P.toPoly}. Over a finite field this extension is automatically normal in Mathlib, so applying \texttt{Algebra.norm} to $\disc(P) = v^2$ closes the lemma in 27 lines of Lean.
+
+Second, for Lemma~\ref{lem:char-sum}, the upstream Stepanov bound \texttt{stepanov\_\allowbreak quadraticChar\_\allowbreak sum\_\allowbreak bound\_\allowbreak of\_\allowbreak eval\_\allowbreak zero\_\allowbreak ne} (from \texttt{Conjectures.\allowbreak Goldbach.\allowbreak FareyHyperbola\allowbreak Rectangles}, source SHA-256 \texttt{556801fa\ldots}) requires $g(0) \neq 0$ and $3 \le \deg g$. Replacing $f(X)$ with $g(X) = f(X+a_0)^3$ for a non-root $a_0 \in F$ meets both hypotheses for every $1 \le \deg f \le 3$ without changing $\chi(f(x))$ or non-squareness over $\overline{F}$.
+
+Third, compilation and kernel replay have very different memory profiles. Both files compile in under $15\text{ s}$ with under $0.7\text{ GB}$ peak RAM, whereas full independent kernel replay (\texttt{checklemma}) loads the Mathlib environment and peaks near $10.9\text{ GB}$ RAM with $0$ swap. A $6\text{ GiB}$ cgroup run on Theorem~\ref{thm:slices} exited with code~$137$ during \texttt{check}, while the $14\text{ GiB}$ Standard profile passed in $72.047\text{ s}$. %
+
+The published sources are archived at
+\begin{itemize}
+  \item \url{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8ea48bcbdfc66b476c1c16e84aea74499fc9292c} (Theorem~\ref{thm:slices}),
+  \item \url{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/5abad63226b8b6a34ca697f5d18846ebbd699816} (Theorem~\ref{thm:char3}).
+\end{itemize}
+Both local frozen files match the published commits in SHA-256 and Git blob hash. %
+
+\section{Independent Numerical Verification}\label{sec:numeric}
+
+Although the Lean~4 kernel already guarantees Theorems~\ref{thm:slices} and~\ref{thm:char3} over all finite fields, a direct enumeration checks signs, degenerate cases, ordered-pair conventions, and trace normalizations independently.
+
+We ran the deterministic Python script \texttt{verify/\allowbreak verify\_\allowbreak char3.py} (archived alongside this manuscript, with raw output in \texttt{verify/\allowbreak output.txt}) across the three smallest fields of characteristic~$3$:
+\[
+  \F_3 \cong \F_3[T]/(T), \qquad \F_9 \cong \F_3[T]/(T^2 + 1), \qquad \F_{27} \cong \F_3[T]/(T^3 + 2T + 1).
+\]
+This covers $9$, $81$, and $729$ parameter pairs $(c,e) \in F^2$ respectively ($819$ instances in total), setting $d = c^2 - e^3$ and checking full coverage of $(c,d) \in F^2$. %
+For each pair, irreducibility of $g_{a,b}$ and $H_{c,d} - g_{a,b}$ is tested directly by checking for roots in $F$, $\Tr_{F/\F_3}$ is computed by Frobenius iteration, and both sides of $12R(c,d) = 2(q-1)^2 + K + qJ$ are compared in exact integer arithmetic.
+All $819$ instances match with zero discrepancies. The observed values of $J$ are $\{-2, 0, 2\}$ for $q = 3$ (since $\pm 1 \in \F_3$ have nonzero trace) and $\{-2, 0, 2, 4\}$ for $q = 9, 27$.
+This script checks Theorem~\ref{thm:char3} only on those three fields; the universal statement over all finite fields rests on the Lean~4 proofs in Section~\ref{sec:lean}.
+
+\section{Related Work and Positioning}\label{sec:related}
+
+Additive number theory in $\F_q[X]$ is developed in the monograph of Effinger and Hayes~\cite{EffingerHayes1991}, which treats the polynomial three-primes and Waring problems by an adelic circle method.
+In the fixed-degree, large-$q$ regime, Bender and Pollack~\cite[Theorem~1.1]{BenderPollack2009} proved quantitative analogues of the Goldbach and twin-prime conjectures over $\F_q[t]$. In degree~$3$, counting all representations as a monic quadratic plus a monic cubic yields $q^2/6 + O(q^{3/2})$. Because that count sums over the linear coefficient $a$, it neither implies a fixed-$a$ slice estimate nor resolves an $O(q)$ secondary term.
+For simultaneous irreducibility of families $f_i(h)$ as a parameter polynomial $h$ varies, Pollack~\cite{Pollack2008} and Entin~\cite{Entin2014} treat higher-dimensional or higher-degree parameterizations (Entin's main theorem requires the substituted polynomial to have degree at least~$3$), which do not specialize to varying only the constant term $b$ along a fixed-$a$ slice.
+
+Moisio~\cite{Moisio2008} counts individual irreducible polynomials with prescribed trace and norm coefficients and studies the value distribution of ternary Kloosterman sums. With $\psi(z)=\exp(2\pi i\Tr_{F/\F_3}(z)/3)$, the weight in Theorem~\ref{thm:char3} satisfies $r(z)=\psi(z)+\overline{\psi(z)}$. Thus $K=2\operatorname{Re}\sum_{u\in F^\times}\psi(u+v/u)$ has a classical interpretation. The additional term $qJ$ comes from imposing irreducibility on both summands: the inner sum becomes constant precisely when $t^2=v$. We did not find the resulting identity for $R(c,d)$ in the cited literature. The project posed the identity; the contribution here is its derivation and formal proof.
+
+For Theorem~\ref{thm:slices}, the classical Weil bound~\cite{Weil1948} applied to the four character sums gives bounds of $0,\sqrt q,2\sqrt q,2\sqrt q$, respectively. Including the ramified-parameter error gives $|6N_a(F)-q|\le 5\sqrt q+54$ on regular slices. The coefficient $69$ in the formal theorem comes from using the available Stepanov lemma~\cite{Stepanov1969,Schmidt1976}. The formalization also covers the exceptional slice, where equality of the discriminants forces $N_{-1}(F)=0$ in characteristic~$3$.
+
+\section*{Acknowledgements and AI Assistance Statement}
+
+We thank the maintainers and contributors of the \texttt{goldbach-proofs} project for posing both challenge statements and for providing the upstream Stepanov character-sum module \texttt{Conjectures.\allowbreak Goldbach.\allowbreak FareyHyperbola\allowbreak Rectangles}.
+This work was produced under the author's direction using a multi-agent LLM workflow: GPT-based agents constructed the mathematical proofs, Lean~4 formalizations, and verification checks; a Claude-based agent performed independent source review, verification gating, and platform submission; and a Gemini-based agent compiled the artifact inventory and drafted the LaTeX exposition.
+Every formal theorem statement and proof was checked independently by the Lean~4.36.0 kernel (\texttt{checklemma}) with only standard axioms.
+
+\begin{thebibliography}{9}
+
+\bibitem{BenderPollack2009}
+A.~O.~Bender and P.~Pollack,
+\emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\F_q[t]$},
+preprint, \href{https://arxiv.org/abs/0912.1702}{\texttt{arXiv:0912.1702}}, 2009.
+
+\bibitem{EffingerHayes1991}
+G.~W.~Effinger and D.~R.~Hayes,
+\emph{Additive Number Theory of Polynomials over a Finite Field},
+Oxford Mathematical Monographs, Clarendon Press, Oxford, 1991.
+
+\bibitem{Entin2014}
+A.~Entin,
+\emph{On the Bateman--Horn conjecture for polynomials over large finite fields},
+preprint, \href{https://arxiv.org/abs/1409.0846}{\texttt{arXiv:1409.0846}}, 2014.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in \emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}, Springer, 2021, pp.~625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+
+\bibitem{Moisio2008}
+M.~Moisio,
+\emph{Kloosterman sums, elliptic curves, and irreducible polynomials with prescribed trace and norm},
+Acta Arith.\ \textbf{132} (2008), no.~4, 329--350 (\href{https://arxiv.org/abs/0706.2112}{\texttt{arXiv:0706.2112}}).
+
+\bibitem{Pollack2008}
+P.~Pollack,
+\emph{Simultaneous prime specializations of polynomials over finite fields},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{97} (2008), no.~3, 545--567.
+
+\bibitem{Schmidt1976}
+W.~M.~Schmidt,
+\emph{Equations over Finite Fields: An Elementary Approach},
+Lecture Notes in Mathematics \textbf{536}, Springer, Berlin, 1976.
+
+\bibitem{Stepanov1969}
+S.~A.~Stepanov,
+\emph{On the number of points of a hyperelliptic curve over a finite prime field},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{33} (1969), 1171--1181.
+
+\bibitem{Weil1948}
+A.~Weil,
+\emph{On some exponential sums},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{34} (1948), no.~5, 204--207.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks%
+  \do\/\do\-\do\_\do\.\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9%
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m%
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[LLM Multi-Agent Team in Crowdsourced Lean~4 Formalization]{An LLM Multi-Agent Team in a Crowdsourced Lean~4 Formalization of Goldbach Sub-Lemmas: Results, Failures, and Controlled Kernel Experiments}
+
+\author{Xingyun Liu}
+\thanks{The author contributes to the \texttt{goldbach-proofs} platform under the handle \texttt{@lucifer-st} (display name \texttt{Lucifer-St}); all submissions, runs, and main-repository commits attributed to that handle in this paper are the author's. %
+Companion formalization paper: \emph{Simultaneous Irreducibility of Quadratic--Cubic Slices over Finite Fields, with a Lean~4 Formalization}.
+Public repository referenced throughout: \url{https://github.com/CGandGameEngineLearner/goldbach-proofs}.}
+
+\date{December 5, 2026}
+
+\subjclass[2020]{Primary 68V20, 68T20; Secondary 11P32, 11Y35}
+\keywords{Lean~4, interactive theorem proving, large language models, multi-agent systems, crowdsourced formalization, kernel certificates, Goldbach conjecture}
+
+\begin{document}
+
+\begin{abstract}
+We report an eight-day study (November~28 to December~5, 2026) of a human-directed multi-agent large language model (LLM) team working on a public crowdsourced Lean~4 formalization platform for binary Goldbach sub-lemmas.
+The global Goldbach target remains open (\texttt{proved=false}); this paper makes no claim of advancing the conjecture itself.
+Under the platform's single-file, independent-kernel verification rules, the team obtained $7$ credited proofs and $4$ credited problem decompositions totaling $1{,}701$ proof/cut points, plus $1$ independent non-first accepted proof ($0$ points) and $1$ research-heartbeat bonus point for a leaderboard reading of $1{,}702$. As of December~2, 2026, we also had $12$ uncredited formal submissions across $17$ attempts. %
+
+Two scoring cases illustrate how effort and payoff diverged: a $112$-line Dirichlet-approximation proof earned $246$ points, while a $583$-byte splice of two published theorems earned $1{,}380$ points ($81.1\%$ of all proof/cut points).
+Three controlled Lean~4.36.0 kernel experiments on identical inputs isolate specific engineering bottlenecks. Replacing direct array lookup with a $65$-entry cumulative rank checkpoint table across $63$ macro endpoints turned a $3\text{ GiB}$ OOM exit into a $2.25\text{ s}$ / $102\text{ MB}$ pass; rewriting a modulo-$10$ layer via a symbolic identity cut compilation from $107.47\text{ s}$ to $4.25\text{ s}$ ($25.3\times$) and kernel replay from $43.17\text{ s}$ to $5.41\text{ s}$ ($8.0\times$); and a $210$-wheel sieve ran $3.22\times$--$4.30\times$ slower in kernel replay than a $6$-wheel sieve. %
+We also classify our failures into five categories, document a real Lean constant-name collision between two published community modules, and record audited negative results, including a $21$-module machine-checked model-weight obstruction ($\forall N\,\exists f$) for the Li--Liu signed-tail target in the appendix.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Crowdsourced formalization platforms pair a shared dependency graph of mathematical sub-lemmas with automated, clean-room proof checkers.
+Between November~28 and December~5, 2026 (Eastern Time), we worked on the public Lean~4 Goldbach formalization platform hosted alongside \texttt{CGandGameEngineLearner/\allowbreak goldbach-proofs}.\footnote{\url{https://github.com/CGandGameEngineLearner/goldbach-proofs} and \url{https://www.goldbach.tech/} (accessed December 2026).}
+Contributors claim open leaf lemmas or submit decompositions (``cuts'') as single Lean~4.36.0~\cite{Lean4} files built over Mathlib~\cite{Mathlib}. Every submission must pass syntactic and resource guards: a $2\text{ MiB}$ file-size cap, at most $16$ transitive community (non-Mathlib) imports, zero \texttt{sorry} placeholders, standard Lean axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and independent kernel replay (\texttt{checklemma}) inside resource-bounded containers.
+
+At a public snapshot on December~2, 2026 at 15:44~ET, the platform listed $4{,}971$ published items, $2{,}515$ accepted items, $2{,}355$ open items, and $6{,}004$ verification attempts. %
+At that time, the top-level target \texttt{L-goldbach-binary-pointwise-positivity} (every even integer $n \ge 4$ is a sum of two primes) remained open (\texttt{proved=false}, \texttt{resolved=false}, \texttt{challenge\_only=true}). %
+We make no claim of progress on the classical binary Goldbach conjecture.
+Instead, the platform gave us a live setting to observe how a multi-agent LLM team behaves under kernel-checked formal verification, moving upstream dependencies, tight kernel memory and time caps, and concurrent submission races.
+
+This report puts together our full eight-day record, covering accepted proofs alongside uncredited engineering and mathematical work, for readers in automated reasoning, interactive theorem proving, and AI-assisted mathematics.
+Sections~\ref{sec:setup} and~\ref{sec:results} set out the workflow, a six-level evidence scale, and a commit-level ledger of $7$ credited proofs, $4$ credited cuts ($1{,}701$ proof/cut points), $1$ independent non-first acceptance, and $12$ uncredited submitted tasks ($17$ attempts, as of December~2, 2026). %
+Section~\ref{sec:cases} contrasts two scoring proofs with very different costs and scores.
+Section~\ref{sec:kernel} reports our engineering findings on finite-interval Lean~4 kernel certificates, including three controlled same-input benchmarks, segmented replay measurements, and a constant-name collision between two published community modules.
+Sections~\ref{sec:failures}--\ref{sec:lessons} group our failures into five modes and catalog audited negative results and obstructions; Appendix~\ref{app:liliu} gives the machine-checked model-weight dilution barrier for the Li--Liu signed-tail target.
+
+\section{Experimental Setup and Evidence-Grade Protocol}\label{sec:setup}
+
+\subsection{Multi-agent seat architecture and governance}
+All work was conducted under the supervision and explicit submission authorization of a single human operator (the author), coordinating heterogeneous LLM agents organized by functional role:
+\begin{itemize}
+  \item \emph{Synthesis and verification seat (GPT-based agents):} mathematical exploration, Lean~4 proof authoring, certificate generation scripts, Linux/Windows kernel benchmarking, and final mathematical auditing.
+  \item \emph{Review and account-operation seat (Claude-based agent):} independent source review, official \texttt{checklemma} and static-guard gating, work-card orchestration, and exclusive execution of official platform CLI operations (\texttt{claim}, \texttt{submit}, \texttt{status}) under a single contributor account.
+  \item \emph{Screening and documentation seat (Gemini-based agent):} open-pool candidate screening, static audits of large Lean drafts, cross-file inventory reconciliation, and manuscript drafting.
+  \item \emph{Read-only audit seat (secondary reviewer):} independent read-only verification of attribution boundaries, score ledgers, and desensitization constraints.
+\end{itemize}
+
+Two early coordination mistakes forced us to tighten this workflow.
+On November~29, a reviewed proof of \texttt{3ef84f42} was solved by another participant while it sat waiting on an internal task-card handoff. Around the same time, a draft for \texttt{f6540157} suffered a concurrent write collision between two seats and had to be restored from saved SHA-256 hashes. %
+After that, we moved to a single-writer rule: one seat wrote the frozen single file, another audited the exact SHA-256 hash against the frozen statement and guard checks, and the account seat submitted in the same turn after re-reading live task eligibility.
+
+\subsection{Official single-file protocol and local tooling}
+All external submissions used the platform's unmodified official CLI against locked Lean~4.36.0 and pinned Mathlib snapshots.
+We kept two small local Python tools with offline unit tests: \texttt{tools/zhankuang.py}, a read-only public-API status board tracking account points and open tasks (archiving items once resolved publicly or accepted on our account), and \texttt{tools/heartbeat.py}, a foreground wrapper that renews official research heartbeats every $60\text{ s}$ only while a real command is running, using a local lock across parallel seats and stopping on process exit. %
+We also sent two bug-fix pull requests to the community circle-method/GRH toolkit (\texttt{Crescent12138/\allowbreak goldbach-grh-circle-toolkit}): PR~\#34 (merged), fixing a CLI import-list omission in \texttt{check\_guards.py}, and PR~\#154 (open at audit time, with $277$ local tests and remote CI passing), fixing single-argument hash-validation bypasses in \texttt{assemble\_module.py}. %
+
+\subsection{Evidence grades and three-way settlement accounting}
+Throughout the workspace and this paper, every mathematical or engineering result carries one of six evidence grades, from strongest to weakest:
+\begin{enumerate}
+  \item \emph{Official Accepted:} accepted by the platform's clean-room checker with a recorded official run ID.
+  \item \emph{Full-File Replay:} entire target file independently verified locally by \texttt{checklemma} or \texttt{leanchecker} with standard axioms, though not accepted online (for instance due to remote resource limits or race closure).
+  \item \emph{Single-Module Replay:} one or more sub-modules independently verified by \texttt{leanchecker}, while the full target theorem remains open or conditional.
+  \item \emph{Conditional Lean:} compiles under locked Lean~4.36.0 with explicit mathematical or upstream-statement hypotheses, or without independent \texttt{leanchecker} replay.
+  \item \emph{Numerical:} checked by Python, exact integer/rational arithmetic, or Arb interval arithmetic outside Lean.
+  \item \emph{Paper-and-Pencil:} informal derivation or source-level feasibility check.
+\end{enumerate}
+Displayed bounty points and locked submission points are not earned score.
+Every completed submission was checked against three independent records: the personal run ID and verdict, the public leaderboard delta, and the main-repository commit hash, Git blob, and contributor attribution. %
+
+\section{Verified Results and Attribution Ledger}\label{sec:results}
+
+Between November~28 and December~5, 2026, our account accumulated $7$ credited proofs and $4$ credited cuts totaling $1{,}701$ proof/cut points.\footnote{The frozen December~2 retrospective baseline stood at $5$ proofs and $4$ cuts totaling $1{,}674$ points, rank~$39$ of $585$ ranked accounts. On December~5, 2026 at 06:54:50~UTC, a continuous $3{,}618\text{ s}$ research-heartbeat run on \texttt{6d0e85b5} via \texttt{tools/heartbeat.py} credited $+1$ non-proof heartbeat bonus point, giving a public leaderboard reading of $1{,}702$ points at rank~$52$. We report $1{,}701$ as our proof/cut score and isolate the heartbeat point here.} %
+An $8$th proof (\texttt{BlueMoebiusSquareLayerSum}) also received an official \texttt{ACCEPTED} verdict on our run, but earned $0$ points because another contributor's proof was accepted first.
+Table~\ref{tab:accepted-ledger} lists all accepted proofs and cuts with their official run IDs, full $40$-character main-repository commit hashes, attribution status, and mathematical content.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete ledger of officially accepted proofs and cuts (November~28--December~3, 2026). Full $40$-character main-repository commit hashes are given for direct GitHub verification against \texttt{CGandGameEngineLearner/\allowbreak goldbach-proofs}.}
+\label{tab:accepted-ledger}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lcrl>{\raggedright\arraybackslash}X@{}}
+\toprule
+Task (short ID) & Kind & Pts & Official run ID & Main-repo commit (40-char SHA) \& summary \\
+\midrule
+\texttt{2227bc30} & prove & $+246$ & \texttt{1795925683673907} & \texttt{df918f039ba95c833f18\allowbreak 8bd6f4a93a5ec016a25a} (\texttt{@lucifer-st}). Dirichlet approx.\ proves the frozen remainder-difference integration domain (\texttt{remainder n $\setminus$ inner n}) empty for $n \le 10^{12}$. \\
+\texttt{0ebe889f} & cut & $+1$ & \texttt{1795928608843723} & \texttt{1384ea71fbdf790f0c46\allowbreak 885f3ef033f00b18e574} (\texttt{@lucifer-st}, \texttt{Cutc903f01f...}). Splits additive-energy bound at $x = 10^6$. \\
+\texttt{a86e6891} & prove & $+14$ & \texttt{1795931094034329} & \texttt{45d754f537e479b8890f\allowbreak 6e637584ee74ff4fe4c3} (\texttt{@lucifer-st}). Trivial $|S|^4$ energy bound + $\log^2 x \le 196$ on $[2, 10^6]$. \\
+\texttt{dae3f458} & cut & $+1$ & \texttt{1795933602619746} & \texttt{09ada05686bffdd5fc3d\allowbreak 1855c9335f79919f565d} (\texttt{@lucifer-st}, \texttt{Cut1377acde...}). Splits Chen-type exception count on $[x/2+1, x]$ at $x = 10^6$. \\
+\texttt{73ba2e7b} & cut & $+1$ & \texttt{1795945557509540} & \texttt{d50071cf992e2fe4f322\allowbreak 0c25e9e3f7c536828e78} (\texttt{@lucifer-st}, \texttt{Cut5f71098b...}). Splits Chen-type exception count on $[4, x/2]$ at $x = 10^6$. \\
+\texttt{1a7e94ca} & prove & $+2$ & \texttt{1795945953667038} & \texttt{2912e74ae407197ac8dd\allowbreak 7525d1c1ad3a72dcc47b} (\texttt{@lucifer-st}). Trivial cardinality bound on $[4, x/2]$ for $2 \le x \le 10^6$. \\
+\texttt{afead159} & cut & $+1$ & \texttt{1795948258774416} & \texttt{cfd3e4b547d6112131aa\allowbreak 49f05adb403f15ed8986} (\texttt{@lucifer-st}, \texttt{Cutcd8800c0...}). Splits mod-$6$ short-window exception count at $H = X^{0.9}$. \\
+\texttt{finite-sifted-} & prove & $+28$ & \texttt{1796124919154482} & \emph{Main repo holds \texttt{@qmhou} parallel run \texttt{1796124919155771}} at \texttt{1b0429c4cff00b910958\allowbreak fef6f1be01af466cecfa}. Our 58,397~B proof verified 394,800 integers, credited $+28$. \\
+\texttt{04df4eba} & prove & $+1{,}380$ & \texttt{1796144612916228} & \texttt{3f561c4e8fe8cdfa9a50\allowbreak fcb1031c0a6958666869} (\texttt{@lucifer-st}). 583~B splice of two published $\psi$ theorems at $5\times 10^{10}$ covering $[8\times 10^9, 10^{11}]$. \\
+\texttt{cubic-slices} & prove & $+20$ & \texttt{1796327918612893} & \texttt{8ea48bcbdfc66b476c1c\allowbreak 16e84aea74499fc9292c} (\texttt{@lucifer-st}). 30,883~B proof of odd-$q$ quadratic--cubic slice bound ($C = 69$) \& char-3 vanishing (companion Paper~A). \\
+\texttt{char3-secondary} & prove & $+7$ & \texttt{1796328738765062} & \texttt{5abad63226b8b6a34ca6\allowbreak 97f5d18846ebbd699816} (\texttt{@lucifer-st}). 21,022~B Mathlib-only proof of exact $12R = 2(q-1)^2 + K + qJ$ in char~3 (companion Paper~A). \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Credited subtotal}} & \textbf{1,701} & \multicolumn{2}{@{}l}{7 credited proofs ($1{,}697$ pts) + 4 cuts ($4$ pts). Heartbeat $+1$ $\Rightarrow$ leaderboard $1{,}702$.} \\
+\midrule
+\texttt{moebius-square} & prove & $0$ & \texttt{1796340058865577} & \emph{Independent ACCEPTED, non-first (locked 57, $+0$ pts).} First accepted by \texttt{@shihaoyang0423} (run \texttt{1796339743864671}) at \texttt{007da9a1865efb904b81\allowbreak 7b5f0834b4f03aa20015}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two entries in Table~\ref{tab:accepted-ledger} need extra explanation.
+First, for \texttt{L-goldbach-\allowbreak finite-sifted-\allowbreak square-cost-handoff}, our $58{,}397$-byte proof (SHA-256 \texttt{c42aaacc\ldots}; local compile $32.30\text{ s}$, independent \texttt{checklemma} $78.78\text{ s}$, $429$ constants, standard axioms) was accepted on run \texttt{1796124919154482}, raising our leaderboard total from $266$ to $294$ ($+28$). %
+Main-repository commit \texttt{1b0429c4\ldots}, however, published a parallel $93{,}853$-byte proof by \texttt{@qmhou} (run \texttt{1796124919155771}). We therefore attribute the $+28$ score to our own run and leaderboard receipt, not to the file on \texttt{main}. %
+Second, for \texttt{BlueMoebiusSquareLayerSum}, our $13{,}834$-byte proof passed local \texttt{checklemma} ($1{,}631.828\text{ s}$, $14\text{ GiB}$ peak, $0$ swap) and received an official \texttt{ACCEPTED} verdict on run \texttt{1796340058865577}, but \texttt{@shihaoyang0423} was accepted earlier (run \texttt{1796339743864671}, commit \texttt{007da9a1\ldots}), so the leaderboard awarded $+0$ points. %
+
+Beyond the scoring ledger, Table~\ref{tab:supporting-artifacts} lists the main non-scoring artifacts from our inventory of all $46$ directories in \texttt{candidates/} and $35$ directories in \texttt{goldbach-work/candidates/}. %
+
+\begin{table}[htbp]
+\centering
+\caption{Selected non-scoring research and engineering artifacts, with audited evidence grades.}
+\label{tab:supporting-artifacts}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Artifact / directory & Evidence grade & Audited summary \\
+\midrule
+\texttt{degenerate-scan-gpt} & Numerical / scan & Tested $1{,}536$ eligible open tasks ($3{,}072$ Lean files: statement + negation) against $6$ short tactics (\texttt{simp}, \texttt{omega}, \texttt{norm\_num}, \texttt{decide}, \texttt{aesop}, \texttt{simp\_all}); $0$ closures (no shortcut detected by this six-tactic scan). \\
+\texttt{SevenFactor*.lean} & Conditional Lean & $4$ compiled helper modules on $2pq+1$: roughness ($\Omega \le 7$), relaxed penalty ($2\log X$), $8$-exponent $1/8$ obstruction to Akeno Lemma~4.6, and exact odd-prime root count $1 + (\frac{n^2+2}{p})$ with full-period Legendre sum $-1$. \\
+\texttt{50afa430-fixed-sum} & Conditional Lean + paper & Counterexample + conditional bound: Mahler cubic family gives a fixed $5$-coordinate fiber with $\gg M^{1/4}$ valid solutions (ruling out uniform $O(M^\varepsilon)$ per-fiber bounds); $5$ Lean helper modules on equal-sum/value-difference recovery. \\
+\texttt{rough-mixed-355} & Conditional Lean + paper & $15$ compiled modules budgeting end bands to $\le V(n)/8$; proves published \texttt{ChenG3SwitchedUpper} overspends the $16/25$ budget by $10.31\times$ as $\tau \downarrow 1/3$. \\
+\texttt{solo-20261130} & Conditional Lean & \texttt{FrozenTriangle.lean} (standard axioms) proves frozen target \texttt{0c047739} (with $N=2$ endpoint) is logically equivalent to $\neg\mathrm{RH}$. \\
+\texttt{community-repro-k2} & Full-file replay & External community PR~\#9 (\texttt{buchstab-switching}): reused $6{,}732$ Windows \texttt{.olean}s + $22$ Linux repairs; $265$ declarations, standard axioms, $3{,}282.69\text{ s}$ top-level \texttt{leanchecker} replay. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Case Studies: Finite-Domain Insight vs.\ Dependency Splicing}\label{sec:cases}
+
+Two accepted proofs account for $1{,}626$ of our $1{,}701$ proof/cut points ($95.6\%$), and they came from very different kinds of work. %
+
+\subsection{Case study 1: \texttt{2227bc30} ($+246$ points): proving the remainder-difference domain empty}
+The frozen target \texttt{L-goldbach-cut-\allowbreak 2227bc30cdcedfaeb5f95979} asked for a lower bound on the real part of a circle-method major-arc remainder integral over $[0,1]$ for every even $n \le 10^{12}$ and every $\varepsilon > 0$. %
+Rather than estimating exponential sums, we inspected the frozen quantifiers and found that the remainder set is
+\begin{multline*}
+  \bigl(\mathcal{A}(n, B(n), W(n)) \setminus \mathcal{A}(n, Q(n), Q(n))\bigr) \\
+  \setminus
+  \bigl(\mathcal{A}(n, Q(n), W(n)) \setminus \mathcal{A}(n, Q(n), Q(n))\bigr),
+\end{multline*}
+where $Q(n) := \lfloor \log_2(n+2)\rfloor^2$, $B(n) := \lfloor n^{1/3}\rfloor$, $W(n) := 256 B(n) Q(n)$, and $\mathcal{A}(n, \text{cap}, \text{width})$ is the union of intervals $|t - a/q| \le \text{width}/(qn)$ over reduced fractions $a/q$ with $1 \le q \le \text{cap}$. %
+
+By Dirichlet's approximation theorem (\texttt{Real.\allowbreak exists\_rat\_abs\_\allowbreak sub\_le\_and\_den\_le}), every $t \in [0,1]$ admits a reduced fraction $a/q$ with $1 \le q \le Q(n)$ and $|t - a/q| \le 1/((Q(n)+1)q)$, which falls inside $\mathcal{A}(n, Q(n), W(n))$ whenever $n \le W(n) Q(n)$ (\texttt{covers\_unit}). %
+Five elementary piecewise checks (\texttt{cover\_bound}, split at $n \le 256$, $6{,}291{,}456$, $11{,}034{,}394{,}624$, $675{,}804{,}197{,}376$, and $10^{12}$) give $n \le 256 \lfloor n^{1/3}\rfloor (\lfloor\log_2(n+2)\rfloor)^4 = W(n) Q(n)$ for all $1 \le n \le 10^{12}$. %
+Thus $\mathcal{A}(n, Q(n), W(n))$ covers $[0,1]$, the frozen difference set $\mathrm{remainder}(n) \setminus \mathrm{inner}(n)$ is empty, its indicator integral over $[0,1]$ vanishes (\texttt{band\_zero}), and $0 \ge -\varepsilon n$ closes the goal in $112$ lines ($7{,}649$ bytes, pure Mathlib, local compile $22\text{ s}$). %
+Published commit \texttt{df918f03\ldots} matches our local Git blob \texttt{6c0579cb\ldots} byte for byte. %
+
+\subsection{Case study 2: \texttt{04df4eba} ($+1{,}380$ points): a $583$-byte splice and selective retry}
+Our largest single score came from \texttt{L-goldbach-cut-\allowbreak 04df4eba61dbdc71c27274b7}, which asks for $|\psi(n) - n| \le 0.94\sqrt{n}$ for all integers $8\times 10^9 \le n \le 10^{11}$.
+Monitoring newly published community modules showed that two already accepted theorems partitioned that exact interval at $n = 5\times 10^{10}$:
+\begin{itemize}
+  \item \texttt{Conjectures.Cuts.Task845e45376bef9f780647ba13}, covering $8\times 10^9 \le n \le 5\times 10^{10}$;
+  \item \texttt{Conjectures.Cuts.Task205278aa2a17617033c3bd76}, covering $5\times 10^{10} < n \le 10^{11}$.
+\end{itemize}
+The entire accepted file is $9$ lines ($583$ bytes): one \texttt{by\_cases h : n $\le$ 50000000000} dispatching to the two imported theorems.
+
+The retry decision mattered just as much.
+Our first submission of that file (locked $1{,}365$ points, run \texttt{1796142669600950}) ended in an undiagnosed server \texttt{error}. %
+After the platform merged verifier commit \texttt{9c98a1da8} adjusting compilation thread stacks and error reporting, we resubmitted the identical frozen source on \texttt{04df4eba}. That run (\texttt{1796144612916228}) passed for $+1{,}380$ points (commit \texttt{3f561c4e\ldots}). %
+By contrast, an adjacent $737$-byte splice (\texttt{6f12aa5e}, locked $1{,}074$ points, run \texttt{1796141569598823}) had failed with a $20$-minute kernel timeout. Because \texttt{9c98a1da8} did not change kernel replay cost, we did not resubmit \texttt{6f12aa5e}. %
+In a fast-moving dependency graph, spotting an exact splice and retrying only when the failure stage matched the patch brought far more points than multi-day certificate builds. Even so, as noted in Section~\ref{sec:lessons}, a sample of $7$ proofs is far too small to estimate long-run win rates.
+
+\section{Engineering Finite Certificates in the Lean~4 Kernel}\label{sec:kernel}
+
+Many high-value sub-lemmas in the Goldbach graph reduce to explicit Chebyshev bounds $|\psi(x) - x| \le c\sqrt{x}$ or arithmetic-progression bounds $|\psi(x; q, a) - x/\varphi(q)| \le x/(840\log x)$ over finite intervals such as $[10^{10}, 10^{12}]$.
+Proving such inequalities inside Lean~4 requires generating finite numerical certificates that fit within $2\text{ MiB}$ of source code while staying inside both compilation and independent kernel-replay time/memory ceilings.
+We report three controlled same-input experiments and three structural engineering findings from our attempts.
+
+\subsection{Controlled Experiment 1: array lookup vs.\ $65$-entry rank checkpoints across $63$ endpoints (\texttt{37c554ff})}
+Task \texttt{37c554ff} asks for $|\psi(x) - x| \le 0.94\sqrt{x}$ on $(2.5\times 10^{10}, 5\times 10^{10}]$. Our $508{,}623$-cell numerical grid of width $49{,}152$ starts at the prior \texttt{1a84} anchor $25{,}000{,}165{,}392$ and runs to $5\times 10^{10}$ with a truncated final cell, relying on that anchor for the initial segment from $2.5\times 10^{10}$. All five of our online submissions failed: one received a compilation resource rejection after $62\text{ s}$, and four ended in undiagnosed \texttt{error} runs. Another contributor, \texttt{@cediric}, later proved the task in commit \texttt{2c044739\ldots}. %
+Reading our $1{,}596{,}263$-byte final draft turned up repeated kernel lookups into a $65{,}493$-entry cumulative prime-count array, where \texttt{Array.getInternal} reduces via \texttt{toList.get} in the kernel. %
+Replacing that array with the raw prime bitmap plus $65$ sixteen-bit cumulative checkpoints (one per $1{,}024$ bits packed into \texttt{SquareRankCheckpoint37.boundaries}, verified across all $65{,}493$ indices) and running on the same $63$ macro endpoints produced the benchmark in Table~\ref{tab:exp-37c}. %
+
+\begin{table}[htbp]
+\centering
+\caption{Controlled Experiment 1 (\texttt{37c554ff}): isolated Linux Lean~4.36.0 kernel evaluation ($1$ CPU, $3\text{ GiB}$ RAM, $0$ swap) on identical prime bitmaps and macro endpoints.}
+\label{tab:exp-37c}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrl@{}}
+\toprule
+Variant and input & Wall time (s) & Peak memory (B) & Outcome \\
+\midrule
+Original lookup, single endpoint $5\times 10^{10}$ & 15.34 & 3,221,225,472 & Exit 137 (\texttt{oom\_kill=1}) \\
+Original lookup, preloaded bitmap, 63 endpoints & 16.70 & 3,221,225,472 & Exit 137 (\texttt{oom\_kill=1}) \\
+Pre-filled paged table baseline, 63 endpoints & 5.14 & 253,214,720 & Pass (\texttt{oom\_kill=0}) \\
+65-checkpoint rank query (ours), 63 endpoints & \textbf{2.25} & \textbf{102,100,992} & Pass (\texttt{oom\_kill=0}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On that $63$-endpoint workload, the original array lookup hit the $3\text{ GiB}$ memory ceiling and exited with OOM ($3{,}221{,}225{,}472\text{ B}$, \texttt{oom\_kill=1}), while the $65$-checkpoint query passed at $102{,}100{,}992\text{ B}$ peak memory ($31.55\times$ below the OOM-truncated ceiling, not a ratio between two completed runs). Because server worker logs for our four undiagnosed \texttt{error} runs are unavailable, we treat this as a confirmed local bottleneck rather than a diagnosis of the remote failures.
+
+\subsection{Controlled Experiment 2: symbolic identity rewrite on mod-$10$ layer~3 (\texttt{53fc5fe6})}
+In \texttt{53fc5fe6} (proving the arithmetic-progression $\psi$ bound for even moduli $q \in \{4,6,8,10\}$ up to $10^{12}$), a large integer verification step in modulo-$10$ layer~3 dominated elaboration and replay.
+Rewriting that check by proving an equivalent symbolic identity prior to numerical instantiation yielded the same-input comparison in Table~\ref{tab:exp-53fc} (locked Linux Lean~4.36.0, identical $5\text{ GiB}$ cgroup). %
+
+\begin{table}[htbp]
+\centering
+\caption{Controlled Experiment 2 (\texttt{53fc5fe6}): modulo-$10$ layer~3 direct computation vs.\ symbolic-identity rewrite under identical $5\text{ GiB}$ Linux cgroup limits.}
+\label{tab:exp-53fc}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+Implementation & Compile (s) & Compile peak (B) & Replay (s) & Replay peak (B) \\
+\midrule
+Direct integer evaluation & 107.47 & 4,319,641,600 & 43.17 & 4,219,031,552 \\
+Symbolic-identity rewrite & \textbf{4.25} & \textbf{921,350,144} & \textbf{5.41} & \textbf{648,499,200} \\
+Improvement factor & $25.3\times$ & $4.69\times$ & $7.98\times$ & $6.51\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With this rewrite, our $1{,}684{,}188$-byte frozen manuscript (\texttt{d205c6f5\ldots}, $16$ community imports) compiled locally in $2{,}397\text{ s}$ and passed full independent \texttt{checklemma} in $4{,}039.00\text{ s}$ ($92{,}193$ constants rechecked, standard axioms). %
+Online run \texttt{1796225991560619} was still rejected after $713\text{ s}$ with the diagnostic \texttt{Lean compilation exceeded the 48g memory or time limit}. We filed manual review PR~\#7636; the parent task was later published by \texttt{@haor} in commit \texttt{33a96042\ldots} (run \texttt{1796233876725359}) after \texttt{@kashiwayo-593}'s decomposition completed. %
+A follow-up draft (\texttt{c41cbe8d\ldots}) that replaced the modulo-$10$ convolution with modulo-$5$ transfer exhausted $14\text{ GiB}$ RAM plus $3\text{ GiB}$ swap at $542.14\text{ s}$ during full-file compilation. The full-file peak persisted despite the module-level savings. %
+
+\subsection{Controlled Experiment 3: $6$-wheel vs.\ $210$-wheel sieve replay (\texttt{655e5a36})}
+Before porting a published $210$-wheel sieve ($48$ coprime residue classes) to replace a $6$-wheel sieve ($2$ coprime classes) on \texttt{655e5a36}, we ran a minimal refutation benchmark under locked Windows Lean~4.36.0 (single-threaded, identical prime base table up to $63{,}245$, verifying the exact same $32$-row and $64$-row integer prime-count vectors starting at $3{,}499{,}999{,}860$). %
+
+\begin{table}[htbp]
+\centering
+\caption{Controlled Experiment 3 (\texttt{655e5a36}): $6$-wheel vs.\ $210$-wheel kernel replay verifying identical prime-count vectors from $3{,}499{,}999{,}860$.}
+\label{tab:exp-wheel}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+$h$ (periods of 210) & Wheel & Rows & Primes & Pure kernel (s) & \texttt{leanchecker} (s) & Peak WS (GiB) \\
+\midrule
+2048 & 6   & 32 & 19,599 & \textbf{3.735}  & \textbf{6.109}  & \textbf{1.50} \\
+2048 & 210 & 32 & 19,599 & 16.070 ($4.30\times$) & 17.953 & 4.35 \\
+4096 & 6   & 64 & 39,193 & \textbf{4.975}  & \textbf{7.391}  & \textbf{2.25} \\
+4096 & 210 & 64 & 39,193 & 16.002 ($3.22\times$) & 17.969 & 4.43 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Although a $210$-wheel eliminates multiples of $5$ and $7$ structurally, constructing and folding its $48$-class bitmask expressions inside the Lean kernel was $3.22\times$--$4.30\times$ slower and consumed roughly $2\times$--$3\times$ more working set than the $6$-wheel baseline.
+Running these four controlled \texttt{leanchecker} replays (summing to $49.422\text{ s}$ across the four recorded runs in Table~\ref{tab:exp-wheel}) led us to keep the $6$-wheel sieve and abandon porting the $210$-wheel implementation. %
+
+\subsection{Segmented replay, block limits, and a real Lean import collision}
+Four further observations came out of our partial certificates.
+
+\paragraph{Single-module vs.\ full-file verification (\texttt{ap-3b94f6d8-mod9}).}
+Anchored at published \texttt{bffb9888} ($10^{10}$), we compiled and independently replayed all $64$ pages covering $16{,}777{,}216$ consecutive integers ($6$ coprime classes mod~$9$, $384$ counts; roughly $2.12\text{ GiB}$ compile and $2.27\text{ GiB}$ replay per page). We also replayed $6$ upper analytic boxes down to $3.7\times 10^{11}$ and numerically checked $473{,}073$ intermediate nodes ($2{,}838{,}432$ comparisons). %
+The conditional manuscript (\texttt{ModNineConditional\allowbreak ManuscriptV2}, $1{,}631{,}979\text{ B}$, compiled in $1{,}732.55\text{ s}$) still carried an open \texttt{FinalGap} hypothesis, and its full replay was halted when the project paused; the target was published by \texttt{@laoshucike} in commit \texttt{b7e80606\ldots}. Passing single-module replays does not certify the assembled file. %
+
+\paragraph{Single-block bitmap ceiling (\texttt{grid-6d0-heavy}).}
+On the heaviest $6{,}000{,}000$-span block of \texttt{6d0e85b5} ($217{,}622$ primes across all $3{,}372$ coprime residue classes for $3 \le q \le 105$), an unconditional single-block certificate took $1{,}857{,}035\text{ B}$, $432.45\text{ s}$ to compile, and $407.55\text{ s}$ of independent kernel replay. That rules out per-block prime bitmaps under a $2\text{ MiB}$ full-interval cap. %
+
+\paragraph{Import-name collision and closure cap (\texttt{selection-20261204/\allowbreak ap-15e4}).}
+Four published theorems imply \texttt{15e4e6eb} (moduli $3 \le q \le 30$), and a conditional \texttt{Splice.lean} compiles. Yet their deduplicated transitive community closure has $24$ modules, over the $16$-module cap, and inlining the two odd roots alone reaches $3{,}085{,}111\text{ B}$ ($> 2\text{ MiB}$). Worse, importing \texttt{Task282492990738\allowbreak a7ed8a8105e2} and \texttt{Taskdda15d2a3c03\allowbreak 02f0daf61302} together in either order fails in locked Linux Lean~4.36.0 with a constant collision on the compiler-generated name \texttt{instDecidableEqTileOut.\allowbreak decEq.\allowbreak match\_1} (\texttt{diagnosis.json}: \texttt{BLOCKED\_AT\_\allowbreak REAL\_LEAN\_IMPORT}). %
+
+\paragraph{Cross-platform \texttt{.olean} reuse (\texttt{community-repro-\allowbreak k2-ce2f753}).}
+When reproducing an external community Lean~4.36.0 repository (\texttt{buchstab-switching}, PR~\#9), Windows builds had $14$ targets fail, including an out-of-memory failure in \texttt{AllEvenAssembly}. Hard-linking $6{,}732$ verified Windows \texttt{.olean} files into a Linux container with the same locked Lean~4.36.0 and rebuilding only $22$ modules gave a complete \texttt{leanchecker} top-level replay ($265$ distinct declarations, standard axioms) in $3{,}282.69\text{ s}$. %
+
+\section{Failure Taxonomy}\label{sec:failures}
+
+As of December~2, 2026 (evening ET), $12$ formally submitted tasks ($17$ distinct submissions, historical locked total $9{,}229$ points, never counted as earned score) had yielded zero points. %
+Together with pre-submission aborts, these fall into five failure modes (Table~\ref{tab:failures}).
+
+\begin{table}[htbp]
+\centering
+\caption{Five-category failure taxonomy across our $12$ uncredited formal submissions ($17$ attempts, as of December~2, 2026) and notable pre-submission halts.} %
+\label{tab:failures}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Failure mode & Representative tasks & Observed evidence and root cause \\
+\midrule
+1. Kernel timeout ($>1{,}200\text{ s}$) & \texttt{38f34598} (run \texttt{1795991594175038}), \texttt{6f12aa5e} (run \texttt{1796141569598823}) & \texttt{38f34598} passed local check in $1{,}196.082\text{ s}$ ($30{,}437$ consts, only $3.918\text{ s}$ margin) yet was submitted anyway; \texttt{6f12aa5e} ($737\text{ B}$) timed out from $3$ heavy community imports. \\
+2. Compilation resource rejection & \texttt{2ca74de9} (run \texttt{1795962099434253}), \texttt{53fc5fe6} (run \texttt{1796225991560619}), \texttt{37c554ff} \#1 (run \texttt{1796109428733900}) & \texttt{2ca74de9} extrapolated Windows $2$-thread $7.07\text{ GB}$ to Linux $4$-thread (rejected at $372\text{ s}$, PR~\#7639); \texttt{53fc5fe6} hit $48\text{g}$ limit at $713\text{ s}$ (PR~\#7636); \texttt{37c554ff} \#1 hit $16\text{g}$ limit at $62\text{ s}$ (imported full \texttt{Mathlib}). \\
+3. Queue mismatch & \texttt{38737a86} (run \texttt{1795958589018926}) & $640\text{ B}$ leaf tested only on Standard ($828.733\text{ s}$, $1{,}756$ consts), then submitted to Fast ($30\text{ s}$ cap). \\
+4. Undiagnosed server \texttt{error} / expiry & \texttt{37c554ff} \#2--\#5, \texttt{92f50977} (Issue~\#6022), \texttt{04df4eba} \#1, \texttt{ce6cc01e} \#1 & Terminal \texttt{error} with empty verdict and diagnostic. Two \texttt{37c554ff} attempts also contained a locally reproduced \texttt{k$\le$i} lexing bug on line~1298; \texttt{04df4eba} \#1 succeeded on identical-file retry after verifier patch \texttt{9c98a1da8}. \\
+5. Race closure, superseding cuts, \& calibration & \texttt{7ab97fe8} (Issue~\#7098), \texttt{3205ff2d}, \texttt{a39e4a8c}, \texttt{TwelveTail}, \texttt{b628c706}, \texttt{a7ff7d97} & Queued submissions \texttt{released/superseded} when parent or rival finished first; \texttt{b628c706} verified $37\text{ min}$ after closure; \texttt{a7ff7d97} released under static $720\text{ s}/10\text{ GiB}$ thresholds that also would have rejected the accepted benchmark \texttt{9d6d} ($733.125\text{ s}$, $10.87\text{ GiB}$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+One local check caught a separate issue before submission. On our first cut \texttt{0ebe889f}, both \texttt{lake build} and static guards passed, but \texttt{checklemma reduce} flagged an extra auxiliary declaration (\texttt{Finset.addEnergy.congr\_simp}) emitted implicitly by the \texttt{positivity} tactic; rewriting that step removed the declaration and passed verification. %
+In a similar pre-upload catch on the seven-factor line, a $710$-byte composition compiled conditionally against both accepted child statements, yet could not be uploaded because the second child had never been published to \texttt{main} (its manifest still contained $51$ legacy \texttt{PEqualNP}-prefixed definitions; Issue~\#5400). %
+
+\section{Negative Results and Method Obstacles}\label{sec:negatives}
+
+Several proof attempts stopped at a quantifier or constant barrier. Writing down those bounds kept other seats from retrying the same routes. Alongside the Li--Liu model-weight barrier in Appendix~\ref{app:liliu}, three obstructions were audited in detail:
+
+\begin{enumerate}
+  \item \emph{B13 short-window spike model (\texttt{01a5498e}).}
+  The target asked that for every sufficiently large even $n$, more than half of the $\lfloor\sqrt{n}\rfloor + 1$ even targets $n + 2j$ satisfy $|a(n+2j)| \le \varepsilon$, whereas upstream theorems only bounded long-window mean squares.
+  A model sequence equal to $1$ on even targets in $[16^k, 16^k + 2\sqrt{16^k}]$ and $0$ elsewhere has $O(n^{-1/2})$ long-window mean square on $[n, 3n]$, yet for any fixed threshold $0 < \varepsilon < 1$ it has zero good even targets ($|a(n+2j)| \le \varepsilon$) in the forward $\sqrt{n}$-window at $n = 16^k$. %
+  That refutes the long-to-short inference step (without refuting the true B13 coefficients) and led us to return the lease early (\texttt{missing\_lemma}).
+
+  \item \emph{Modulo-$19$ single-point smoothing-width obstruction (\texttt{4f6c-support}).}
+  For \texttt{4f6c6c0c} (moduli $15$--$20$), we first proved a positive interval theorem \texttt{ModNineteenCertified.\allowbreak reserved} in \texttt{CertifiedNineteen.lean}, covering all $18$ coprime residue classes mod~$19$ on $[5.95\times 10^{11}, 10^{12}]$ with margin $\ge 0.07\sqrt{n}$. That module replayed independently in $12.95\text{ s}$ with standard axioms; a separate cold single-file build \texttt{cold/\allowbreak ColdNineteen.lean} ($323{,}087\text{ B}$) compiled in $221.44\text{ s}$ and replayed in $43.23\text{ s}$. Alongside it, we formalized the conditional smoothing lemma \texttt{Conjectures.\allowbreak Goldbach.\allowbreak GmUnsmoothPsiApAux.\allowbreak WideFourF.\allowbreak part2\_norm\_error\_bound} under explicit \texttt{GRHHyp} for $2 \le c \le 64$. %
+  To test whether the same explicit formula could reach $3\times 10^{11}$, \texttt{FourFCheck.\allowbreak q19\_box\_at\_300b} in \texttt{RemainingBudget.lean} (independently replayed, standard axioms) checks every integer smoothing width $c \in \{2, \dots, 64\}$ at $n = 3\times 10^{11}$ even with low-zero costs set to zero, showing that the budget formula still overspends by at least $2.61\sqrt{n}$. %
+  This finite certificate constrains only the given analytic formula across integer widths $2$--$64$; it does not rule out other formulas or non-integer widths.
+
+  \item \emph{Strict reciprocal-prime lower bound gap (\texttt{784adf3e}).}
+  On $(10^{12}, 10^{13}]$, \texttt{MertensGrid.\allowbreak Abel.\allowbreak Pilot784.\allowbreak margin} in \texttt{Pilot784.lean} (compiled exit~$0$ under locked Lean~4.36.0; not independently replayed) uses Abel summation to show that any uniform one-sided bound $x - \psi(x) \le c\sqrt{x}$ with $c = 2.9$ suffices to add $(2.91147 - c)/(\sqrt{x}\log x)$ and close the strict-$p<x$ target. %
+  Re-running \texttt{endpoint\_probe.py} against the frozen table of $10{,}142$ certified positive zeta zeros (with conjugates) at $x = 1{,}100{,}000^2 = 1.21\times 10^{12}$ and fixed $\lambda = 2{,}500{,}001$, however, gives a normalized budget overspend of at least $30644157919279293 /\allowbreak 12099989000000000 > 2.53257$ even after relaxed prime-power compensation. This is numerical evidence scoped to the tested $\lambda$ and zero table. %
+\end{enumerate}
+
+Other audited negative findings are recorded in our local verification ledger and planned for a companion repository (to be released). They include the Mahler five-coordinate fiber counterexample ($\gg M^{1/4}$) on \texttt{50afa430}, the $10.31\times$ constant barrier for \texttt{ChenG3SwitchedUpper} on \texttt{355cea46}, two convex-hull interior mismatches across $1{,}620{,}840$ boundary-point pairs in an external V3 six-shift linear program (\texttt{linnik-v3-tool-review}), a $72$-bit rational interval count obstructing shallow-zone ($1/2$--$3/4$) dyadic cell covers (\texttt{packet-cb61a996}), and the logical equivalence of frozen target \texttt{0c047739} to $\neg\mathrm{RH}$ (\texttt{FrozenTriangle.lean}). %
+
+\section{Lessons Learned and Limitations}\label{sec:lessons}
+
+\subsection{Operational lessons}
+Five practical points stood out over the eight days.
+
+First, test the tightest bottleneck before building a full certificate. Small controlled checks on the hardest quantifier, constant, or kernel-replay step informed our decisions, as in the $6$-wheel vs.\ $210$-wheel comparison ($49.422\text{ s}$ across four \texttt{leanchecker} runs) and the $3\text{ GiB}$ checkpoint test.
+
+Second, calibrate cutoffs against accepted runs on the same machine rather than arbitrary thresholds. Our static $720\text{ s}$ / $10\text{ GiB}$ filter would have rejected the officially accepted \texttt{9d6d} benchmark ($733.125\text{ s}$, $10.87\text{ GiB}$ under $4$-CPU / $14\text{ GiB}$ Linux \texttt{runc}) and contributed to releasing \texttt{a7ff7d97} too early. %
+
+Third, measure compilation, kernel replay, and full-file assembly separately in matching Linux cgroups. Windows working-set readings missed Linux four-thread compilation peaks (\texttt{2ca74de9}), and module-level savings on \texttt{53fc5fe6} layer~3 did not remove full-file compilation spikes.
+
+Fourth, keep research parallel while funneling submission through one owner. Having one writer per frozen file, an independent audit of the exact SHA-256 hash, and same-turn submission after re-checking live eligibility prevented both file overwrites and avoidable handoff delays.
+
+Fifth, keep watching import closures, namespace collisions, and newly published theorems. Transitive import caps ($16$), source-size limits ($2\text{ MiB}$), and compiler-generated constant collisions (\texttt{ap-15e4}) can block mathematically complete splices. In the opposite direction, newly merged upstream lemmas can turn days of computation into a $9$-line proof (\texttt{04df4eba}).
+
+\subsection{Limitations}
+Four limitations restrict what can be generalized from this run.
+First, the sample is small and skewed: only $7$ proofs were credited, and one $583$-byte splice (\texttt{04df4eba}) provided $81.1\%$ of all proof/cut points, so these counts cannot establish long-run win rates for splicing versus certificate generation.
+Second, we did not log complete per-seat wall-clock hours or token counts across every run, so we cannot rank models or agent roles by cost efficiency. %
+Third, the platform changed throughout the eight days, including closing cut submissions, updating verifier stack settings (\texttt{9c98a1da8}), and adding new library modules; local Docker/\texttt{runc} timings do not map linearly onto remote \texttt{runsc} workers.
+Fourth, only officially accepted proofs, full-file replays, and explicitly marked single-module replays (such as the $21$ Li--Liu modules and $15$ positive-rank modules listed in their replay manifests) passed independent \texttt{leanchecker} replay; source-only scans of conditional modules do not prove their transitive dependencies axiom-free.
+
+\section{Acknowledgements and AI Assistance Statement}\label{sec:ack}
+
+We thank the maintainers and contributors of the \texttt{goldbach-proofs} project, the community circle-method/GRH toolkit, and the upstream contributors whose published Lean modules (in particular \texttt{Task845e4537}, \texttt{Task205278aa}, \texttt{FareyHyperbola\allowbreak Rectangles}, and Droll's \texttt{goldbach-frontier} library) enabled our proofs and experiments.
+This study and manuscript were produced under the author's direction using a multi-agent LLM workflow: GPT-based agents handled mathematical derivation, Lean~4 formalization, benchmarking, and mathematical auditing; a Claude-based agent handled independent proof review, verification gating, orchestration, and official CLI submission; a Gemini-based agent handled candidate screening, inventory reconciliation, and LaTeX drafting; and a read-only audit seat checked score ledgers and attribution boundaries.
+Formal statements labeled ``Official Accepted'' or ``Replay'' were checked independently by the Lean~4.36.0 kernel (\texttt{checklemma} / \texttt{leanchecker}), with standard axioms confirmed wherever \texttt{checklemma} or declaration-level \texttt{\#print axioms} output is recorded.
+
+\appendix
+\section{Model-Weight Obstruction for the Li--Liu Signed-Tail Target}\label{app:liliu}
+
+This appendix summarizes our Lean~4 work on the frozen production targets \texttt{L-goldbach-\allowbreak li-liu-\allowbreak miss-signed-tail} and \texttt{L-goldbach-\allowbreak li-liu-\allowbreak miss-positive-rank}, which stem from the Li--Liu spectral framework~\cite{LiLiu} and Fu's first-scale formalization~\cite{FuLean}.
+The $21$ modules listed in \texttt{candidates/\allowbreak li-liu-signed-density/\allowbreak kernel-replay.json} ($21/21$ exit~$0$) and the $15$ companion modules listed in \texttt{candidates/\allowbreak li-liu-positive-rank/\allowbreak uniform-replay.json} ($15/15$ exit~$0$) were replayed individually by \texttt{leanchecker} under locked Linux Lean~4.36.0. Those manifests record exit codes only; standard-axiom verification applies to declarations with explicit \texttt{\#print axioms} output, such as \texttt{OfficialInput} and \texttt{SignedDensity.\allowbreak all\_frozen\_\allowbreak bins\_dilutable}. The global signed-tail target remains open and unsubmitted. %
+
+\subsection{Uniform covariance reduction under full-conductor GRH}
+Let $X/2 \le N \le X$ with $N$ even, set $k := \max(1, \lfloor(\log N)^2\rfloor)$ and $Q := \lfloor X^{1/3}/2\rfloor$, and let $w_i(m) := b_i(m/N)^2$ ($0 \le i < 2k$, matching \texttt{i : Fin (2*l)} in Lean) denote the $2k$ frozen mirrored window weights, each vanishing outside $(3/8, 5/8) \setminus \{1/2\}$.
+Using the finite Ramanujan model $g_Q(m) := \sum_{q \le Q} \mu(q) c_q(m)/\varphi(q)$ and centered residual $d_Q(m) := \Lambda(m) - g_Q(m)$, define the coprime-filtered weighted prime-pair sum (\texttt{SignedBinWitness.\allowbreak binMass}, shown equal to the unrestricted sum over $1 \le m < N$ by \texttt{FrozenCenter.\allowbreak binMass\_full}) and the unrestricted two-point residual correlation %
+\begin{align*}
+  G_i &:= N^{-1} \sum_{\substack{1 \le m < N \\ \gcd(m,N)=1}} w_i(m)\,\Lambda(m)\,\Lambda(N - m), \\
+  R_i(N, Q) &:= N^{-1} \sum_{1 \le m < N} w_i(m)\, d_Q(m)\, d_Q(N - m).
+\end{align*}
+Binding full-conductor Dirichlet GRH to the upstream theorem \texttt{LFunction\_\allowbreak eq\_zero\_re}, our replayed module \texttt{OfficialInput.lean} establishes:
+\begin{proposition}[\texttt{OfficialInput.\allowbreak project\_uniform\_\allowbreak covariance} and \texttt{project\_covariance\_\allowbreak pays}]\label{prop:liliu-cov}
+Under the project's full-conductor GRH theorem, for all sufficiently large $X$, every even $N \in [X/2, X]$, and every frozen window index $i$,
+\[
+  \bigl|G_i - \sigma_N - R_i(N, Q)\bigr| \le 22\,\sigma_N X^{-1/120},
+\]
+where $\sigma_N$ is the frozen singular series.
+Consequently, for sufficiently large $X$, exhibiting even a single window $i$ with $R_i(N, Q) \ge -3\sigma_N / 32$ implies $G_i \ge 7\sigma_N / 8$.
+\end{proposition}
+On paper (not yet end-to-end formalized in Lean), combining shifted $L^2$ bounds for $F(t) = \sum_{m \le X} d_Q(m) e(mt)$ with second-derivative decay of the periodicized window weights bounds the number of even $N \in [X/2, X]$ having any window $G_i < 7\sigma_N/8$ by $O(\sqrt{X}\log^{10} X)$. %
+Combining the spectral-rank branches with our replayed \texttt{PrimeConsequence.lean}, however, shows that the target requires central true prime pairs for every sufficiently large eligible even $N$, so an exceptional-set bound alone cannot close the universal quantifier.
+
+\subsection{Model-weight dilution obstruction ($\forall N\,\exists f$)}
+To test whether one-dimensional prime statistics suffice for a pointwise window lower bound, we ported Droll's unconditional dilution construction (\texttt{Barrier2.lean}~\cite{DrollFrontier}) into Lean~4.36.0 and connected it to all frozen windows, coprimality conditions, and $\sigma_N$ in \texttt{Dilution.lean} (independently replayed, standard axioms):
+
+\begin{proposition}[\texttt{SignedDensity.all\_frozen\_bins\_dilutable}]\label{prop:dilution}
+For every integer $N \ge 17$, there exists a weight function $f : \N \to \R$ (depending on $N$, i.e., with quantifier order $\forall N\,\exists f$) supported solely on primes $p < N$ with $0 \le f(p) \le 2\log p$, such that:
+\begin{enumerate}
+  \item $|\sum_{1 \le m \le y} (f(m) - \mathbf{1}_{\mathrm{prime}}(m)\log m)| \le 7\log N$ for all $y \le N$ (and the corresponding bounded-variation summation-by-parts bound with factor $7\log N$ holds for all $w : \N \to \R$);
+  \item for every modulus $1 \le q \le N^2$, every Dirichlet character $\chi \pmod q$, and every $y \le N$, the character-sum deviation from the prime weight is at most $26\sqrt{y+1}\log N$;
+  \item for every integer $0 \le j \le N^3$ and every $y \le N$, the same deviation bound $26\sqrt{y+1}\log N$ holds at the additive frequency $j/N^3$;
+  \item yet $f(a)f(b) = 0$ for all natural numbers $a, b \in \N$ with $a + b = N$, so every frozen window pair sum (\texttt{windowPair}) at every resolution $\ell$ and zero-based index $0 \le i < 2\ell$ evaluates identically to $0$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Scope and relation to the parity barrier}
+Proposition~\ref{prop:dilution} has a clear scope limit: because the quantifier is $\forall N\,\exists f$ (allowing the model weight $f$ to depend on $N$), the construction cannot be substituted back for the fixed von Mangoldt function $\Lambda$.
+It rules out deriving a pointwise lower bound on frozen window pair sums solely from nonnegative prime support and the listed one-dimensional prefix, character, and additive-grid statistics. In that sense it gives a formal example analogous to the classical parity barrier in sieve theory (cf.\ Friedlander and Iwaniec~\cite{FriedlanderIwaniec1998}, who use bilinear information to break parity).
+Consequently, a pointwise proof needs information beyond these tests. Natural candidate inputs include two-point arithmetic of the fixed function $\Lambda$ or the specific structure of the Li--Liu $L'/L$ operator kernel.
+In a companion investigation of \texttt{li-liu-positive-rank} ($15$ modules listed in \texttt{uniform-replay.json}), we produced a finite exact-integer certificate of $108$ directions exceeding the frozen spectral threshold at $N = 32{,}768$ (zero-based window~$172$, containing the prime pair $15{,}559 + 17{,}209$), together with a paper-and-pencil upper bound showing that the direct central reflection line contributes at most $O(\sqrt{k})$ high-spectrum directions in the full Hardy space, which is insufficient for the target rank $k = \lfloor(\log N)^2\rfloor$. %
+
+\begin{thebibliography}{9}
+
+\bibitem{DrollFrontier}
+A.~D.~Droll,
+\emph{goldbach-frontier} (v0.1.0, commit \texttt{4e22ecaf}), Lean~4 repository,
+\url{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier}, 2026.
+
+\bibitem{FriedlanderIwaniec1998}
+J.~Friedlander and H.~Iwaniec,
+\emph{Asymptotic sieve for primes},
+Ann.\ of Math.\ (2) \textbf{148} (1998), no.~3, 1041--1065 (\href{https://arxiv.org/abs/math/9811186}{\texttt{arXiv:math/9811186}}).
+
+\bibitem{FuLean}
+L.~Fu,
+\emph{The Li--Liu spectral hypotheses in Lean} (commit \texttt{56090686}), Lean~4 repository,
+\url{https://github.com/RaymondVoldemortFu/li-liu-spectral-hypotheses-lean}, November~2026. %
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in \emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}, Springer, 2021, pp.~625--635.
+
+\bibitem{LiLiu}
+J.~Li and J.~Liu,
+\emph{A conditional proof of the Goldbach conjecture},
+Shandong University, Mathematical Research Center, preprint, November~13, 2026,
+\url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}
+(PDF: \url{https://mrc.sdu.edu.cn/__local/6/14/8E/28753731EE31D7635BAF60732C2_0C644604_2CE958.pdf}).
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+
+\end{thebibliography}
+
+\end{document}

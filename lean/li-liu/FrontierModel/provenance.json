@@ -1,0 +1,46 @@
+{
+  "repository": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier",
+  "release": "v0.1.0",
+  "revision": "4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5",
+  "doi": "10.5281/zenodo.24657047",
+  "original_license": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/LICENSE",
+  "inputs": {
+    "Defs": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/Defs.lean",
+      "sha256": "5919467ce2d333014fe9306ca1d17b94fe6a8bc2759b550e2743ee93bd5e230c"
+    },
+    "ModelMajorAux1": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/ModelMajorAux1.lean",
+      "sha256": "df89e7b41e60f2b2569b8527124a8d488836877420c275cefd2e693756e19d72"
+    },
+    "ModelCountAux1": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/ModelCountAux1.lean",
+      "sha256": "3cbd40912513372a4ae55650419a2042842dc3b2e23490eea4611b98d5f7175c"
+    },
+    "ModelCountAux2": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/ModelCountAux2.lean",
+      "sha256": "725547df347a52f1e8a959309e5b413b808cb8854b62445a1b169408ee7d4fcb"
+    },
+    "ModelMajorAux2": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/ModelMajorAux2.lean",
+      "sha256": "aa62f1f230c48097e6e58166b30da139ee02536d813c32bb9e3b4cd077566b3e"
+    },
+    "ModelMajorAux3": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/ModelMajorAux3.lean",
+      "sha256": "8fa9c302d6d1f10df918e752d2d5eb5a576e0c0fe106ffe8453dd77b4171b05d"
+    },
+    "ModelMajor": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/ModelMajor.lean",
+      "sha256": "b5df4456f76548ce73d21ce9b6d966a285b19a85d8304ea02c6c654775e014ce"
+    },
+    "ClassModel": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/PowerSavingGapAuxModel.lean",
+      "sha256": "6205ac8731f6811197ec0e4108a12f3f8430d99daa70a2d280fe42ca406d5b45",
+      "note": "Four definitions from PowerSavingDefs inlined; calculation made public."
+    },
+    "Fourier": {
+      "origin": "2batsloverandomartifactromps-dotcom-goldbach-frontier-4e22eca/lean/Goldbach/Fourier.lean",
+      "sha256": "2743e1153b3f64a47801654e02ca416df14937e8c0bfcedb14eb5eda82e0d17b"
+    }
+  }
+}
