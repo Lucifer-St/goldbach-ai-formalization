@@ -4,7 +4,7 @@ title: "AI-assisted Lean 4 formalization of Goldbach sub-lemmas: papers, proofs 
 authors:
   - family-names: Liu
     given-names: Xingyun
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-05
 license: Apache-2.0
 repository-code: "https://github.com/Lucifer-St/goldbach-ai-formalization"

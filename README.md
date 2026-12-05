@@ -4,6 +4,12 @@ Author: Xingyun Liu (platform handle `@lucifer-st` on the goldbach-proofs projec
 
 This repository accompanies two preprints written from an eight-day study (28 November - 5 December 2026) in which a human-directed team of LLM agents worked on the public crowdsourced formalization project <https://github.com/CGandGameEngineLearner/goldbach-proofs>. The Goldbach conjecture itself remains open; nothing here claims progress on it.
 
+## Archived publications
+
+- Paper A (finite fields): [10.5281/zenodo.24873036](https://doi.org/10.5281/zenodo.24873036)
+- Paper B (multi-agent formalization): [10.5281/zenodo.24873038](https://doi.org/10.5281/zenodo.24873038)
+- Software and proof archive (v1.0.0): [10.5281/zenodo.24873000](https://doi.org/10.5281/zenodo.24873000)
+
 ## Contents
 
 | Path | What it is | Evidence level |
