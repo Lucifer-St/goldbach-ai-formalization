@@ -1,0 +1,34 @@
+{
+  "point": 1210000000000,
+  "sqrt": 1100000,
+  "strict_endpoint_is_composite": true,
+  "normalization": "multiply prime-sum error by sqrt(x)*log(x)",
+  "source_sha256": "a9b6ce4721042bbaaa15a43fae25afb596a7b93db7b7a5eeb23522db8f294b89",
+  "distinct_positive_boxes": 10142,
+  "multiplicities_used": "one guaranteed occurrence per box and its conjugate",
+  "range_of_fixed_method": "G6 fixed lambda 2500001, published coefficient 29.91",
+  "fixed_cost_before_gain_optimistically_dropping_34": {
+    "fraction": "607/20",
+    "decimal": 30.35
+  },
+  "phase_independent_gain_cap": {
+    "fraction": "17232152663/1000000000",
+    "decimal": 17.232152663
+  },
+  "all_prime_power_credit_cap": {
+    "fraction": "21998899251/3024997250",
+    "decimal": 7.272370000005785
+  },
+  "favorable_absolute_integral_credit": {
+    "fraction": "21/400",
+    "decimal": 0.0525
+  },
+  "frozen_allowance": {
+    "fraction": "8151/2500",
+    "decimal": 3.2604
+  },
+  "positive_excess_lower_bound": {
+    "fraction": "30644157919279293/12099989000000000",
+    "decimal": 2.532577336994215
+  }
+}

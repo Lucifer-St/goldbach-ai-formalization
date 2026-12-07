@@ -1,0 +1,25 @@
+{
+  "commit": "8e6c0d39737bec8b41280a9b2c2b729de85cee1e",
+  "modules": {
+    "Task647b6b0fc8cb8af726d26c3b": {
+      "url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/8e6c0d39737bec8b41280a9b2c2b729de85cee1e/lean/Conjectures/Cuts/Task647b6b0fc8cb8af726d26c3b.lean",
+      "sha256": "8e86ef2ef827885d508147d81f347815a1e5d982a5bb940a10812e852dd24ee5",
+      "matches": true
+    },
+    "Task7beeddf299b6c1a134d9ee3f": {
+      "url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/8e6c0d39737bec8b41280a9b2c2b729de85cee1e/lean/Conjectures/Cuts/Task7beeddf299b6c1a134d9ee3f.lean",
+      "sha256": "a9b6ce4721042bbaaa15a43fae25afb596a7b93db7b7a5eeb23522db8f294b89",
+      "matches": true
+    },
+    "Taskeceaf3483a0ccb96f1573838": {
+      "url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/8e6c0d39737bec8b41280a9b2c2b729de85cee1e/lean/Conjectures/Cuts/Taskeceaf3483a0ccb96f1573838.lean",
+      "sha256": "cf79dd738d842661116a71a5d4007a02eaff46ad5c7bbe7d56755b559f0e3443",
+      "matches": true
+    },
+    "Taskcd315a96cb913a3f0fd857f8": {
+      "url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/8e6c0d39737bec8b41280a9b2c2b729de85cee1e/lean/Conjectures/Cuts/Taskcd315a96cb913a3f0fd857f8.lean",
+      "sha256": "98cb8116b96101ae4c24a3885847e231fff6d966bd65a90f8314ad6292064e80",
+      "matches": true
+    }
+  }
+}

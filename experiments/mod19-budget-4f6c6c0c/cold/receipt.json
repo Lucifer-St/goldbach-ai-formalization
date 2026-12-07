@@ -1,0 +1,35 @@
+{
+  "source_sha256": "9120952603877848a59318813eccfaf8bedd2155b9cd2dd0d9e550c589512063",
+  "bytes": 323087,
+  "input_hashes": {
+    "PublishedChecker20.lean": "90d56c7bd77f88f985b978c4a91c8a08f0cff7373446c4e79cc7bdc5525e92ce",
+    "PublishedTailCore.lean": "4660e9d1acf48a6448d765cc6df64164571d3a40ff859a8141d4928ed4467d72",
+    "PublishedZetaCore.lean": "8ad4392b93fb3138413bb6ffb6401faa4f869e1d29058b778a5797a25c6c6696",
+    "PublishedRouteCore.lean": "104912c85078a94437fe8c23b68019081d7266b9dd9c22f51d0722ea410df977",
+    "RootsNineteen.lean": "17490e47a23f24bcc1199fce4f1df39eac26ef02fb9e6e9214cbbbd7a310339f",
+    "Zero19Row8.lean": "127c6719b538d9e5b7a22cc3b56b74f2f548e4043df2ced8c4c106dff8592c37",
+    "Zero19Rows.lean": "7e399dc0a6e22ba72e1a393571d31fe6da861b724d5a9cc65735bc3a93a6d62d",
+    "Zeros19.lean": "d1c955ab3249f87f966811eee582367bd7184236e7ac01dc6989e1f2ff2faae8",
+    "MassNineteen.lean": "c3955db763179905f0dbc05f0ad3202665014999a4783e0bb8ead5bcf488436f",
+    "SharpNineteen.lean": "502c31031517c694353399ae3861f990fbfc87f8bf4d7bafbfd3220ca98cafc8",
+    "BoxesNineteen.lean": "8c08a54edeb5c6cec63be52b3a28e5eba8a38029c6ad57a34d32b3bdf417e276",
+    "CertifiedNineteen.lean": "ff9795179d23e9a4c46fe5532c6ba87bb8a60895763981ef81c70eee7b032627"
+  },
+  "static_guard": 0,
+  "proof_scope": "full 19-band for 595000000000 <= n <= 1000000000000, all reduced residues",
+  "memory_limit": 6442450944,
+  "swap": 0,
+  "sources_mounted": "single file and previously matched stock community library",
+  "stages": {
+    "compile": {
+      "exit": 0,
+      "wall_seconds": 221.44,
+      "cgroup_peak_bytes": 6442450944
+    },
+    "replay": {
+      "exit": 0,
+      "wall_seconds": 43.23,
+      "cgroup_peak_bytes": 1161293824
+    }
+  }
+}

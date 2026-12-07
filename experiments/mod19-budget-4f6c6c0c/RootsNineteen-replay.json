@@ -1,0 +1,14 @@
+{
+  "module": "RootsNineteen",
+  "phase": "replay",
+  "exit": 0,
+  "wall_seconds": 5.02,
+  "source_sha256": "17490e47a23f24bcc1199fce4f1df39eac26ef02fb9e6e9214cbbbd7a310339f",
+  "cgroup_peak_bytes": 418414592,
+  "limit_bytes": 4294967296,
+  "swap_bytes": 0,
+  "lean_threads": 1,
+  "gm_public_sha256": "bd98820ac3736cd87a4b81354dc6322ae621be1b04f3e7e7a6eebddc2892f246",
+  "gm_olean_sha256": "536d4b7526b3ef373ed05f9694bbc6910c1aac872f66260f3073009cee7f6168",
+  "object_sha256": "88c0d1da350ce1d870026e99b497b06d908daa756d682d343aeab1f5a9a850f5"
+}

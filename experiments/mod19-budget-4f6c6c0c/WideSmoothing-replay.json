@@ -1,0 +1,14 @@
+{
+  "module": "WideSmoothing",
+  "phase": "replay",
+  "exit": 0,
+  "wall_seconds": 5.0,
+  "source_sha256": "8725f4576070d165eb27a4b88c2b2e33d85b1627b97a46abe16f1e3dd1fa44b3",
+  "cgroup_peak_bytes": 480399360,
+  "limit_bytes": 4294967296,
+  "swap_bytes": 0,
+  "lean_threads": 1,
+  "gm_public_sha256": "bd98820ac3736cd87a4b81354dc6322ae621be1b04f3e7e7a6eebddc2892f246",
+  "gm_olean_sha256": "536d4b7526b3ef373ed05f9694bbc6910c1aac872f66260f3073009cee7f6168",
+  "object_sha256": "d1e95e4ba53a50fdae5192feb2eb445017529be15ddb1d86526a19425e477e6a"
+}

@@ -1,0 +1,14 @@
+{
+  "module": "RemainingBudget",
+  "phase": "replay",
+  "exit": 0,
+  "wall_seconds": 12.36,
+  "source_sha256": "f37c1f8108667a9433ac34abd808e03702fa40eaf6a051b929130bee2bf9026d",
+  "cgroup_peak_bytes": 632377344,
+  "limit_bytes": 4294967296,
+  "swap_bytes": 0,
+  "lean_threads": 1,
+  "gm_public_sha256": "bd98820ac3736cd87a4b81354dc6322ae621be1b04f3e7e7a6eebddc2892f246",
+  "gm_olean_sha256": "536d4b7526b3ef373ed05f9694bbc6910c1aac872f66260f3073009cee7f6168",
+  "object_sha256": "a3e9a11b89b7acc4adc411b5099aefd38673a0ddff2c027d1910354b21723f71"
+}

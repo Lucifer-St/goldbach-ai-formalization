@@ -21,6 +21,8 @@ This repository accompanies two preprints written from an eight-day study (28 No
 | `lean/li-liu/` | Modules for the Li-Liu signed-tail model-weight obstruction (Paper B, Appendix) and the positive-rank investigation. `replay-signed-tail.json` and `replay-positive-rank.json` list the 21 and 15 modules that passed independent `leanchecker` replay; other files are their local dependencies. | Single-module replay (listed modules only) |
 | `lean/li-liu/FrontierModel/` | Vendored from goldbach-frontier v0.1.0, commit `4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5` (DOI 10.5281/zenodo.24657047), Apache-2.0; see its `LICENSE` and `provenance.json`. | Upstream |
 | `experiments/checkpoint-37c554ff/` | Self-contained Lean sample for Controlled Experiment 1 of Paper B (65-slot cumulative rank checkpoints, 63 endpoints). | Kernel `decide` |
+| `experiments/mod19-budget-4f6c6c0c/` | Mod-19 high-range certificate and the finite smoothing-width budget obstruction at `n = 3*10^11` (Paper B, Section 7). See its README. | Single-module replay (listed modules) |
+| `experiments/prime-reciprocal-784adf3e/` | Sufficient-condition Lean reduction and exact single-point budget gap for `784adf3e` (Paper B, Section 7). See its README. | Compiled; exact rational check |
 | `tools/` | `heartbeat.py` (research-heartbeat reporter via the official platform client) and `zhankuang.py` (read-only status aggregator over the public API), with offline unit tests. | Engineering |
 
 ## Building
