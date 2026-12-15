@@ -1,0 +1,12 @@
+F_3: 3 exact T^3+1 (characteristic-three) slice checks.
+F_3: 3 fixed-d means; 27 translations contributing to exact independent joint distributions.
+F_3: 9 target counts; 9 fixed-c shift covariance checks; no discrepancy.
+F_9: 9 exact T^3+1 (characteristic-three) slice checks.
+F_9: 9 fixed-d means; 243 translations contributing to exact independent joint distributions.
+F_9: 81 target counts; 81 fixed-c shift covariance checks; no discrepancy.
+F_27: 27 exact T^3+1 (characteristic-three) slice checks.
+F_27: 27 fixed-d means; 2187 translations contributing to exact independent joint distributions.
+F_27: 729 target counts; 729 fixed-c shift covariance checks; no discrepancy.
+F_81: 81 exact T^3+1 (characteristic-three) slice checks.
+F_81: 81 fixed-d means; 19683 translations contributing to exact independent joint distributions.
+F_81: 6561 target counts; 6561 fixed-c shift covariance checks; no discrepancy.

@@ -1,0 +1,527 @@
+{
+  "date": "2026-12-15",
+  "scope": "Local module compilation and leanchecker replay only. Imported objects were reused. See supplement/README.md for dependencies and excluded results.",
+  "lean": "4.36.0",
+  "modules": {
+    "C": [
+      {
+        "name": "BlueChar3CubicGoldbachSecondaryTerm",
+        "sha256": "3bcfb9171f4c2ae18f97c2e76ec8f87152c81673bdd722863525c2e796af4a90",
+        "compile": {
+          "exit": 0,
+          "seconds": 337.5
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 16.67
+        },
+        "linter_warnings": 16,
+        "axiom_output": []
+      },
+      {
+        "name": "FqtCovariance",
+        "sha256": "b3ba11c865e60427da8303bf604db7fbc30fcffb3d0420227494830b1789491a",
+        "compile": {
+          "exit": 0,
+          "seconds": 10.91
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 11.62
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.HK' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.autocorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.KK' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.HH' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.KH' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "name": "FqtTrace",
+        "sha256": "72ac6c379f0e40780b0b8b2aead201612cfc096220c1ff7554520a7b35211d93",
+        "compile": {
+          "exit": 0,
+          "seconds": 10.89
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 12.17
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.char3_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ternary_char' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.sum_K' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.sum_H' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "name": "FqtIntegerLaw",
+        "sha256": "65b5b939a7e053a49480dc199959fd2a5c7bfe8775356144f473488236c3cb74",
+        "compile": {
+          "exit": 0,
+          "seconds": 10.19
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 10.88
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.centered_eq_D' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.mean_int' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.cov_int' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.variance_int' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "name": "FqtGoldbachCovariance",
+        "sha256": "9b646b9c428977127006851b336875094538d897d9cf1de1ad003a9959812e23",
+        "compile": {
+          "exit": 0,
+          "seconds": 18.19
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 15.06
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'Conjectures.Goldbach.BlueChar3CubicGoldbachSecondaryTerm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.pair_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.pair_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.pair_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "name": "FqtQuadraticKernel",
+        "sha256": "07f5053b2bf6b9445aab087fff7b4795057063dfc63086f6ce3bcf6ddab11be0",
+        "compile": {
+          "exit": 0,
+          "seconds": 9.99
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 11.23
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtKernel.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtKernel.translate_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtKernel.delete_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "002ac71ed25540a4b6df25240696d2d176f03ab368b8860de03ce4b845ff4f41",
+        "compile": {
+          "exit": 0,
+          "seconds": 29.7
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 24.73
+        },
+        "name": "FqtTranslations",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.R_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.coord_affine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.coords_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.coords_indep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.translated_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.translated_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.total_indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.slice_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.relative_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.spectrum_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.relative_indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.spectrum_indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.G_sq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ft_inv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ft_K' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ft_H' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ft_D' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.triple_transform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ft_D_cube' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.triple_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.coord_progression' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.progression_moment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "0547d1240098db37da88982c57d84c7747c47079fd772e00045bfc8bc64af715",
+        "compile": {
+          "exit": 0,
+          "seconds": 21.91
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 18.89
+        },
+        "name": "FqtThird",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.sides_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.sides_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.moment_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.moment_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.totals_not_jointly_indep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.spectra_not_jointly_indep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.ft_D_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.generic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.moment_line' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.moment_special' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.moment_generic' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "88176f74dfbd26a7f375b900d56db400b438c19221be30ae11be736bbaad8930",
+        "compile": {
+          "exit": 0,
+          "seconds": 14.33
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 14.88
+        },
+        "name": "FqtSupport",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.quadratic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.slice_character' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.correction_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.slice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.slice_support' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.eligible_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.forced_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.support_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.absolute_recover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.absolute_dependent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "42120dc8948ef9ea0d008117d8659368ce9dc3c1aa1fa0f0f55b1d51ab9f517d",
+        "compile": {
+          "exit": 0,
+          "seconds": 16.17
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 13.67
+        },
+        "name": "FqtMultiplicities",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'FqtCov.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.character_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.table_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.complete_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.k2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.h2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.correction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.odd_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.twiceY_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'FqtCov.even_table' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    ],
+    "D": [
+      {
+        "name": "R5CircleDense",
+        "sha256": "0c895aefdec0b0064ad6cc6d5df8ce36944c2d577b9a5bd83aced11fe70c4e53",
+        "compile": {
+          "exit": 0,
+          "seconds": 25.42
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 16.95
+        },
+        "linter_warnings": 6,
+        "axiom_output": []
+      },
+      {
+        "name": "R5CircleDensity",
+        "sha256": "13c986256e2a35e132cbde874a127c81573c4b758fb3bee2d93ebe119e3657cb",
+        "compile": {
+          "exit": 0,
+          "seconds": 26.36
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 19.45
+        },
+        "linter_warnings": 12,
+        "axiom_output": []
+      },
+      {
+        "name": "CheckR5",
+        "sha256": "66d3c0c030051708587734ebf8a1e7a4a8fb41b121249706aec9f6e937fc499a",
+        "compile": {
+          "exit": 0,
+          "seconds": 19.45
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 15.12
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'PredecessorRadii.all_captured' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PredecessorRadii.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PredecessorRadii.small_or_dense' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SpectrumDensity.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SpectrumDensity.exceptions_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SpectrumDensity.exception_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "1fe2a1588d916c05184f79af4f1c70841d7ea44075530f1aa51664a96db070aa",
+        "compile": {
+          "exit": 0,
+          "seconds": 478.17
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 32.64
+        },
+        "name": "RadiusExceptions",
+        "linter_warnings": 7,
+        "axiom_output": [
+          "'RadiusExceptions.exceptions_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "9193332921b8d1f4f915e1a3e915e4eb40c167942022ea7f11701ab87862db44",
+        "compile": {
+          "exit": 0,
+          "seconds": 52.09
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 46.97
+        },
+        "name": "RadiusLoss",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'RadiusLoss.loss_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RadiusLoss.energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RadiusLoss.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "ad9f7a8bd02ac0bcbc8c6adcac3fbe5a6c0d6eb45bbb2c77e10cc454353c7b10",
+        "compile": {
+          "exit": 0,
+          "seconds": 22.31
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 18.66
+        },
+        "name": "RadiusAsymptotic",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'RadiusAsymptotic.loss_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RadiusAsymptotic.leading_term_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RadiusAsymptotic.almost_all' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "929f296fd3860a2600d53ede37c808d423eb99014a6c7ff3684fe4382d221f47",
+        "compile": {
+          "exit": 0,
+          "seconds": 37.62
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 36.47
+        },
+        "name": "RadiusMirror",
+        "linter_warnings": 3,
+        "axiom_output": [
+          "'RadiusMirror.four_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "9bb49e8eda2467799b32fdc77804e7a37420e575d75c07741e6f9a513893a720",
+        "compile": {
+          "exit": 0,
+          "seconds": 23.84
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 15.52
+        },
+        "name": "RadiusShift",
+        "linter_warnings": 1,
+        "axiom_output": [
+          "'RadiusShift.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "9854fcaf9207027893072e252662f583406e9a6896ac19a52b79f4d0f5eeb87d",
+        "compile": {
+          "exit": 0,
+          "seconds": 15.76
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 12.86
+        },
+        "name": "RadiusUniform",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'RadiusUniform.loss_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RadiusUniform.uniform_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    ],
+    "E": [
+      {
+        "name": "R6WalshVerified",
+        "sha256": "12220f0f38532169eb72a4f9d9859c9d8b3e8c5db41a4d8fd0bcc7036d28a072",
+        "compile": {
+          "exit": 0,
+          "seconds": 34.36
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 14.59
+        },
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'WalshEndpoints.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.A_neg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.B_neg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.tend_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.C₂_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.exact_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.B_zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.many_representations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.power_of_two_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.frozen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.tend_B' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.forced_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.exact_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.budget_as_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.weighted_shell_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.stable_of_shell_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.exact_shell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.violation_five' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'WalshEndpoints.cutoff_six' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "c4e8d4011b239027d61884b125aef3f77224952b297b5d3045009631e3a1ee43",
+        "compile": {
+          "exit": 0,
+          "seconds": 49.56
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 27.84
+        },
+        "name": "ExactShell",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'PrimeShell.prime_constant_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.prime_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.xor_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.P_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.P_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.P_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.krawtchouk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.shell_by_level' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.short_decay' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "c36639b49a09e07f3b929df6203a25d2d8df82b44f0291e470a3d63c58551ba7",
+        "compile": {
+          "exit": 0,
+          "seconds": 29.24
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 19.05
+        },
+        "name": "ShortMiddle",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'PrimeShell.short_refined' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.middle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.middle_control' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "66adc0afe8fad0349928d386db90aeb8a8fce5acbe19846c8b171fd8551c242f",
+        "compile": {
+          "exit": 0,
+          "seconds": 20.41
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 16.89
+        },
+        "name": "LongMiddle",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'PrimeShell.duality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.full_decay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.long_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "596e66d0b9c9ad2e4387f3f8a4dabfe6e70df469fb231fe77b7e878187b1caea",
+        "compile": {
+          "exit": 0,
+          "seconds": 10.5
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 14.84
+        },
+        "name": "SpectralCutoff",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'PrimeEdge.orbit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeEdge.projection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeEdge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "sha256": "9eca164a72cb2e8e86e45117e5569e0fd9903e229a3552ccc99899e43c16f70d",
+        "compile": {
+          "exit": 0,
+          "seconds": 21.89
+        },
+        "replay": {
+          "exit": 0,
+          "seconds": 16.47
+        },
+        "name": "FourthShell",
+        "linter_warnings": 0,
+        "axiom_output": [
+          "'PrimeShell.fourth_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.fourth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.fourth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.prime_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.smooth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.bessel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.prime_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.unweight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimeShell.distance_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    ]
+  }
+}

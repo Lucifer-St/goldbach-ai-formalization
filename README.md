@@ -2,7 +2,17 @@
 
 Author: Xingyun Liu (platform handle `@lucifer-st` on the goldbach-proofs project).
 
-This repository accompanies two preprints written from an eight-day study (28 November - 5 December 2026) in which a human-directed team of LLM agents worked on the public crowdsourced formalization project <https://github.com/CGandGameEngineLearner/goldbach-proofs>. The Goldbach conjecture itself remains open; nothing here claims progress on it.
+The original release accompanies two preprints written from an eight-day study (28 November - 5 December 2026) in which a human-directed team of LLM agents worked on the public crowdsourced formalization project <https://github.com/CGandGameEngineLearner/goldbach-proofs>. The Goldbach conjecture itself remains open; nothing here claims progress on it.
+
+## New research drafts · 15 December 2026
+
+[Read all three papers and the verification notes](research-drafts/README.md) · [中文导读与英文合订本](research-drafts/Collected-Drafts.pdf)
+
+- [C — Cubic Goldbach slices and three-point correlations](research-drafts/C-Slice-Spectra.pdf)
+- [D — Distinct radii from Goldbach primes](research-drafts/D-Distinct-Radii.pdf)
+- [E — Prime pairs at prescribed binary Hamming distance](research-drafts/E-Prime-Pairs.pdf)
+
+These AI-assisted drafts are open for review. Human verification is outstanding. The [Lean and numerical checks](research-drafts/supplement/README.md) cover selected statements. The archive identifiers below belong to earlier work.
 
 ## Archived publications
 
@@ -41,4 +51,4 @@ The work was carried out under the author's direction by LLM agents (GPT-based, 
 
 ## License
 
-Code and Lean sources: Apache License 2.0 (`LICENSE`), matching the goldbach-proofs and goldbach-frontier repositories. Papers (`papers/`): CC BY 4.0.
+Code and Lean sources: Apache License 2.0 (`LICENSE`), matching the goldbach-proofs and goldbach-frontier repositories. The two earlier papers in `papers/` are licensed under CC BY 4.0. That grant does not cover the manuscripts in `research-drafts/`.

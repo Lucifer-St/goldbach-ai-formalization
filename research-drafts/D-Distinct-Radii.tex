@@ -1,0 +1,899 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.18in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Distinct radii and repeated sums of squares from Goldbach primes},
+ pdfauthor={Xingyun Liu},pdfsubject={Research draft, December 15, 2026}}
+\emergencystretch=1em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+\title[Distinct radii from Goldbach primes]{Distinct radii and repeated sums of squares\\
+ from Goldbach primes}
+\author{Xingyun Liu}
+\date{December 15, 2026 \quad$\cdot$\quad Research draft}
+\subjclass[2020]{Primary 11P32, 11N36. Secondary 11B30, 11P55}
+\keywords{Goldbach primes, sums of two squares, Selberg sieve, Gowers norms}
+\begin{abstract}
+Let $M$ count the primes $p$ for which $N-p$ is prime. How many distinct
+values of $(p-1)^2+(q-1)^2$ arise from two such primes? For almost all
+even $N$ we prove that the loss from the maximum $M(M+1)/2$ lies between
+constant multiples of
+$\mathfrak S(N)^4 N^2\log\log N/(\log N)^8$ and
+$\mathfrak S(N)^4 N^2/(\log N)^7$, where $\mathfrak S$ is the binary
+Goldbach singular series. The upper bound holds for every even $N$.
+It follows from a two-dimensional sieve for eight affine forms and
+averaging the local factors over directions. For the lower bound we
+count a family of rational reflections using quantitative Gowers
+uniformity of the primes, then bound the intersections of their images.
+The exceptional set up to $X$ saves every fixed power of $\log X$.
+We also determine the leading term simultaneously for all integral
+centres $(h,h)$ with $0\le h\le N$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix an even integer $N\ge 4$ and put
+\[
+ \PP_N=\{p:p\text{ and }N-p\text{ are prime}\},\qquad M=|\PP_N|.
+\]
+The grid $\PP_N\times\PP_N$ has a built-in symmetry about the diagonal.
+For a circle centred at $(1,1)$, interchanging the coordinates gives the
+same squared radius. How often do \emph{different unordered pairs}
+give the same value? Write
+\[
+ D_h=\#\{(p-h)^2+(q-h)^2:p,q\in\PP_N\},\qquad
+ J_1=\binom{M+1}{2}-D_1.
+\]
+For example, $7,31,43\in\PP_{48}$ and
+\[
+ (7-1)^2+(43-1)^2=1800=2(31-1)^2 .
+\]
+Here $M=10$ and $54$ distinct radii occur among $55$ unordered
+pairs. In general a radius attained by $m$ unordered pairs contributes
+$m-1$ to $J_1$ and $\binom{m}{2}$ to the number of coincidences
+between such pairs. A lower bound for the latter may concentrate on
+a few radii of high multiplicity.
+
+We use natural logarithms and the normalization
+\begin{equation}\label{eq:series}
+ \SSer(N)=2\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)
+       \prod_{\substack{\ell\mid N\\\ell>2}}\frac{\ell-1}{\ell-2},
+\end{equation}
+where $\ell$ always denotes a prime. In particular
+$1\ll\SSer(N)\ll\log\log(3N)$. Set $L=\log N$.
+Throughout, a statement for \emph{almost all} even $N$ means that for
+each fixed $A>0$ the number of exceptions in $[4,X]$ is
+$O_A(X/(\log X)^A)$.
+
+\begin{theorem}\label{th:main}
+For all even $N$,
+\begin{equation}\label{eq:upper}
+ J_1\ll \SSer(N)^4\,\frac{N^2}{L^7}.
+\end{equation}
+For almost all even $N$,
+\begin{equation}\label{eq:lower}
+ J_1\gg \SSer(N)^4\,\frac{N^2\log L}{L^8}.
+\end{equation}
+In particular, for almost all even $N$,
+\begin{equation}\label{eq:relative}
+ D_1=\frac{M^2}{2}\left(1+O\left(\frac{\SSer(N)^2}{L^3}\right)\right).
+\end{equation}
+\end{theorem}
+
+The factor $1/2$ is forced by interchange. The bounds for $J_1$
+leave a factor $L/\log L$ between them. In particular, the leading
+term in \eqref{eq:relative} coexists with a growing number of genuine
+coincidences. Even the linear correction $M/2$ in the unordered-pair
+bound is smaller than the loss for almost all $N$.
+
+For integral $0\le h\le N$ define
+\[
+ A_h=\{|p-h|:p\in\PP_N\},\qquad K_h=|A_h|,\qquad
+ J_h=\binom{K_h+1}{2}-D_h .
+\]
+The map $p\mapsto |p-h|$ may itself identify primes. We remove these
+identifications before counting coincidences. Let $E_h^*$ count the
+ordered quadruples $(a,b,c,d)\in A_h^4$ for which
+\begin{equation}\label{eq:circle}
+ a^2+b^2=c^2+d^2,\qquad (c,d)\notin\{(a,b),(b,a)\}.
+\end{equation}
+
+\begin{theorem}\label{th:uniform}
+Uniformly for all even $N$ and all integers $0\le h\le N$,
+\begin{equation}\label{eq:energy}
+ 4J_h\le E_h^*\ll \SSer(N)^4\,\frac{N^2}{L^7}.
+\end{equation}
+For almost all even $N$, simultaneously for every such $h$,
+\begin{align}
+ D_h&=\frac{K_h^2}{2}\left(1+O\left(\frac{\SSer(N)^2}{L^3}\right)\right),
+ \label{eq:K}\\
+ D_h&=
+ \begin{cases}
+ \displaystyle\frac{M^2}{8}\left(1+O\left(\frac{\SSer(N)^2}{L^3}\right)\right)
+        &\text{if }2h=N,\\[5pt]
+ \displaystyle\frac{M^2}{2}\left(1+O\left(\frac{(\log L)^4}{L^2}\right)\right)
+        &\text{if }2h\ne N .
+ \end{cases}\label{eq:transition}
+\end{align}
+\end{theorem}
+
+The change at $2h=N$ comes from the exact reflection $p\mapsto N-p$.
+At other centres a reflected pair must pass four distinct prime tests.
+At $h=1$ reflection identifies no primes, giving the sharper
+\eqref{eq:relative}.
+
+\subsection*{Related work and method}
+For an unrestricted pair of primes, the corresponding problem at the
+origin is classical. In the notation of Sabuncu~\cite[\S1]{Sa}, the
+off-diagonal count $D_2(x)$ for primes at most $\sqrt{x}$ is
+$O(x/(\log x)^3)$ by Rieger's refinement~\cite{Ri} of an estimate of
+Erd\H os. Sabuncu studies higher moments and gives conditional lower
+bounds under a conjecture involving linear forms and a quadratic form
+in primes. Gou~\cite[Theorem 1.1]{Go} obtains the order of magnitude
+of every fixed moment of order $k\ge4$ unconditionally, using mixed
+moments with unrestricted sums of two squares for the lower bounds.
+In that argument only one prime pair need survive in a mixed
+moment~\cite[p.~3]{Go}. For our loss a second representation must
+still satisfy all the complementary prime conditions. We recover
+an averaging variable by letting the target vary.
+Sabuncu~\cite{Sa2} also studies restrictions on the digits of the
+represented integer. Here all four coordinates come from a single
+Goldbach set after translation and taking absolute values.
+Each prime test has a companion whose value adds to it to give $N$.
+The two tests define parallel lines, coincident modulo every odd
+prime dividing $N$. Keeping these coincidences in the sieve accounts
+for the factor $\SSer(N)^4$.
+
+The factorization and the direction average have classical precedents.
+See Erd\H os~\cite[pp.~39--40]{Er} and Rieger~\cite[Hilfssatz 7 and
+S\"atze 3--4]{Ri} for the parametrization, the mean cost of bad primes
+and the passage to distinct sums for ordinary primes.
+We sieve the two longer variables together, retaining both tests
+in each parallel pair and allowing the centre to vary with $N$. The short variables determine four directions.
+Their exceptional primes have bounded mean cost even when the common
+shift varies with $N$. Summing over their heights costs one logarithm.
+For a lower bound we use only primitive directions of height at most
+$(\log X)^{1/2}$ for $X<N\le 2X$. Allowing $N$ to vary makes the
+eight prime tests pairwise independent in their linear parts. The
+quantitative uniformity estimates of Leng~\cite{Le} and Tao and
+Ter\"av\"ainen~\cite{TT} then permit an arbitrary bounded weight in
+$N$. The resulting estimate counts coincidences for most individual
+$N$. A further sieve bounds how often two directions use the same
+unordered pair. Sections~\ref{sec:sieve}--\ref{sec:main} establish all
+the upper bounds and leading terms independently of this last argument.
+
+A closely related use of rotations and Gowers uniformity occurs in
+Ding, Li, Liu, Sun and Zhao~\cite[\S1.1, Step 2, and Proposition 3.1]{DLLSZ}.
+Their second theorem concerns many representations of $N-p$ by two
+prime squares. Here each of the four coordinates in a collision has
+its own complementary prime for the same target. The test in the
+target variable and the bound for intersections of reflected sets
+are needed to count the loss in distinct radii.
+
+\subsection*{Methodology and verification}
+The uniform upper bound uses an elementary sieve. The lower
+bound additionally uses the published uniformity results cited in
+Section~\ref{sec:transfer}. The final section records the separate
+scope of the earlier six-test formalization.
+The author selected the research programme and commissioned the
+preparation and review of these drafts. The working notes originated
+in the Haruka AI workflow. OpenAI Codex was used for mathematical
+derivations, writing, code and revisions. A prior version was supplied
+to Gemini 4 Neon High and Claude Fable 5.2 for AI-assisted scrutiny.
+The computational supplement contains the finite checks, source files
+and a description of their dependencies. These computations are not
+premises for the general theorems. Independent human verification of
+the arguments and references remains outstanding.
+
+\section{A sieve for parallel pairs of lines}\label{sec:sieve}
+
+For a nonzero integer $b$ write
+\[
+ W_j(b)=\prod_{\ell\mid b}(1-1/\ell)^{-j}.
+\]
+By \eqref{eq:series}, $W_1(N)\asymp \SSer(N)$ for even $N$, since the
+ratio of the odd local factors is $1+O(\ell^{-2})$. We also use
+$W_j(b)\ll_j(\log\log(3|b|))^j$. Indeed, Mertens' product estimate
+handles primes up to $\log(3|b|)$, and the sum of the reciprocals of
+the larger prime factors is bounded.
+
+\begin{lemma}[Box sieve]\label{lem:box}
+Let $m=1$ or $2$, and let $\cB$ be a box of $B$ consecutive integers in
+each of $m$ variables. For some primes $\ell>2k$, prescribe a nonempty
+set of forbidden residue vectors modulo $\ell$ of density
+$g(\ell)\le k/\ell$, with $k$ fixed. For some $\eta=\eta(k)>0$,
+the number of points avoiding the prescribed sets for $\ell<B^\eta$
+is at most
+\[
+ \ll_k B^m\prod_{\ell<B^\eta}(1-g(\ell))+B^{m-1/2},
+\]
+with the product restricted to the prescribed primes.
+\end{lemma}
+
+\begin{proof}
+We give the Selberg weight calculation to record its uniformity.
+Let $R=B^{1/20}$ and $z=R^\delta$, where $\delta>0$ is a sufficiently
+small constant depending only on $k$. All divisor variables below
+are squarefree products of the prescribed primes below $z$.
+Let $A_d$ count the points in the forbidden sets at all $\ell\mid d$.
+By the Chinese remainder theorem, for $d\le R^2$,
+\[
+ A_d=B^m g(d)+O(B^{m-1}d^2),\qquad g(d)=\prod_{\ell\mid d}g(\ell).
+\]
+In fact each of at most $d^m$ residue vectors contributes
+$(B/d)^m+O((B/d+1)^{m-1})$.
+For real weights $\lambda_d$ supported on $d\le R$ with $\lambda_1=1$,
+squaring the sum of the weights of the conditions met at each point
+gives the upper bound $\sum_{d,e}\lambda_d\lambda_e A_{[d,e]}$, where
+$[d,e]$ is the least common multiple.
+
+Put $w(d)=\prod_{\ell\mid d}(1-g(\ell))/g(\ell)$ and
+$G=\sum_{r\le R}1/w(r)$. Since $1/g(n)=\sum_{r\mid n}w(r)$, the
+quadratic form in the main term is
+\[
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])
+ =\sum_{r\le R}w(r)y_r^2,\qquad
+ y_r=\sum_{r\mid d}\lambda_d g(d).
+\]
+Choose $y_r=\mu(r)/(G w(r))$ for $r\le R$. Inversion gives
+$\lambda_1=1$ and
+$|\lambda_d|\le 1/(g(d)w(d))\le 2^{\omega(d)}\le d$,
+where $\omega(d)$ counts distinct prime divisors. Thus the main term is
+$B^m/G$ and the total error is $O(B^{m-1} R^8)$.
+
+The unrestricted sum of $1/w(r)$ is $\prod_{\ell<z}(1-g(\ell))^{-1}$.
+Under the probability measure proportional to these weights,
+$\E\log r=\sum_{\ell<z}g(\ell)\log\ell\ll k\log z$ by Mertens'
+estimate. Choose $\delta$ so this is at most $(\log R)/2$. At least
+half the mass has $r\le R$, which proves the claim with
+$\eta=\delta/20$. Bounded $B$ is covered by enlarging the constant.
+\end{proof}
+
+\begin{lemma}[Paired tests]\label{lem:lines}
+Let $F_i(x,y)$, $1\le i\le j$, be integral affine forms with nonzero,
+pairwise nonparallel gradients. Let $Q$ be a positive integer. Choose a
+nonzero integer $b$ divisible by $Q$ and by all pairwise gradient
+determinants, and such that every gradient is nonzero modulo every
+$\ell\nmid b$. In a box with sides $B\ge 3$ the number of points
+at which all
+\begin{equation}\label{eq:paired}
+ F_i/Q,\qquad N-F_i/Q\qquad(1\le i\le j)
+\end{equation}
+are positive integer primes is
+\[
+ \ll_j \frac{B^2}{(\log B)^{2j}}\SSer(N)^j W_{2j}(b).
+\]
+\end{lemma}
+
+\begin{proof}
+For $\ell>4j$ with $\ell\nmid b$, exclude the lines
+$F_i=0,QN$ over $\F_\ell$. Their number is
+$k_\ell=2j-j\1_{\ell\mid N}$. Each has $\ell$ points and two distinct
+lines intersect in at most one point. Hence
+\[
+  \frac{k_\ell}{\ell}-\frac{\binom{2j}{2}}{\ell^2}
+       \le g(\ell)\le \frac{k_\ell}{\ell}.
+\]
+Use Lemma~\ref{lem:box} with $k=2j$. By comparison with
+$(1-1/\ell)^{k_\ell}$, whose relative error is $O_j(\ell^{-2})$, the
+product in that lemma is
+$\ll_j(\log B)^{-2j}W_j(N)W_{2j}(b)$. If a prime in
+\eqref{eq:paired} is itself below $B^\eta$, the point can be lost
+to the sieve. Each of the $O_j(B^\eta)$ resulting equations describes
+a line with at most $B$ points. This error and the box error are
+absorbed into the stated bound.
+\end{proof}
+
+For the following form of the direction average compare
+Rieger~\cite[Hilfssatz 7]{Ri}.
+\begin{lemma}[Mean cost of a direction]\label{lem:mean}
+For fixed $j$ and $H\ge 2$,
+\begin{equation}\label{eq:dir}
+ \sum_{2\le u\le H}\frac1{u^2}
+   \sum_{1\le v<u} W_j(2uv(u^4-v^4))\ll_j \log H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the inner sum remove the factors at primes dividing $2u$, at cost
+$W_j(2u)$. For the others, $v(u^4-v^4)$ has at most five roots modulo
+each prime. Expand the remaining product as a divisor sum by writing
+$(1-1/\ell)^{-j}=1+c_\ell/\ell$ with $0<c_\ell\le C_j$. The Chinese
+remainder theorem bounds the sum over $v$ of this remaining product by
+\[
+ \sum_{d\le u^5}\frac{\mu^2(d)(5C_j)^{\omega(d)}}d
+       \left(\frac{u}{d}+1\right)\ll_j u.
+\]
+The first term uses a convergent Euler product. The second is
+$O_j((\log(2u))^{5C_j})=O_j(u)$ by Mertens' estimate.
+Counting multiples of $d$ in the analogous expansion gives
+$\sum_{u\le H}W_j(2u)\ll_j H$. Partial summation now proves
+\eqref{eq:dir}.
+\end{proof}
+
+\section{The upper bound and the leading terms}\label{sec:main}
+
+\subsection{From coincidences to loss}
+For a squared radius $n$ represented by $A_h$, let $m_n$ be its
+number of unordered representations and let $\epsilon_n$ be the
+indicator of a diagonal representation. There can be at most one
+diagonal representation since the coordinates are nonnegative.
+The $m_n$ orbits under interchange have sizes $2$ except for the
+possible singleton. Summing the products of the sizes of two
+distinct orbits in both orders gives
+\begin{equation}\label{eq:loss}
+ E_h^*=4\sum_n(m_n-1)(m_n-\epsilon_n),\qquad
+ J_h=\sum_n(m_n-1),
+\end{equation}
+where both sums run over represented $n$. Thus $4J_h\le E_h^*$.
+In fact
+\begin{equation}\label{eq:sharper}
+ J_h\le E_h^*/8+K_h/2,\qquad D_h\ge K_h^2/2-E_h^*/8.
+\end{equation}
+The only positive contribution to $J_h-E_h^*/8$ occurs when
+$m_n=2$ and $\epsilon_n=1$, and then it equals $1/2$. There are
+$K_h$ diagonal pairs in total.
+
+\subsection{Parametrizing the coincidences}
+After interchanging the two sides of \eqref{eq:circle} if necessary,
+we have $a>c$ and $d>b$. Write
+\[
+ a-c=gr,\quad d-b=gs,\quad (r,s)=1,\quad g,r,s>0 .
+\]
+The identity $r(a+c)=s(d+b)$ gives $a+c=st$ and $d+b=rt$ for a
+positive integer $t$. Hence
+\begin{equation}\label{eq:four}
+ 2a=st+rg,\qquad 2c=st-rg,\qquad
+ 2d=rt+sg,\qquad 2b=rt-sg .
+\end{equation}
+If $r=s$ the two pairs differ only by interchange. Also $st\ge rg$
+and $rt\ge sg$, so $t\ge g$ with equality forcing $r=s$. This covers
+zero coordinates as well. All four products $st,rt,rg,sg$ are
+at most $2N$, since $A_h\subset[0,N]$.
+
+Of the two pairs $(r,s)$ and $(t,g)$, fix one with smaller maximum
+(breaking a tie arbitrarily). Denote its entries in decreasing order
+by $u>v>0$. Then $u\le\sqrt{2N}$ and the two remaining variables lie in
+$[1,B]$ with $B=\lfloor 2N/u\rfloor$. We may drop coprimality and
+the other restrictions for an upper bound. In the two free variables
+the four right-hand sides of \eqref{eq:four} have, up to signs and
+permutation of axes, the directions
+\[
+ (u,v),\quad (u,-v),\quad(v,u),\quad(v,-u).
+\]
+Indeed with $(r,s)$ fixed these are the coefficients of $(t,g)$.
+With $(t,g)$ fixed the coefficients of $(r,s)$ are
+$(g,t),(-g,t),(t,g),(t,-g)$. The absolute determinants therefore
+belong to $\{2uv,u^2-v^2,u^2+v^2\}$.
+
+For each coordinate $x\in\{a,b,c,d\}$ choose a sign $\sigma_x$ so
+that $h+\sigma_x x\in\PP_N$. Take $Q=2$ and
+$F_x=2h+\sigma_x(2x)$ using the expressions in \eqref{eq:four}.
+The paired tests are precisely the primality of the four selected
+integers and their complements. We can take
+$b_0=2uv(u^4-v^4)$ in Lemma~\ref{lem:lines}. There are only a bounded
+number of choices for the signs, the orientation, and the assignment
+of the short variables. Since $\log B\asymp L$, summing gives
+\[
+ E_h^*\ll \frac{\SSer(N)^4 N^2}{L^8}
+ \sum_{u\le\sqrt{2N}}\frac1{u^2}
+       \sum_{1\le v<u}W_8(2uv(u^4-v^4))
+ \ll \frac{\SSer(N)^4 N^2}{L^7}
+\]
+by Lemma~\ref{lem:mean}. This proves \eqref{eq:energy} and
+\eqref{eq:upper}.
+
+\subsection{The input on Goldbach primes}
+We state explicitly the consequence of the classical almost-all
+theorem that we use.
+
+\begin{lemma}\label{lem:mass}
+For almost all even $N$ one has $M\gg \SSer(N)N/L^2$.
+\end{lemma}
+
+\begin{proof}
+Use the Chudakov--van der Corput--Estermann theorem in the interior
+interval form recalled in \cite[\S1, (2) with $H=1$]{BL}. With
+$Y$ a large integer and $5Y/2<N\le 7Y/2$, it gives
+\[
+ \sum_{\substack{i+j=N\\Y<i,j\le 2Y}}\Lambda(i)\Lambda(j)
+ \sim \SSer(N)\,\#\{(i,j):Y<i,j\le 2Y,\ i+j=N\}
+\]
+for even $N$ outside $O_A(Y/(\log Y)^A)$ exceptions, for every fixed
+$A>0$. Here $\Lambda$ denotes the von Mangoldt function. The number
+of pairs on the right is at least $Y/2-O(1)$. Terms with a proper
+prime power contribute $O(\sqrt Y(\log Y)^3)$, by counting the
+possible powers and fixing the other summand. Each remaining term
+is at most $L^2$. This proves the claimed estimate on that interval.
+Taking $Y=\lfloor(4/3)^j\rfloor$ covers all sufficiently large
+integers since $4/3<7/5$. Summing the bounds for $Y\gg\sqrt X$ up to
+$Y\le X$ and counting $N\ll\sqrt X$ trivially gives the stated
+exceptional set.
+\end{proof}
+
+Since $M/2\le K_h\le M$, the same exceptional set works for every
+$h$. Dividing \eqref{eq:energy} by $K_h^2$ proves \eqref{eq:K},
+including the $O(1/K_h)$ term from the diagonal. For $h=1$ we have
+$K_1=M$, giving \eqref{eq:relative}.
+
+At $2h=N$ reflection permutes $\PP_N$, so
+$K_h=(M+\1_{h\in\PP_N})/2$. At $h=0,N$ the map to absolute distances
+is injective. Otherwise, when $2h\ne N$, $M-K_h$ equals the number
+of distinct two-element subsets $\{p,2h-p\}\subset\PP_N$. Such a
+$p$ makes all four numbers
+\[
+ p,\quad N-p,\quad 2h-p,\quad N-2h+p
+\]
+prime. The four roots $0,N,2h,2h-N$ are distinct, and their pairwise
+differences have nonzero product $\Delta$ of size $O(N^6)$. In
+Lemma~\ref{lem:box} take $m=1$, $k=4$, $B=N$ and exclude those four
+residues at $\ell>8$ not dividing $\Delta$. Each prime value below
+$N^\eta$ accounts for at most four choices of $p$. It follows that
+\[
+ M-K_h\ll N W_4(\Delta)/L^4 \ll N(\log L)^4/L^4
+\]
+for large $N$. Lemma~\ref{lem:mass} now gives \eqref{eq:transition}
+and completes the proof of Theorem~\ref{th:uniform}.
+
+\subsection{A pointwise consequence}
+For the predecessor problem, the weaker threshold $3D_1\ge M^2$
+is of interest even on the exceptional set.
+
+\begin{corollary}\label{cor:point}
+There is an absolute $C$ such that $3D_1\ge M^2$ whenever
+\[
+ M\le 6\qquad\text{or}\qquad M\ge C\SSer(N)^2 N/L^{7/2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The large case follows from \eqref{eq:sharper} and
+\eqref{eq:energy}. For $1\le M\le5$ the rows of sums anchored at
+the least and greatest squares give $2M-1$ distinct values, which
+suffice. The empty case is immediate. If $M=6$ and the two smallest
+elements of $A_1$ are $a<b$, the two largest are $k-b<k-a$, where
+$k=N-2$. Since $a+b<k$,
+\[
+ a^2+(k-b)^2 < b^2+(k-b)^2 < a^2+(k-a)^2 .
+\]
+The outer terms are consecutive in the first row and the last is
+the smallest in the other row. The extra value gives $D_1\ge 12$.
+\end{proof}
+
+The complementary range $6<M<C\SSer(N)^2N/L^{7/2}$ remains outside
+this argument. A bound for the number of exceptions to Goldbach
+\emph{existence} alone would not supply Lemma~\ref{lem:mass}.
+
+\section{A comparison with a sifted model}\label{sec:transfer}
+
+We turn to \eqref{eq:lower}. All subsequent estimates are on
+$X<N\le 2X$, with $X$ a large integer. Write $\cL=\log X$.
+Choose $T\in\{2X,2X+1\}$ so that $z=\exp((\log T)^{1/10})$
+is not an integer. This is possible since the function is strictly
+increasing with derivative tending to zero. This choice reconciles
+the two cutoff conventions below. Put
+\[
+ P(z)=\prod_{\ell<z}\ell,\qquad
+ \nu(n)=\frac{P(z)}{\varphi(P(z))}\1_{(n,P(z))=1}.
+\]
+Here $\nu$ is the Cram\'er model and $\|\nu\|_\infty\ll\log z$.
+We need to compare eight weights on a two-dimensional box for
+most $N$. We do this by introducing $N$ as a third variable and
+retaining an arbitrary bounded factor depending on $N$.
+
+\subsection{Uniformity input}
+For a function $f$ on a finite abelian group $G$ use the normalization
+\[
+ \|f\|_{U^k(G)}^{2^k}=
+ \E_{x,h_1,\dots,h_k\in G}
+ \prod_{\omega\in\{0,1\}^k}
+   \mathcal C^{|\omega|}f(x+\omega\cdot h),
+\]
+where $\mathcal C$ is complex conjugation. On $[T]=\{1,\dots,T\}$
+we average over integer cubes contained in $[T]$. For each fixed
+$k\ge 2$ and $B>0$ we use
+\begin{equation}\label{eq:input}
+ \|\Lambda-\nu\|_{U^k[T]}\ll_{k,B}\cL^{-B}.
+\end{equation}
+We use $Q=z$ in the notation of both sources, with the level-$Q$
+exceptional zero understood as in \cite[Definition 2.1]{TT}.
+The product over primes below $Q$ and the exponent $1/10$ are
+as in \cite[\S5, p.~32]{Le}. Since $Q$ is nonintegral, the conductor
+restrictions $q\le Q$ and $q<Q$ coincide.
+Leng~\cite[Theorem 7]{Le} bounds the distance to the
+Siegel model in this norm by $O_k(\exp(-(\log T)^{c_k}))$ for
+some $c_k>0$. With the same $z$, the model equals $\nu$ unless
+there is an exceptional real zero $\beta$ of conductor $q<z$ with
+$1-c_0/\log z<\beta<1$ for a sufficiently small fixed $c_0>0$.
+In that case the model is
+$\nu(n)(1-\chi(n)n^{\beta-1})$, where $\chi$ is the corresponding
+primitive character. By Tao and Ter\"av\"ainen
+\cite[Definition 2.1 and Theorem 2.5, (2.9), p.~9 of the preprint]{TT}, its distance to
+$\nu$ is $\ll_k q^{-c'_k}$ for some $c'_k>0$.
+Siegel's bound $1-\beta\gg_\epsilon q^{-\epsilon}$ gives
+$q\gg_\epsilon(\log T)^{1/(10\epsilon)}$ for every $\epsilon>0$.
+This proves \eqref{eq:input} with ineffective constants, as in
+\cite[\S5.3]{Le}. We use only $k=10$.
+
+\begin{lemma}[Comparison averaged over the target]\label{lem:compare}
+Let $I,J\subset[1,X]$ be intervals. Suppose $f_i(g,t)$,
+$1\le i\le4$, are integral affine forms whose gradients have both
+components nonzero, of absolute value at most $\cL$, and are pairwise
+nonparallel. Suppose $1\le f_i(g,t)<X$ on $I\times J$.
+For a function $w$ on $[T]$ put
+\[
+ V_w(N)=\sum_{\substack{g\in I\cap\Z\\ t\in J\cap\Z}}
+          \prod_{i=1}^4 w(f_i(g,t))w(N-f_i(g,t)).
+\]
+Then for each fixed $B>0$, uniformly over these choices,
+\begin{equation}\label{eq:transfer}
+ \sum_{X<N\le2X}|V_\Lambda(N)-V_\nu(N)|\ll_B X^3\cL^{-B}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a prime $p$ with $20T<p<40T$ and work over $\F_p$.
+Extend the weights by zero off $[T]$. For $k=10$ any cube supported
+on $[T]$ in this group lifts uniquely to an integer cube in $[T]$.
+Indeed the initial vertex and its ten neighbours fix integer
+increments of modulus less than $T$, and the remaining vertices
+cannot differ by a nonzero multiple of $p$ from their prescribed
+representatives. Thus the group norm of $\Lambda-\nu$ is at most
+its interval norm.
+
+We recall a simple finite-field inequality. If the linear parts
+$v_0,\dots,v_k$ of affine forms $\psi_i$ on $\F_p^3$ are nonzero
+and $v_j$ is not proportional to $v_0$ for $j>0$, then
+\begin{equation}\label{eq:cs}
+ \left|\E_{x\in\F_p^3}\prod_{i=0}^k F_i(\psi_i(x))\right|
+ \le \|F_0\|_{U^k(\F_p)}\prod_{j=1}^k\|F_j\|_\infty .
+\end{equation}
+Normalize the last $k$ functions to be $1$-bounded. For each $j>0$
+choose a vector $e_j$ with $v_j\cdot e_j=0$, $v_0\cdot e_j=1$.
+Average the translate $x\mapsto x+s e_1$ over $s$ and apply
+Cauchy--Schwarz in $x$, dropping the first bounded factor. Expanding
+the square and translating back leaves two copies of each remaining
+factor, at $x$ and $x+h_1e_1$, one conjugated. At step $j$ all
+copies of the $j$th factor are invariant under translation by $se_j$.
+Apply the same argument with $x$ and the previous increments in the
+outer average. After $k$ steps the remaining average is the cube
+average for $F_0$, since $\psi_0(x)$ is uniform and its increments
+are $h_1,\ldots,h_k$. Taking the $2^k$th root proves \eqref{eq:cs}.
+
+Choose a weight $\xi(N)$ of modulus at most one, supported on
+$(X,2X]$, giving the absolute values in \eqref{eq:transfer} after
+summation. Telescope the difference of the two products. For each
+term, use \eqref{eq:cs} on $(N,g,t)$ with the differing factor as
+$F_0$. The ten other factors are the seven remaining prime or model
+weights and the three functions $\xi(N),\1_I(g),\1_J(t)$, interpreted
+on integer representatives. The eight directions are of the form
+$(0,v_i)$ and $(1,-v_i)$, with $v_i=\nabla f_i$. Each is independent
+of every other direction and of each coordinate axis. This remains
+true modulo $p$ because the nonzero minors have size $O(\cL^2)$.
+On the support of the three coordinate weights all arguments are in
+$[T]$, so no reduction changes their values. The cost of the seven
+other weights is $O(\cL^7)$. Apply \eqref{eq:input} with $B+7$ and
+multiply by $p^3\ll X^3$. In particular there is no dependence here
+on a fixed-coefficient version of a linear-forms asymptotic.
+\end{proof}
+
+\section{Many repeated pairs}\label{sec:lower}
+
+\subsection{A family of rational reflections}
+Put $H=\lfloor\sqrt{\cL}\rfloor$, $W=2\cdot3\cdot5\cdot7$ and let
+\[
+ \cH=\{(r,s):1\le r\le H,\quad r/2\le s\le 2r/3,\quad
+          (r,s)=1,\quad r\equiv s\equiv1\pmod W\}.
+\]
+We will use
+\begin{equation}\label{eq:harm}
+ |\cH|\ll\cL,\qquad
+ \sum_{(r,s)\in\cH}r^{-2}\gg\log H .
+\end{equation}
+For the second estimate, in the region $R<r\le 2R$, $r/2\le s\le 2r/3$,
+of area $R^2/4$, count primitive points by M\"obius inversion.
+For a common divisor $d$ coprime to $W$, both coordinates lie in
+one class modulo $dW$. The count is $R^2/(4d^2W^2)+O(R/d+1)$ by
+summing over rows. Other $d$ do not occur. Summing up to $2R$ gives
+\[
+ \frac{R^2}{4W^2}\prod_{\ell\nmid W}(1-\ell^{-2})+O(R\log(2R)).
+\]
+Each sufficiently large complete dyadic block contributes a positive
+constant to the sum in \eqref{eq:harm}. This is purely asymptotic.
+Even the first possible $r>1$ in the progression requires $H\ge211$,
+and the error estimate above requires much larger blocks.
+
+For each $(r,s)\in\cH$ take the integer points of the rectangle
+\begin{equation}\label{eq:rect}
+ \cB_r=\left[\frac{X}{200r},\frac{X}{100r}\right]\times
+          \left[\frac{X}{5r},\frac{X}{4r}\right]
+\end{equation}
+in $(g,t)$. Use the integral parametrization
+\begin{equation}\label{eq:reflection}
+ a=st+rg,\quad b=rt-sg,\quad c=st-rg,\quad d=rt+sg .
+\end{equation}
+This amounts to taking both long variables even in \eqref{eq:four}.
+We have $0<c<a<b<d<X/3$, since $g/t\le 1/20$ and
+$1/2\le s/r\le 2/3$. The two sums of squares agree. Let
+$\cR_{r,s}(N)$ consist of the pairs $(a,b)$ obtained when all four
+coordinates belong to $A_1$. The map $(g,t)\mapsto(a,b)$ is injective
+with determinant $r^2+s^2$. Every pair in the union of the
+$\cR_{r,s}(N)$ has another representation of the same radius with
+strictly smaller first coordinate when the entries are sorted.
+Choosing the least such first coordinate as the canonical
+representative of each radius therefore gives
+\begin{equation}\label{eq:union}
+ J_1\ge\left|\bigcup_{(r,s)\in\cH}\cR_{r,s}(N)\right|.
+\end{equation}
+
+\subsection{Local densities and the prime count}
+Apply Lemma~\ref{lem:compare} on \eqref{eq:rect} with the four forms
+$a+1,b+1,c+1,d+1$ from \eqref{eq:reflection}. The gradients meet its
+hypotheses by $0<s<r\le H$. For fixed $N$ let $\rho_\ell$ be the
+proportion of pairs $(g,t)\bmod\ell$ where some one of the eight
+arguments vanishes. Uniformly in $N,r,s$, for each fixed $B>0$,
+\begin{equation}\label{eq:local}
+ V_\nu(N)=|\cB_r\cap\Z^2|
+   \prod_{\ell<z}\frac{1-\rho_\ell}{(1-1/\ell)^8}
+       +O_B(X^2\cL^{-B}).
+\end{equation}
+To see this, truncate inclusion--exclusion above and below at two
+consecutive orders $m,m+1$ with $m=\lfloor\cL^{1/3}\rfloor$.
+The even order gives the upper bound, the odd order the lower.
+For a squarefree product $q$ of at most $m+1$ participating primes,
+the Chinese remainder theorem gives the simultaneous count
+\[
+ |\cB_r\cap\Z^2|\prod_{\ell\mid q}\rho_\ell+O(Xq^2).
+\]
+All $q$ are at most $z^{m+1}=X^{o(1)}$, so the sum of these errors
+is $X^{1+o(1)}$. Primitivity gives $\rho_\ell\le 8/\ell$ by the
+union bound on lines, hence $\sum_{\ell<z}\rho_\ell\ll\log\cL$.
+The gap between the two truncated products is at most
+$(C\log\cL)^{m+1}/(m+1)!$ when using orders $m,m+1$. Both errors
+save every fixed logarithmic power even after multiplication by
+$(P(z)/\varphi(P(z)))^8\ll(\log z)^8$. This proves \eqref{eq:local}.
+
+For $\ell\mid W$, put $g=0$ and choose $t$ so that $1+t$ avoids
+$0,N\bmod\ell$. Such a choice exists even at $\ell=2$ because $N$
+is even. Since $r\equiv s\equiv1\bmod W$, all four forms then equal
+$1+t$ modulo $\ell$. Thus $1-\rho_\ell\ge\ell^{-2}$ at these four
+primes. For $\ell>7$ we have
+\[
+ 1-\rho_\ell\ge
+   \begin{cases}1-8/\ell&\ell\nmid N,\\
+                 1-4/\ell&\ell\mid N .
+   \end{cases}
+\]
+The first bound, divided by $(1-1/\ell)^8$, has a positive convergent
+product. At $\ell\mid N$ the improvement is
+$(1-4/\ell)/(1-8/\ell)=(1-1/\ell)^{-4}(1+O(\ell^{-2}))$.
+Omitted primes dividing $N$ above $z$ have reciprocal sum
+$O(\log(2X)/(z\log z))$. Consequently \eqref{eq:local} implies
+\begin{equation}\label{eq:local-lower}
+ V_\nu(N)\gg \SSer(N)^4 X^2/r^2
+\end{equation}
+for all even $N$ in the interval, since $r^2\le\cL$.
+
+In Lemma~\ref{lem:compare} choose $B=A+4$. For each direction there
+are $O_A(X\cL^{-A-2})$ targets for which the absolute difference
+exceeds $X^2\cL^{-2}$. By \eqref{eq:harm}, outside
+$O_A(X\cL^{-A})$ exceptions, \eqref{eq:local-lower} thus holds with
+$V_\Lambda$ in place of $V_\nu$ for every direction. For fixed $N$,
+each of the eight affine forms takes any specified value on at most
+$O(X)$ points. Terms involving a proper prime power are therefore
+$O(X^{3/2}\cL^9)$ in weighted count. The other terms have weight at
+most $(\log(2X))^8$. By injectivity we obtain simultaneously
+\begin{equation}\label{eq:per-reflection}
+ |\cR_{r,s}(N)|\gg \frac{\SSer(N)^4 X^2}{r^2\cL^8}.
+\end{equation}
+
+\subsection{Intersections}
+Eliminating $g,t$ in \eqref{eq:reflection} gives the reflection
+\[
+ \begin{pmatrix}c\\d\end{pmatrix}
+ =\frac1{r^2+s^2}
+ \begin{pmatrix}
+ -(r^2-s^2)&2rs\\
+ 2rs&r^2-s^2
+ \end{pmatrix}
+ \begin{pmatrix}a\\b\end{pmatrix}.
+\]
+For distinct primitive pairs $(r,s),(r',s')$ the four rows of their
+two matrices, together with the two coordinate directions, are
+pairwise nonparallel. The two types of rows have opposite signs
+of slope and $2x/(1-x^2)$ is strictly increasing for $0<x<1$,
+where $x=s/r$. Primitivity ensures that the two ratios differ.
+
+An element in the intersection of the two sets must therefore pass
+six paired prime tests in $(a,b)$, one for each coordinate and each
+reflected coordinate, with $1$ added before testing. Clear the common
+denominator $Q=(r^2+s^2)(r'^2+s'^2)$, so $Q\ll\cL^2$. The gradients
+of the resulting integral forms have entries of size $O(Q)$. Taking
+$b_0$ to be $Q$ times the product of their fifteen nonzero pairwise
+determinants gives $0<|b_0|\ll Q^{31}$. Thus
+Lemma~\ref{lem:lines} in the box $[1,X]^2$ bounds every intersection
+by
+\[
+ \ll \frac{\SSer(N)^6 X^2}{\cL^{12}}(\log\cL)^{12}.
+\]
+There are $O(\cL^2)$ pairs of directions, so the sum of intersection
+bounds is $o(\SSer(N)^4 X^2/\cL^8)$, uniformly in $N$.
+By \eqref{eq:union}, the first two terms of inclusion--exclusion,
+\eqref{eq:per-reflection} and \eqref{eq:harm}, we conclude that
+\[
+ J_1\gg \SSer(N)^4 X^2\cL^{-8}\log H
+       \gg \SSer(N)^4 X^2\cL^{-8}\log\cL
+\]
+off the stated exceptional set in $(X,2X]$. Summation over dyadic
+intervals, counting the initial interval up to $\sqrt X$ trivially,
+proves \eqref{eq:lower} and finishes Theorem~\ref{th:main}.
+
+\section{Scope and checks}
+
+The lower bound uses the harmonic sum over primitive directions up to
+$H=\lfloor\sqrt{\log X}\rfloor$. Any fixed positive power of $\log X$
+in this cutoff would still give only order $\log\log X$ in
+\eqref{eq:harm}. A natural question is whether the upper order
+$\SSer(N)^4N^2/L^7$ is attained for almost all even $N$. Reaching it
+by this approach would require controlling directions on a power
+scale in $X$, including their overlaps. The error in
+\eqref{eq:transfer} is measured against $X^3$ while an individual
+box has volume of order $X^3/r^2$ after summing over $N$. This loss
+alone prevents such an extension of the argument.
+
+\subsection*{Finite check}
+As an illustration, $\PP_{10000}$ has $254$ elements. Direct
+enumeration gives the following counts.
+\[
+ \begin{array}{r|rrrr}
+ h& K_h&D_h&J_h&E_h^*\\ \hline
+ 1&254&32\,272&113&896\\
+ 3\,333&254&31\,951&434&3\,532\\
+ 5\,000&127&7\,768&360&3\,072
+ \end{array}
+\]
+The accompanying script \texttt{D/radii.py} checks \eqref{eq:loss}
+against the ordered count $\sum_n t_n^2-2K_h^2+K_h$, where $t_n$
+counts ordered representations of $n$. Its table covers $6\,549$
+choices of $(N,h)$, using every centre for even $4\le N\le120$
+and $h=1,\lfloor N/3\rfloor,N/2$ for even $122\le N\le 2000$ and
+$N=3000,5000,7500,10000$. No asymptotic estimate depends on these
+computations.
+
+\subsection*{A residue restriction at the prime three}
+The bounds do not specify a leading constant for $J_1$.
+For even $N\ge8$, remove $3$ and $N-3$ from $\PP_N$ if present,
+and write $A'$ for the remaining values of $p-1$. This changes the
+loss by at most $2M$, since at most $2M$ unordered pairs disappear
+and each deletion reduces the loss by zero or one. If $N\equiv1
+\pmod3$, both primes in a remaining representation are $2\bmod3$,
+so $a\equiv4\pmod6$ for $a\in A'$ and $a^2+b^2\equiv8\pmod{12}$.
+
+If $N\equiv2\pmod3$, both remaining primes are $1\bmod3$ and
+$A'\subset6\Z$. All regular radii are then multiples of $36$.
+Dividing the coordinates by six preserves all coincidences.
+In this case one can also account exactly for the removed
+coordinates. If present, they are $2,N-4$, both prime to three.
+Radii with zero, one or two removed coordinates are respectively
+$0,1,2\bmod3$. The last class has three distinct sums. Thus the
+extra loss is precisely
+\[
+ \#\big((4+\{a^2:a\in A'\})\cap((N-4)^2+\{a^2:a\in A'\})\big),
+\]
+with zero extra loss when neither coordinate was removed.
+For $N=5000,10000,20000$ the values of $J_1$ are $335,113,2154$.
+The last target includes the pair $3,19997$. These examples illustrate
+the restriction without isolating its effect on the size of the loss.
+
+\subsection*{Provenance and scope of formalization}
+The question whether $3D_1\ge M^2$ for all sufficiently large even
+$N$ arose in the \texttt{goldbach-proofs} project~\cite{GP}.
+The supplementary Lean files treat part of that question. Their
+source headers credit the direction count of \texttt{gfhdhytghd},
+the almost-all argument of \texttt{SaladDay}, and the Fourier
+calculation of \texttt{TranswarpDrive}. The archived build records
+concern the following weaker results, with $L_0=\log(2N)$.
+The six-test sieve in \texttt{R5CircleDense.lean} gives
+$E_1^*\le 5920N^2/L_0^{19/4}$ for sufficiently large $N$, and
+\texttt{small\_or\_dense} gives $3D_1\ge M^2$ for sufficiently large
+even $N$ when $M\le6$ or $M\ge N/L_0^{9/4}$.
+In \texttt{R5CircleDensity.lean}, \texttt{exceptions\_polylog}
+bounds the number of failures of $3D_1\ge M^2$ by
+$X/(\log X)^A$ for each fixed $A>0$ and sufficiently large $X$.
+The supplementary \texttt{Radius} modules extend the six-test
+argument to all centres. With $L_0=\log(2N)$,
+\texttt{RadiusUniform.loss\_upper} gives $J_h\le11840N^2/L_0^{19/4}$
+for all sufficiently large $N$ and $0\le h\le N$.
+For each fixed $A>0$, \texttt{uniform\_polylog} bounds the number of
+exceptional even $N\in[4,X]$ by $X/(\log X)^A$ for sufficiently
+large $X$. Outside that set $M,K_h>0$ and the ratios
+$2D_h/K_h^2$ and $(2+6\cdot\1_{2h=N})D_h/M^2$ both differ from one
+by at most $5\cdot10^{14}L_0^{-3/4}$ simultaneously.
+This proves the leading terms at a weaker rate. The eight-test
+estimate with the singular factors and the lower bound for $J_1$
+remain outside the formalization. The universal question remains open here.
+
+\subsection*{AI assistance}
+Haruka, an AI research assistant, developed the initial predecessor
+calculations, the six-test Lean arguments and a preliminary eight-test
+sieve argument. GPT-based assistants working in Codex developed the
+two-dimensional sieve with averaged local factors, the analysis of
+translated centres and the lower-bound argument, prepared the numerical
+checks, consulted the literature and drafted the manuscript. This
+research draft makes no claim of independent human verification or
+peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BL}
+D.~Bazzanella and A.~Languasco,
+\emph{On the asymptotic formula for Goldbach numbers in short intervals},
+Studia Sci. Math. Hungar. \textbf{36} (2000), 185--199.
+\href{https://doi.org/10.1556/SScMath.36.2000.1-2.14}{doi:10.1556/SScMath.36.2000.1-2.14}.
+
+\bibitem{DLLSZ}
+Y.~Ding, H.~Li, Z.~Liu, Y.-C.~Sun and L.~Zhao,
+\emph{Two additive problems with prime squares},
+\href{https://hexagonmath.org/pdf/2612.01415v1}{Hexagon 2612.01415v1} (2026).
+
+\bibitem{Er}
+P.~Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1938-03.pdf}{\emph{On additive properties of squares of primes. I}} (1938).
+
+\bibitem{GP}
+\texttt{goldbach-proofs} contributors,
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs}{\emph{Goldbach proofs}},
+Lean source repository on GitHub. The supplementary files use
+revision \texttt{6f108936f8b6} and credit earlier work at revisions
+\texttt{f559beaba89a}, \texttt{ac41bbe8ac44} and \texttt{d03fe72a521e}.
+
+\bibitem{Go}
+H.~Gou, \emph{Moments of the number of representations as sums of two
+prime squares}, \href{https://arxiv.org/abs/2607.08985}{arXiv:2607.08985} (2026).
+
+\bibitem{Le}
+J.~Leng, \emph{Efficient equidistribution of nilsequences},
+\href{https://arxiv.org/abs/2312.10772v5}{arXiv:2312.10772v5} (2024).
+
+\bibitem{Ri}
+G.~J.~Rieger, \emph{\"Uber die Summe aus einem Quadrat und einem
+Primzahlquadrat}, J. Reine Angew. Math. \textbf{231} (1968), 89--100.
+
+\bibitem{Sa}
+C.~Sabuncu, \emph{On the moments of the number of representations as
+sums of two prime squares}, Int. Math. Res. Not. IMRN \textbf{2024}
+(2024), no.~11, 9411--9439.
+\href{https://doi.org/10.1093/imrn/rnae044}{doi:10.1093/imrn/rnae044}.
+
+\bibitem{Sa2}
+C.~Sabuncu, \emph{Missing digits and sums of two prime squares},
+Math. Proc. Cambridge Philos. Soc., published online 14 October 2026.
+\href{https://doi.org/10.1017/S030500412610231X}{doi:10.1017/S030500412610231X}.
+
+\bibitem{TT}
+T.~Tao and J.~Ter\"av\"ainen,
+\emph{Quantitative bounds for Gowers uniformity of the M\"obius and
+von Mangoldt functions}, J. Eur. Math. Soc. \textbf{27} (2025),
+1321--1384. \href{https://doi.org/10.4171/JEMS/1404}{doi:10.4171/JEMS/1404}.
+The numbering cited is that of
+\href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}.
+\end{thebibliography}
+\end{document}

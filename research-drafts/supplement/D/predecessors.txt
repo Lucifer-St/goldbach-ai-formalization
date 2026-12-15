@@ -1,0 +1,2 @@
+1699 values checked; lowest ratio at (N,M,|R|) = (1892, 70, 2357)
+Symmetric toy set (not actual prime pairs): M= 263 and |R|= 23045

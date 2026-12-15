@@ -1,0 +1,990 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.18in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Slice spectra and three-point correlations for a cubic Goldbach family in characteristic three},pdfauthor={Xingyun Liu},pdfsubject={Research draft}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\allowdisplaybreaks[1]
+\title[Slice spectra and three-point correlations]{Slice spectra and three-point correlations for a cubic Goldbach family in characteristic three}
+\author{Xingyun Liu}
+\date{December 15, 2026. Research draft}
+\subjclass[2020]{Primary 11T06, 11T23. Secondary 11G20, 11P32}
+\keywords{Simultaneous irreducibility, Kloosterman sum, elliptic curve, class number, finite-field correlation}
+\begin{document}
+
+\begin{abstract}
+Over $\F_q$ with $q=3^m$, we count representations of
+$X^3+X^2+cX+d$ as a sum of monic irreducibles of degrees two and
+three. Fixing the linear coefficient of the quadratic gives $q$ slice
+counts. We determine their multiplicities and the frequency of each
+resulting spectrum as the target varies. These frequencies involve
+two Kronecker class numbers, distinguished by the rational $2$-torsion
+of a cubic curve. For $q\ge27$ the total count determines the
+entire spectrum and the factorization type of the target.
+For uniform $(c,d)$, two translated totals are independent precisely
+when the shifts in $c$ differ. Every three such pairwise independent
+totals have a nonzero third centered moment. We evaluate it for all
+such triples and find the constant $(q^2-1)/216$ along every nonvertical
+three-term progression.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $F=\F_q$, $q=3^m$, $m\ge1$. Consider the polynomials
+\[
+ P_{c,d}=X^3+X^2+cX+d,\qquad g_{u,v}=X^2+uX+v
+ \qquad(c,d,u,v\in F).
+\]
+Write $S_u(c,d)$ for the number of $v\in F$ for which both $g_{u,v}$
+and $P_{c,d}-g_{u,v}$ are irreducible over $F$. Set
+\[
+ R(c,d)=\sum_{u\in F}S_u(c,d),\qquad
+ \M_j(c,d)=\#\{u\in F:S_u(c,d)=j\}\quad (0\le j\le q).
+\]
+We call $\M=(\M_j)_{j=0}^q$ the \emph{slice spectrum}. It records the
+distribution of representations across the $q$ possible linear
+coefficients, forgetting their labels. The total $R=\sum_j j\M_j$
+retains only its first moment.
+
+Two features of characteristic three are decisive. First, the
+quadratic term cancels in $P_{c,d}-g_{u,v}$, leaving the additive
+map $x\mapsto x^3-(u-c)x$ plus a constant.
+As we shall see, for $q\ge9$ exactly $(q-1)/2$ slices contribute, each
+with size $q/3+O(\sqrt q)$. Second, after a translation of $X$, the
+target depends on a single field parameter. Translations of the
+\emph{coefficients} act on that parameter by affine linear forms in
+two independent variables. Any two nonparallel forms are independent.
+Three are linearly dependent after removal of their constant terms.
+Whether the counts retain this dependence is a separate question.
+
+\subsection{The two statistics}
+Let $\Tr:F\to\F_3$ be the absolute trace, let
+$\psi(x)=\exp(2\pi i\Tr(x)/3)$, and let $\chi$ be the quadratic
+character of $F^\times$, with $\chi(0)=0$. Throughout, put
+\[
+ N=q-1,\qquad \eps=\chi(-1)=(-1)^m,\qquad
+ b=b(c,d)=(c^2-d)^{1/3}-c .
+\]
+The cube root means inverse Frobenius. Thus
+$P_{c,d}(X+c)=X^3+X^2-b^3$, and for fixed $c$, the parameter $b$
+runs through $F$ once as $d$ varies. Define
+\begin{equation}\label{eq:KH}
+ K(b)=\sum_{a\in F^\times}\psi(a+b/a),\qquad
+ H(b)=\sum_{y^2=b}\psi(y),\qquad U(b)=K(b)+qH(b).
+\end{equation}
+Pairing opposite arguments shows that both sums are rational integers.
+The total-count identity of Liu~\cite[Theorem 3.1]{Liu}, in the present
+normalization, reads
+\begin{equation}\label{eq:total}
+ 6R(c,d)=N^2+U(b).
+\end{equation}
+The sums denoted by $K,J$ there equal $2K,2H$ here.
+We give a derivation along the way, because the terms before summation
+are needed to recover $\M$.
+
+\begin{theorem}[Slice multiplicities]\label{thm:slices}
+There are $(q+1)/2$ forced zero slices, namely the $u$ for which
+$u-c$ is not a nonzero square. The remaining multiplicities are given
+below, with $K=K(b)$ and $H=H(b)$. Use each sign once and add
+multiplicities at coincident values, including zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & $y$ & Slice size & Multiplicity \\
+\midrule
+odd & --- & $q/3$ & $(N+2K)/6$\\
+odd & $\pm\sqrt{3q}$ & $(2q-3+y)/6$ & $(N-K+yH)/6$\\
+\midrule
+even & $\pm\sqrt q$ & $(q+y)/3$ & $(N+2K+2yH)/12$\\
+even & $\pm\sqrt q$ & $(2q-3-y)/6$ & $(N-K-yH)/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q\ge9$ all remaining slices are positive. For $q\ge81$ every
+listed size of the appropriate parity occurs for every target.
+\end{theorem}
+
+The second statistic counts roots, with a shift by one,
+\begin{equation}\label{eq:root}
+ 1+H(b)=\#\{x\in F:P_{c,d}(x)=0\}.
+\end{equation}
+For $b\ne0$ the roots are simple. Thus $H=-1,0,2$ distinguishes
+an irreducible cubic, a linear times an irreducible quadratic, and
+three distinct linear factors. The remaining case $H=1$ corresponds
+to $b=0$, with one double and one simple root.
+
+\subsection{How often does a spectrum occur?}
+For a negative quadratic discriminant $D$, define the Kronecker class
+number by
+\[
+ \HH(D)=\sum_{\OO_D\subseteq\OO\subseteq\OO_{\rm max}}h(\OO).
+\]
+Here $\OO_D$ has discriminant $D$, $\OO_{\rm max}$ is the maximal
+order in the same quadratic field, and $h$ is the proper ideal class
+number. There are no automorphism weights. Define
+\begin{equation}\label{eq:traces}
+ \I_q=\{k\in\Z:|k|<2\sqrt q,\ k\equiv-1\pmod3\},\qquad
+ \I_q^*=\{k\in\I_q:4\mid q+1+k\}.
+\end{equation}
+For $k\in\I_q$ put $D_k=k^2-4q$, $C_k=\HH(D_k)$, and set
+\[
+ L_k=
+ \begin{cases}
+ \HH(D_k/4), & k\in\I_q^*,\\
+ 0,& k\notin\I_q^* .
+ \end{cases}
+\]
+
+\goodbreak
+\begin{theorem}[Frequencies and reconstruction]\label{thm:freq}
+Fix $c$ and let $d$ run through $F$. There is one occurrence of
+$(K,H)=(-1,1)$. All other occurrences are as follows, for $k\in\I_q$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+ & $(k,-1)$ & $(k,0)$ & $(k,2)$\\
+\midrule
+$k$ odd  & $C_k$ & $0$ & $0$\\
+$k$ even & $0$ & $C_k-L_k$ & $L_k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q\ge9$ two targets have the same spectrum if and only if their
+pairs $(K,H)$ agree. The number of distinct spectra is then
+\begin{equation}\label{eq:distinct}
+  1+|\I_q|+|\I_q^*|=\tfrac53\sqrt q+O(1).
+\end{equation}
+For $q\ge27$ equality of the totals alone is equivalent to equality of
+the spectra. The table, together with the single occurrence of
+$(-1,1)$ at $b=0$, gives the frequency of each total in this range.
+\end{theorem}
+
+\subsection{Direction of translation}
+All expectations on $F$ or $F^2$ use uniform probability measure. For
+a shift $v=(A,B)\in F^2$ write $R_v=R(c+A,d+B)$ and $\M_v=\M(c+A,d+B)$.
+Use the common centering
+\[
+ \mu=N^2/6,\qquad U_v=6(R_v-\mu).
+\]
+Thus $U_v=U(b(c+A,d+B))$. A shift with $A=0$ is called vertical.
+
+\begin{theorem}[Two and three translates]\label{thm:shifts}
+For fixed $c$ and uniform $d$, one has $\E R=\mu$ and
+\begin{equation}\label{eq:cov}
+ 36\Cov(R(c,d),R(c,d+B))
+ =(q+1)(q\ind_{h=0}-1)+q\big(\chi(h)+\chi(-h)\big),
+ \qquad h=-B^{1/3}.
+\end{equation}
+In particular $\Var R=(q^2-1)/36$.
+
+For uniform $(c,d)\in F^2$, two translated totals are independent if
+and only if their shifts in $c$ differ. The same criterion holds for
+the two spectra. For any three shifts $v_i=(A_i,B_i)$ with distinct
+$A_i$, the moment
+\begin{equation}\label{eq:moment}
+ M(v_1,v_2,v_3)=\E\big[U_{v_1}U_{v_2}U_{v_3}\big]
+\end{equation}
+is an integer congruent to $-1$ modulo $3$. Thus no three translates
+are jointly independent. For every $v=(A,B)$ with $A\ne0$,
+\begin{equation}\label{eq:ap}
+ M(0,v,-v)=q^2-1.
+\end{equation}
+\end{theorem}
+
+The full evaluation of~\eqref{eq:moment} is given in
+Theorem~\ref{thm:third}. For $A_1+A_2+A_3\ne0$ it is a linear
+combination of $K$ and $H$ evaluated at a single parameter. Consequently
+the class numbers in Theorem~\ref{thm:freq} also govern a distribution
+of third moments.
+
+\subsection{Relation to previous work}
+Bender and Pollack~\cite[Theorem 1.1]{BP} count decompositions of a
+monic degree-$n$ polynomial over odd finite fields into monic
+irreducibles of degrees $n-1$ and $n$. At $n=3$ their estimate gives
+$q^2/6+O(q^{3/2})$ for the total. Equation~\eqref{eq:total} and the
+square parametrization used below were obtained in~\cite[Theorem 3.1 and Lemma 4.8]{Liu}.
+That lemma already reduces a single slice to a finite sum. Here we
+evaluate the signed correction and count its signs before adding the
+slices. We rederive the total identity below, so that the multiplicity
+and correlation proofs can be read independently of the preprint. The target $X^3+1$ in Theorem 2.1 of that work has a different quadratic
+coefficient and lies outside the present family.
+
+The distribution of the ternary Kloosterman sum $K$ is classical.
+Moisio~\cite[Theorem 6.4 and \S8]{Moisio} gives an elliptic-curve
+proof of the distribution of Katz and Livn\'e~\cite{KL}. The congruence problems
+studied by Garaschuk and Lison\v ek~\cite{GL} and
+G\"olo\u glu~\cite{Gologlu} also concern the arithmetic of these sums.
+Kim~\cite[(1.1)]{Kim} separates moments at square arguments by the
+trace of a square root. His two sums count each argument twice and
+correspond to the strata $H=2$ and $H=-1$ here.
+Conventions concerning a term at zero vary, and all numerical values
+in this paper use~\eqref{eq:KH}. Our use of the class-number formula
+separates the two possible splitting types at a \emph{fixed even}
+value of $K$. The distinction comes from a standard refinement by
+rational torsion. Its role here is to count the spectra of simultaneous
+irreducibility and, through the three-point formula, the correlations
+of their translates.
+
+\subsection*{Methodology and verification}
+The earlier total identity is used with the normalization in
+\eqref{eq:total}. We separate the calculation at one coefficient,
+the classical class counts and the third moment of translates.
+The final section identifies the statements checked in Lean.
+The author selected the research programme and commissioned the
+preparation and review of these drafts. The working notes originated
+in the Haruka AI workflow. OpenAI Codex was used for mathematical
+derivations, writing, code and revisions. A prior version was supplied
+to Gemini 4 Neon High and Claude Fable 5.2 for AI-assisted scrutiny.
+The computational supplement contains the finite checks, source files
+and a description of their dependencies. These computations are not
+premises for the general theorems. Independent human verification of
+the arguments and references remains outstanding.
+
+\section{Recovering the individual slices}\label{sec:local}
+
+The trace map is onto, since it is $\F_3$-linear and its defining
+polynomial has degree $q/3<q$ and is nonzero. Its kernel is the image
+of $x\mapsto x^3-x$. Indeed this image is contained in the kernel
+by Frobenius invariance, and the two sets have size $q/3$.
+
+\begin{lemma}\label{lem:roots}
+Equation~\eqref{eq:root} holds for all $c,d$.
+\end{lemma}
+\begin{proof}
+We count distinct roots of $x^3+x^2-b^3$. At $b=0$ the roots are
+$0,-1$ and $H(0)=1$. Otherwise all roots are nonzero and simple.
+The substitution $x=b/z$ gives $z^3-z/b=1$. For nonsquare $b$
+the additive map on the left has trivial kernel and hence there is
+one solution. If $b=r^2$ with $r\ne0$, writing $z=w/r$ gives
+$w^3-w=r^3$. This has three or zero solutions according as $\Tr r=0$
+or $\Tr r\ne0$, in which cases $H(b)$ is respectively $2$ or $-1$.
+\end{proof}
+
+\subsection{A character formula with the repeated root removed}
+Write
+\[
+ G=\sum_{w\in F}\chi(w)\psi(w),\qquad
+ r(x)=\psi(x)+\psi(-x)=3\cdot\ind_{\Tr x=0}-1.
+\]
+We use $\overline G=\eps G$ and $G^2=\eps q$. Indeed, conjugating
+and negating $w$ gives the first identity, and
+\[
+ |G|^2=\sum_{z\in F}\chi(z)\sum_{x\ne0}\psi((z-1)x)=q
+\]
+gives the second. Counting square roots also gives
+$\sum_x\psi(sx^2)=\chi(s)G$ for $s\ne0$.
+
+\begin{lemma}\label{lem:slice}
+The only possible nonzero slices have $u=c+a^2$ for $a\in F^\times$.
+For such $a$, put $t_a=a+b/a$ and
+\[
+ D(a)=\chi(a)G\big(\eps\psi(t_a)+\psi(-t_a)\big).
+\]
+Then
+\begin{equation}\label{eq:local}
+ 6S_{c+a^2}(c,d)=2N+r(t_a)+D(a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A cubic is reducible exactly when it has a root. A root of the
+complementary cubic satisfies $x^3-(u-c)x=v-d$. Unless $u-c$ is a
+nonzero square the left side is an additive bijection. In the
+remaining case, $x=az$ gives $z^3-z=(v-d)/a^3$. Thus the cubic is
+irreducible if and only if $\Tr((v-d)/a^3)\ne0$.
+
+Set $w=(u^2-v)/a^3$. Since $4=1$ in $F$, the discriminant of
+$g_{u,v}$ is $a^3w$. The quadratic is irreducible if and only if
+$\chi(a)\chi(w)=-1$. Moreover
+\[
+ \frac{u^2-d}{a^3}
+ =a-\frac ca+\left(\frac{b+c}{a}\right)^3,
+ \qquad
+ \Tr\left(\frac{v-d}{a^3}\right)=\Tr(t_a-w).
+\]
+The two tests now give
+\[
+ 6S_{c+a^2}=\sum_{w\in F}
+   \big(1-\ind_{w=0}-\chi(a)\chi(w)\big)
+   \big(2-r(t_a-w)\big).
+\]
+The subtraction at $w=0$ excludes a repeated root of the quadratic.
+The first two terms of the first factor contribute $2q-2+r(t_a)$.
+Expanding the remaining term gives $D(a)$.
+\end{proof}
+
+\subsection{The sum of the corrections}
+We use the Fourier transform
+\[
+ \widehat f(s)=\sum_{b\in F}f(b)\psi(-sb),\qquad
+ f(b)=\frac1q\sum_{s\in F}\widehat f(s)\psi(sb).
+\]
+The inversion follows by additive orthogonality. Introduce the
+quadratically twisted Kloosterman sum
+\[
+ T(b)=\sum_{a\ne0}\chi(a)\psi(a+b/a).
+\]
+For $b\ne0$ the evaluation of $T$ below is the classical
+Sali\'e formula \cite[Theorem 2.19]{Kow}, since $4b=b$ here.
+We give the short transform argument to include $b=0$ and to fix
+the phases for the three-point calculation.
+\begin{lemma}\label{lem:fourier}
+The functions $K,H,T$ have mean zero. For $s\ne0$,
+\begin{align}
+ \widehat K(s)&=q\psi(1/s),&
+ \widehat H(s)&=\chi(-s)G\psi(1/s),&
+ \widehat T(s)&=q\chi(s)\psi(1/s).\label{eq:fourier}
+\end{align}
+In particular $T(b)=G H(b)$, including $b=0$, and
+\begin{equation}\label{eq:D}
+ \sum_{a\ne0}D(a)=2qH(b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $K$ and $T$, summing over $b$ first imposes $1/a=s$.
+For $H$, summing over the roots gives $\sum_y\psi(y-sy^2)$,
+which is zero at $s=0$. For $s\ne0$ completing the square introduces
+the factor $\psi(1/(4s))=\psi(1/s)$. This proves~\eqref{eq:fourier}.
+Since $G^2=\eps q$, the transforms of $T$ and $G H$ coincide.
+Finally, $\overline T=\eps T$ by $a\mapsto-a$. Hence
+$\sum_a D(a)=G(\eps T+\overline T)=2qH$.
+\end{proof}
+
+Summing~\eqref{eq:local} over $a\ne0$ counts each eligible $u$ twice.
+As $\sum_a r(t_a)=2K$, equation~\eqref{eq:D} yields~\eqref{eq:total}.
+
+\subsection{Counting the two signs}
+Let $A_0$ consist of the $a\ne0$ with $\Tr(t_a)=0$, and let
+$A_1=F^\times\setminus A_0$. Then
+\begin{equation}\label{eq:sizes}
+ |A_0|=\frac{N+2K}{3},\qquad |A_1|=\frac{2(N-K)}{3}.
+\end{equation}
+In particular $K\equiv-1\pmod3$ for every $b$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:slices}, except for the assertion about occurrence]
+Suppose first that $m$ is odd. Then $\eps=-1$ and $D$ vanishes
+on $A_0$. On $A_1$ the difference of the two primitive cube roots
+of unity has square $-3$, so $D^2=3q$. For $y=\pm\sqrt{3q}$ the
+number of $a\in A_1$ with $D(a)=y$ is therefore
+\[
+ \frac12\left(|A_1|+\frac{2qH}{y}\right)=\frac{N-K+yH}{3},
+\]
+by~\eqref{eq:D}. Together with~\eqref{eq:sizes}, division by two
+for the pair $a,-a$ gives the first two rows.
+
+If $m$ is even, put $Y(a)=\chi(a)G$, so that $Y^2=q$.
+We have $D=2Y$ on $A_0$ and $D=-Y$ on $A_1$. The sum of $Y$ over
+$F^\times$ vanishes, whence~\eqref{eq:D} gives
+\[
+ \sum_{a\in A_0}Y(a)=\frac{2qH}{3},\qquad
+ \sum_{a\in A_1}Y(a)=-\frac{2qH}{3}.
+\]
+For $y=\pm\sqrt q$ the number of $a\in A_i$ with $Y(a)=y$ is
+$\frac12(|A_i|+y^{-1}\sum_{a\in A_i}Y(a))$. Substituting in
+\eqref{eq:local} and again dividing the multiplicities by two
+gives the last two rows.
+
+For $m$ odd the smallest candidate size is
+$(2q-3-\sqrt{3q})/6$, positive for $q\ge27$. For even $m$ it is
+$(q-\sqrt q)/3$, positive for $q\ge9$. Thus all eligible slices
+are nonempty for $q\ge9$.
+\end{proof}
+
+\begin{remark}\label{rem:small}
+At $q=3$ the sizes are $0,1$. The number of ones is $1,0,1$
+at $b=0,1,2$, respectively. At $q=9$ the size $2$ occurs in two
+rows. Combining them gives
+\begin{equation}\label{eq:nine}
+ (\M_0,\M_2,\M_3,\M_4)=
+ \left(5,\ 2-H,\ \frac{8-K+3H}{6},\ \frac{8+2K+6H}{12}\right).
+\end{equation}
+There are no collisions between candidate sizes for $q\ge27$.
+Indeed, a collision in odd degree requires $\sqrt{3q}=3$. For
+even degree, equating the two rows gives
+$2y+y'=-3$ with $y,y'\in\{\sqrt q,-\sqrt q\}$, forcing
+$\sqrt q\in\{1,3\}$.
+\end{remark}
+
+\section{Splitting types within a Kloosterman level}\label{sec:class}
+
+\subsection{The elliptic curve of the target}
+For $b\ne0$ let $E_b$ be the elliptic curve
+\[
+ E_b:\quad y^2=x^3+x^2-b^3 .
+\]
+By Lemma~\ref{lem:roots}, $H(b)+1$ counts exactly the nonidentity
+rational points of order two. The curve has $j$-invariant $1/b^3$,
+so the $E_b$ for distinct $b$ are pairwise nonisomorphic even over
+an algebraic closure. We record explicitly the point-count convention
+in the correspondence of~\cite[\S8]{Moisio}.
+
+\begin{lemma}\label{lem:curve}
+For $b\ne0$, $\#E_b(F)=q+1+K(b)$.
+For each $k\in\I_q$ the curves $E_b$ with $K(b)=k$ represent every
+$F$-isomorphism class of elliptic curves of Frobenius trace $-k$,
+once each.
+\end{lemma}
+\begin{proof}
+For all $b\in F$ put $J(b)=\sum_x\chi(x^3+x^2-b^3)$.
+Substituting $x=z^3$ and using $\chi(w^3)=\chi(w)$ gives
+$J(b)=\sum_z\chi(z^3+z^2-b)$. This has zero mean. For $s\ne0$
+we get
+\begin{align*}
+ \widehat J(s)
+ &=\chi(s)G\sum_z\psi(-sz^3-sz^2)\\
+ &=\chi(s)G\sum_z\psi(-s^{1/3}z-sz^2)\\
+ &=\chi(s)\chi(-s)G^2\psi\big(1/(4s^{1/3})\big)
+ =q\psi(1/s).
+\end{align*}
+The second and last lines use Frobenius invariance of the trace.
+Hence $J=K$ by Lemma~\ref{lem:fourier}. Adding the point at infinity
+proves the first assertion. It also gives $|K(b)|<2\sqrt q$ by
+Hasse's bound and $3\nmid K(b)$, since any integral endpoint is a
+multiple of three.
+
+For completeness, any elliptic curve over $F$ can be written, after
+completing the square, as $y^2=x^3+a x^2+r x+t$. If $a=0$, the
+map $x\mapsto x^3+rx$ is either bijective or has kernel of size
+three. Its character sum after adding $t$ is consequently zero or
+a multiple of three. Neither is possible for trace $-k$. Thus
+$a\ne0$ and a translation of $x$ removes the linear term, leaving
+$x^3+a x^2+t'$ with $t'\ne0$ by smoothness. Scaling $x$ by $a$
+shows that the excess over $q+1$ points is $\chi(a)K(b)$, where
+$-b^3=t'/a^3$. As both $k$ and $K(b)$ are $-1$ modulo three,
+$a$ is a square. Scaling $y$ by the cube of a square root of $a$
+now gives $E_b$. Uniqueness follows from the $j$-invariant.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:slices}]
+The bound $|K|<2\sqrt q$ holds also at $b=0$, where $K=-1$.
+Since $|H|\le2$, every multiplicity numerator in the table is
+at least $q-1-8\sqrt q$, positive for $q\ge81$.
+\end{proof}
+
+\subsection{Counting the curves with full rational two-torsion}
+The two class counts used here are already contained in
+Kaplan and Petrow~\cite[Theorem 3 and Lemma 1(1)]{KP}, with $t=-k$.
+Indeed their weight per curve is $1/2$ in this ordinary family,
+since $j\ne0=1728$ in characteristic three. The discriminant
+$D_k\equiv1\bmod 3$ and its overorder discriminants exclude the
+exceptional weights at $-3$ and $-4$. Thus their doubled weighted
+counts are precisely $C_k$ and $L_k$. We spell out the order
+argument to explain which splitting types these counts select.
+We recall precisely the class-number input. Let $k\in\I_q$ and let
+$\pi$ be a root of $X^2+kX+q$. This is an ordinary isogeny class,
+since $3\nmid k$. The order $\Z[\pi]$ has discriminant $D_k$.
+For every order $\OO$ containing $\Z[\pi]$ in the quadratic field
+$\mathbb Q(\pi)$ there are $h(\OO)$ isomorphism classes over $F$
+of trace $-k$ with endomorphism ring $\OO$ over $F$, and these
+exhaust the class. This is the ordinary case of
+\cite[Theorems 4.3(i), 4.5(i) and proof of 4.6, pp.~193--195]{Schoof}.
+The residue degree $f$ in Theorem 4.5(i) is one, since
+$D_k=[\OO:\Z[\pi]]^2\operatorname{disc}(\OO)\equiv1\pmod3$
+implies $\operatorname{disc}(\OO)\equiv1\pmod3$.
+The total number is therefore $C_k$.
+
+\begin{lemma}\label{lem:torsion}
+Of these $C_k$ classes exactly $L_k$ have full rational $2$-torsion.
+When $L_k>0$ one has $L_k<C_k$.
+\end{lemma}
+\begin{proof}
+Full rational $2$-torsion requires $4\mid q+1+k$. Under this
+condition the element $\eta=(\pi-1)/2$ is integral, since
+\[
+ \operatorname{Tr}_{\mathbb Q(\pi)/\mathbb Q}(\eta)=(-k-2)/2,
+ \qquad
+ \operatorname{Norm}_{\mathbb Q(\pi)/\mathbb Q}(\eta)=(q+1+k)/4.
+\]
+For a curve in this class, Frobenius acts trivially on its
+geometric $2$-torsion exactly when $\eta\in\End_F(E)$.
+Indeed $\pi-1$ must kill the kernel of the separable isogeny $[2]$,
+or equivalently factor through $[2]$ over $F$. The factor
+over the algebraic closure is fixed by every Galois automorphism:
+its composite with $[2]$ is fixed, and $[2]$ is surjective. See also
+\cite[Proposition 3.7, pp.~191--192]{Schoof}. The order $\Z[\eta]$ contains
+$\Z[\pi]$ with index two and has discriminant $D_k/4$. Summing the
+ordinary class counts over its overorders gives $L_k$. The term
+$h(\Z[\pi])$ occurs in $C_k$ and is omitted from $L_k$, proving
+strict inequality.
+\end{proof}
+
+The restriction to odd $n$ in the statement of
+\cite[Theorem 4.9, p.~197]{Schoof} is why we included the order argument
+for $n=2$. See also \cite[proof of Lemma 1]{Voloch}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:freq}]
+For $b=0$, equation~\eqref{eq:KH} gives $(-1,1)$.
+For $b\ne0$ and $K(b)=k$, the group $E_b(F)$ has order $q+1+k$.
+If $k$ is odd there is no element of order two, so $H=-1$.
+If $k$ is even, there is at least one. There are three in the $L_k$
+classes of Lemma~\ref{lem:torsion}, giving $H=2$, and one in all
+remaining classes, giving $H=0$. Lemma~\ref{lem:curve} now proves
+the table.
+
+For $q\ge27$ we have $2\sqrt q<q/2$. The nearest integer to
+$(6R-N^2)/q$ is therefore $H$. Subtraction recovers $K$, hence the
+whole spectrum by Theorem~\ref{thm:slices}. Conversely the spectrum
+gives $R$. At $q=9$ one recovers $H$ from $\M_2$ in~\eqref{eq:nine},
+and then $K$ from the total. Thus for $q\ge9$ the number of spectra
+is the number of pairs in the table with positive frequency, plus
+one. Every $k\in\I_q$ contributes once, and exactly the
+$k\in\I_q^*$ contribute a second time. The two sets are specified
+by one residue class modulo $3$ and one modulo $12$, respectively,
+in an interval of length $4\sqrt q$. This gives~\eqref{eq:distinct}.
+\end{proof}
+
+\subsection{Two small examples}
+At $q=9$ the pairs $(-4,0)$ and $(5,-1)$ both give $R=10$.
+Their positive slice sizes, with repetitions, are $(2,2,3,3)$ and
+$(2,2,2,4)$. Thus inversion from the total genuinely fails at nine.
+
+At $q=27$ take $k=8$. Here $D_k=-44$, $C_k=4$ and $L_k=1$.
+Indeed the reduced forms of discriminant $-44$ are
+$[1,0,11]$, $[3,\pm2,4]$ and $[2,2,6]$, the last imprimitive.
+Discriminant $-11$ has just $[1,1,3]$. The spectra on this one
+level already display the effect of the rational $2$-torsion.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$H$ & Frequency & $\M_7$ & $\M_9$ & $\M_{10}$ & $R$\\
+\midrule
+$0$ & $3$ & $3$ & $7$ & $3$ & $114$\\
+$2$ & $1$ & $0$ & $7$ & $6$ & $123$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both spectra also contain fourteen zeros. The second row explains
+the threshold $81$ in the last assertion of Theorem~\ref{thm:slices}.
+
+\section{Two translates and the role of the sampling space}\label{sec:two}
+
+\subsection{Vertical translations}
+For functions on $F$ write
+$[f,g]_h=q^{-1}\sum_b f(b)g(b+h)$. In this notation the complete
+two-point calculation takes the matrix form
+\begin{equation}\label{eq:matrix}
+ \begin{pmatrix}
+  [K,K]_h &[K,H]_h\\
+  [H,K]_h &[H,H]_h
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+  Q_h & \chi(h)\\
+  \chi(-h) & Q_h/q
+ \end{pmatrix},
+ \qquad Q_h=q\ind_{h=0}-1.
+\end{equation}
+Indeed, Fourier inversion gives
+\[
+ [f,g]_h=q^{-2}\sum_s\widehat f(-s)\widehat g(s)\psi(sh).
+\]
+For $K,K$ and $H,H$ the products of transforms at $s\ne0$ are
+$q^2$ and $q$, respectively. For $K,H$ the product is
+$q\chi(-s)G$, giving $q^{-1}\eps G^2\chi(h)=\chi(h)$, also at
+$h=0$. Exchanging the arguments replaces $h$ by $-h$.
+
+By Lemma~\ref{lem:fourier}, $U$ has mean zero. Since
+$b(c,d+B)=b(c,d)-B^{1/3}$, applying~\eqref{eq:matrix} to $K+qH$
+proves~\eqref{eq:cov} and the variance assertion. At nonzero $h$
+the right side of~\eqref{eq:cov} is $-(q+1)$ if $m$ is odd, and
+$-(q+1)+2q\chi(h)$ otherwise. In particular it never vanishes.
+The conditional means are constant in $c$, so this remains the
+covariance when both coefficients are uniform.
+
+\subsection{Changing the linear coefficient}
+For uniform $(c,d)$ put $x=b(c,d)$ and $y=c^{1/3}$. These are
+independent uniform elements of $F$. For each $v=(A,B)$ define
+\begin{equation}\label{eq:linear}
+ s_v=(2A)^{1/3},\qquad z_v=(A^2-B)^{1/3}-A,\qquad
+ b(c+A,d+B)=x+s_v y+z_v .
+\end{equation}
+This follows from additivity of inverse Frobenius.
+If $A_1\ne A_2$ the two affine forms have independent linear
+parts, hence are jointly uniform on $F^2$. Applying to each its
+function $R$ or $\M$ gives independence. If $A_1=A_2$, translating
+the base point reduces to~\eqref{eq:cov}. Its nonvanishing rules
+out independence for the totals and therefore also for the spectra.
+This includes identical shifts, since the variance is positive.
+This proves the two-point assertions of Theorem~\ref{thm:shifts}.
+
+In fact, the relatively indexed vectors $(S_{c+w}(c,d))_{w\in F}$
+are functions of $b$ alone by Lemma~\ref{lem:slice}. For the two
+translated targets the same independence holds if each vector is
+indexed relative to its own linear coefficient. The distinction
+between relative and absolute indices matters. For $q\ge9$ the
+support of the absolutely indexed vector is $c+(F^\times)^2$, and
+\[
+ \sum_{u:S_u>0}u=\frac{q-1}{2}\,c\quad\text{in } F.
+\]
+The nonzero squares sum to zero since they form a multiplicative
+subgroup of size greater than one. The scalar $(q-1)/2$ is nonzero
+in $F$, so each absolutely indexed vector recovers $c$. Two such
+translated vectors recover $c+A_1$ and $c+A_2$, and are dependent.
+
+\subsection{Holding the constant coefficient fixed}
+The uniformity argument above needs both coefficients free. For
+comparison one has
+\begin{equation}\label{eq:reverse}
+ \frac1q\sum_{c\in F}R(c,d)
+ =\frac{q^2-2q+\chi(d)+q\ind_{d=0}}{6}.
+\end{equation}
+To see this, for $v\ne0$ exactly $(q-\chi(v))/2$ monic
+irreducible quadratics have constant term $v$. Indeed
+$\sum_u\chi(u^2-v)=-1$ by counting $(u-z)(u+z)=v$, and
+$1+\chi(v)$ choices give zero discriminant. At $v=0$ the count
+is zero. For any such quadratic with $v\ne d$, varying $c$ gives
+$q/3$ irreducible complementary cubics. This follows from the
+trace test in Lemma~\ref{lem:slice}, since $(v-d)/a^3$ runs over
+$F^\times$ and $a,-a$ give the same $c$. For $v=d$ the cubic has
+a root. Removing the quadratics of constant term $d$ from the
+$q(q-1)/2$ irreducible quadratics proves~\eqref{eq:reverse}.
+
+\section{Three translates}\label{sec:three}
+
+Fix shifts $v_i=(A_i,B_i)$ with distinct $A_i$ and write
+$s_i=s_{v_i}$, $z_i=z_{v_i}$ as in~\eqref{eq:linear}. Put
+\begin{equation}\label{eq:lambda}
+ (\lambda_1,\lambda_2,\lambda_3)=(s_2-s_3,s_3-s_1,s_1-s_2).
+\end{equation}
+All three entries are nonzero. The vector $\lambda$ spans the
+space of relations between the linear parts of the three forms.
+
+\begin{theorem}[Evaluation of the third centered moment]\label{thm:third}
+If $A_1+A_2+A_3\ne0$, put
+\[
+ \Phi=\sum_{i=1}^3\lambda_i^{-1},\qquad
+ w=\Phi\sum_{i=1}^3\lambda_i z_i,\qquad
+ \rho=\sum_{i<j}\chi(\lambda_i\lambda_j)\in\{-1,3\}.
+\]
+Then $\Phi\ne0$ and the moment in~\eqref{eq:moment} is
+\begin{equation}\label{eq:generic}
+ M=(1+\eps q\rho)K(w)+(q^2+\eps q\rho)H(w).
+\end{equation}
+If $A_1+A_2+A_3=0$, put $Z=z_1+z_2+z_3$. Then
+\begin{equation}\label{eq:special}
+ M=(1+3\eps q)(q\ind_{Z=0}-1)+q(3+\eps q)\chi(Z).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:fourier},
+\begin{equation}\label{eq:UFourier}
+ U(b)=\sum_{s\ne0}\psi(1/s+sb)\big(1+\chi(-s)G\big).
+\end{equation}
+Expand the product of three such expressions at $b_i=x+s_i y+z_i$.
+Averaging over $x,y$ annihilates all triples of frequencies $t_i$
+except those satisfying
+\[
+ t_1+t_2+t_3=0,\qquad s_1t_1+s_2t_2+s_3t_3=0.
+\]
+The system has rank two. Choose any nonzero multiple
+$\ell=(\ell_1,\ell_2,\ell_3)$ of~\eqref{eq:lambda}. The surviving
+frequencies are $t_i=u\ell_i$, $u\in F^\times$, each with weight one.
+Consequently
+\begin{equation}\label{eq:line}
+ M=\sum_{u\ne0}
+ \psi\left(\frac{\sum_i\ell_i^{-1}}{u}+u\sum_i\ell_i z_i\right)
+ \prod_{i=1}^3\big(1+\chi(-\ell_i)\chi(u)G\big).
+\end{equation}
+Write $e_i=\chi(-\ell_i)$ and $P=e_1e_2e_3$.
+The sum $\sum_{i<j}e_i e_j=\rho$ is unchanged by scaling $\ell$,
+and $\sum_i e_i=P\rho$. The product in~\eqref{eq:line} is therefore
+\begin{equation}\label{eq:prod}
+ 1+\eps q\rho+P(\rho+\eps q)G\chi(u).
+\end{equation}
+
+The special feature of characteristic three is the identity
+\[
+ \Phi=\frac{-(\lambda_1-\lambda_2)^2}{\lambda_1\lambda_2\lambda_3},
+ \qquad \lambda_1-\lambda_2=s_1+s_2+s_3 .
+\]
+It follows by $\sum_i\lambda_i=0$ and $2=-1$. Thus $\Phi=0$
+exactly when $\sum_i A_i=0$.
+
+If $\Phi\ne0$, take $\ell_i=\Phi\lambda_i$. Then
+$\sum_i\ell_i^{-1}=1$ and
+$-\ell_1\ell_2\ell_3=\Phi^2(\lambda_1-\lambda_2)^2$,
+so $P=1$. The two sums in~\eqref{eq:line} with weights $1$ and
+$\chi(u)$ are now $K(w)$ and $T(w)$ by $u\mapsto1/u$.
+Substituting $T=GH$ in~\eqref{eq:prod} gives~\eqref{eq:generic}.
+
+If $\Phi=0$ all $\lambda_i$ are equal. Take $\ell=(1,1,1)$.
+Here $P=\eps$ and $\rho=3$. The phase in~\eqref{eq:line} is
+$\psi(u Z)$, so the two sums are $q\ind_{Z=0}-1$ and $\chi(Z)G$.
+Equation~\eqref{eq:special} follows.
+\end{proof}
+
+\begin{remark}
+Failure of joint independence alone admits a counting proof. For
+$q\ge9$ the event $U=q-1$ occurs just at $b=0$, since for $b\ne0$
+one has $H\in\{-1,0,2\}$ and $|K|<2\sqrt q<q-1$. For $q=3$ use
+the event $R=0$, which likewise has probability $1/q$.
+For three independent translates the intersection of the three
+events would have probability $q^{-3}$ on a uniform space of size
+$q^2$. The point of the moment calculation is that even the product
+of the three centered totals detects this dependence.
+\end{remark}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:shifts}]
+In~\eqref{eq:generic} we have $M\equiv K(w)\equiv-1\pmod3$ by
+\eqref{eq:sizes}. Formula~\eqref{eq:special} gives the same
+congruence. A jointly independent triple would have zero centered
+product on average, which is impossible. A triple with repeated
+$A_i$ already fails pairwise independence. Since $R$ is determined
+by $\M$, the same obstruction applies to three spectra.
+
+For $0,v,-v$ with $A\ne0$, we have
+$Z=(2A^2)^{1/3}=-A^{2/3}$, so $Z\ne0$ and $\chi(Z)=\eps$.
+Formula~\eqref{eq:special} reduces to
+$-(1+3\eps q)+\eps q(3+\eps q)=q^2-1$.
+\end{proof}
+
+\subsection{The distribution of the correlations}
+The following consequence describes the range of the three-point
+calculation without enumerating triples of polynomials.
+
+\begin{corollary}\label{cor:distribution}
+Fix distinct $A_i$ and fix any two $B_i$. As the remaining $B_i$
+varies, the distribution of $M$ is as follows.
+\begin{enumerate}
+\item If $\sum_i A_i\ne0$, apply the map
+\[
+ (k,h)\longmapsto (1+\eps q\rho)k+(q^2+\eps q\rho)h
+\]
+to the frequency table of Theorem~\ref{thm:freq}, including
+$(-1,1)$. The images of the distinct pairs are distinct,
+as shown below.
+In odd extension degree with $\rho=-1$, this gives exactly the
+distribution of $(q+1)(6R-N^2)$ for a fixed $c$ and uniform $d$.
+\item If $\sum_i A_i=0$, the three entries, counted with the
+indicated multiplicities, are
+\[
+\begin{array}{c|ccc}
+ M &(q-1)(1+3\eps q)& q^2-1 & -q^2-6\eps q-1\\
+ \hline
+ \text{multiplicity} &1&(q-1)/2&(q-1)/2 .
+\end{array}
+\]
+At $q=3$ the last two columns coincide, giving $-16$ once and $8$ twice.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+With $A_i$ fixed, $B_i\mapsto z_i$ is bijective. In the first
+case the coefficient $\Phi\lambda_i$ is nonzero, so $w$ runs once
+through $F$. For $\eps=\rho=-1$ the two coefficients
+in~\eqref{eq:generic} are $q+1$ and $q(q+1)$. In the second case
+$Z$ runs once through $F$, and $\chi(Z)$ takes the values $0$,
+$\eps$ and $-\eps$ with the stated multiplicities.
+\end{proof}
+
+For clarity, the relative prevalence of the two values of $\rho$
+can also be counted exactly. Hold distinct $A_1,A_2$ fixed. There
+is one choice of $A_3$ with $\sum_i A_i=0$. Among the other $q-3$
+choices distinct from $A_1,A_2$, the numbers with $\rho=3$ and
+$\rho=-1$ are respectively
+\begin{equation}\label{eq:prevalence}
+  \frac{q-6-3\eps}{4},\qquad \frac{3(q-2+\eps)}{4}.
+\end{equation}
+Indeed $t=\lambda_1/\lambda_3$ runs through $F\setminus\{0,-1\}$
+when $A_3$ ranges outside the first two values. The condition
+$\rho=3$ says that $t$ and $-1-t$ are both squares.
+Before removing the exceptional $t=1$, their count is
+\[
+ \frac14\sum_{t\ne0,-1}(1+\chi(t))(1+\chi(-1-t))
+ =\frac{q-2-3\eps}{4}.
+\]
+Here $\sum_t\chi(t(t+1))=-1$ by completing the square and the
+same difference-of-squares count used for~\eqref{eq:reverse}.
+Removing $t=1$ proves~\eqref{eq:prevalence}. Thus there is no
+generic branch at $q=3$, and no generic triple with $\rho=3$ at $q=9$.
+
+\begin{remark}
+In fact the generic map in Corollary~\ref{cor:distribution} is
+injective on the pairs that occur. Write $A=1+\eps q\rho$ and
+$B=q^2+\eps q\rho$. For $\rho=3$, a common divisor of $A,B$
+divides $8$, since $(A,q)=1$ and $3\eps(q+3\eps)-A=8$.
+Consequently $|A|/\gcd(A,B)\ge(3q-1)/8>3$ for $q\ge9$.
+An equality $A(k-k')=B(h'-h)$ forces $h=h'$ because
+$|h-h'|\le3$, hence $k=k'$. For $\rho=-1$ we have
+$B/A=-\eps q$. At $q\ge27$ use $|k-k'|<4\sqrt q<q$.
+At $q=9$ the only two possible values of $k$ differing by nine
+are $-4$ and $5$. Their respective $h$ values are $0$ and $-1$,
+so $k-9h$ separates them.
+\end{remark}
+
+\begin{corollary}\label{cor:limit}
+Choose the three $A_i$ uniformly without replacement and choose
+the $B_i$ independently and uniformly, independently of the $A_i$.
+As $m\to\infty$, the distributions of $M/q^2$ and of $U(b)/q$
+for uniform $b$ both converge weakly to
+\[
+ \tfrac13\delta_{-1}+\tfrac12\delta_0+\tfrac16\delta_2 ,
+\]
+where $\delta_a$ denotes unit mass at $a$.
+\end{corollary}
+\begin{proof}
+Outside the exceptional event of probability $1/(q-2)$, the
+variable $w$ is uniform conditionally on the $A_i$.
+Equation~\eqref{eq:generic} and $|K|<2\sqrt q$ give
+$M/q^2=H(w)+O(q^{-1/2})$ uniformly there. Also
+$U(b)/q=H(b)+O(q^{-1/2})$. The exact frequencies of
+$H=-1,0,1,2$ are
+\[
+ q/3,\qquad (q-1)/2,\qquad 1,\qquad (q-3)/6,
+\]
+respectively, by pairing nonzero square roots of each trace type.
+\end{proof}
+
+Thus along a progression the normalized moment in~\eqref{eq:ap}
+tends to $1$, a point outside the support of the limiting law for
+random triples.
+
+\section*{Computations and proof status}
+The arguments above do not require numerical input. The accompanying
+checks distinguish direct tests of irreducibility from tests of the
+formulas after character reduction.
+
+\smallskip
+\noindent\textit{Root enumeration.}
+The script \texttt{verify\_slice\_spectrum.py} excludes constants by
+enumerating roots of the quadratic and the complementary cubic.
+It checks the individual counts, spectra and totals for all targets
+at $q=3,9,27,81$, for $c=0,1$ at $q=243$, and for $c=0$ at $q=729$,
+always with every $d$. In all, $8\,595$ targets and $1\,201\,419$
+slices agreed with the formulas.
+
+\smallskip
+\noindent\textit{Class numbers and triples.}
+The script \texttt{check\_class\_and\_triples.py} compares the
+empirical $(K,H)$ frequencies with counts of reduced positive
+definite binary quadratic forms, including imprimitive forms, for
+each $q=3^m$, $1\le m\le6$. It uses $U=K+qH$ to test the third
+moments by averaging over $F^2$. With $v_1=0$ it verified both
+branches of Theorem~\ref{thm:third} for all $4\,554$ ordered choices
+of $v_2,v_3$ with distinct $0,A_2,A_3$ at $q=3,9$ combined, and
+all $17\,550$ such choices with $B_2=0$ at $q=27$. It verified
+\eqref{eq:ap} for all $7\,260$ nonvertical steps over the four
+fields through $q=81$.
+
+\smallskip
+\noindent\textit{Formal scope.}
+An archived Lean~4.36.0 compilation of
+\texttt{FqtGoldbachCovariance.lean} records
+\texttt{FqtCov.pair\_identity}, \texttt{pair\_mean},
+\texttt{pair\_variance} and \texttt{pair\_covariance} for the actual
+irreducible-pair count with $d=c^2-(b+c)^3$. These statements include
+the earlier identity from~\cite{Liu} and the denominator-cleared
+vertical moment formulas. The log reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} as axioms.
+Two additional modules, \texttt{FqtTranslations} and
+\texttt{FqtThird}, prove the independence criterion for the totals,
+relative vectors and spectra, the progression moment, both branches
+of the three-point formula, its congruence and failure of joint
+independence. The moments are checked after clearing denominators.
+\texttt{FqtSupport} verifies the local character formula and recovers
+the shift in the linear coefficient from the absolute support for
+$q\ge9$. In \texttt{FqtMultiplicities} the two parity tables are
+identities tested against arbitrary integer functions of six times
+the slice size. Taking an indicator gives each multiplicity, combining
+coincident rows and the forced zeros. The class-number enumeration
+and distributional limits are not formalized.
+
+\section*{AI assistance and review status}
+The author's Haruka AI research workflow produced the working notes
+on slice multiplicities, translation covariance and pairwise
+independence, together with finite-field checks and the Lean work
+on covariance. OpenAI GPT agents operating through Codex developed
+the class-number and three-point arguments, checked references,
+prepared additional computations and wrote the manuscript.
+This research draft makes no claim of independent human verification
+or peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BP}
+A.~O. Bender and P.~Pollack,
+\emph{On quantitative analogues of the Goldbach and twin prime
+conjectures over $\F_q[t]$}, preprint (2009), \arxiv{0912.1702}.
+
+\bibitem{GL}
+K.~Garaschuk and P.~Lison\v ek,
+\emph{On ternary Kloosterman sums modulo 12},
+Finite Fields Appl. \textbf{14} (2008), 1083--1090.
+\doi{10.1016/j.ffa.2008.07.002}.
+
+\bibitem{Gologlu}
+F.~G\"olo\u glu, \emph{Ternary Kloosterman sums modulo 4},
+Finite Fields Appl. \textbf{18} (2012), 160--166.
+\doi{10.1016/j.ffa.2011.07.006}.
+
+\bibitem{KP}
+N.~Kaplan and I.~Petrow, \emph{Traces of Hecke operators and refined
+weight enumerators of Reed--Solomon codes},
+\arxiv{1506.04440}, \doi{10.1090/tran/7089}.
+The theorem numbers refer to the preprint.
+
+\bibitem{KL}
+N.~M. Katz and R.~Livn\'e,
+\emph{Sommes de Kloosterman et courbes elliptiques universelles en
+caract\'eristiques $2$ et $3$}, C. R. Acad. Sci. Paris S\'er. I
+\textbf{309} (1989), 723--726.
+
+\bibitem{Kim}
+D.~S. Kim,
+\emph{Ternary codes associated with $O(3,3^r)$ and power moments of
+Kloosterman sums with trace nonzero square arguments},
+preprint (2009), \arxiv{0909.1156}.
+
+\bibitem{Kow}
+E.~Kowalski, \href{https://people.math.ethz.ch/~kowalski/exponential-sums-elementary.pdf}{\emph{Exponential sums over finite fields: elementary methods}},
+lecture notes, \S2.4.
+
+\bibitem{Liu}
+X.~Liu, \emph{Simultaneous irreducibility of quadratic--cubic
+slices over finite fields, with a Lean~4 formalization},
+preprint (2026), \doi{10.5281/zenodo.24873036}.
+
+\bibitem{Moisio}
+M.~Moisio, \emph{Kloosterman sums, elliptic curves, and irreducible
+polynomials with prescribed trace and norm},
+Acta Arith. \textbf{132} (2008), 329--350. \doi{10.4064/aa132-4-3}.
+
+\bibitem{Schoof}
+R.~Schoof, \emph{Nonsingular plane cubic curves over finite fields},
+J. Combin. Theory Ser. A \textbf{46} (1987), 183--211.
+\doi{10.1016/0097-3165(87)90003-3}.
+
+\bibitem{Voloch}
+J.~F. Voloch, \emph{A note on elliptic curves over finite fields},
+Bull. Soc. Math. France \textbf{116} (1988), 455--458.
+\doi{10.24033/bsmf.2107}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1002 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.18in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime pairs at prescribed binary Hamming distance},pdfauthor={Xingyun Liu}}
+\allowdisplaybreaks[1]
+\emergencystretch=1.5em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\supp}{supp}
+\title[Prime pairs at prescribed binary Hamming distance]{Prime pairs at prescribed binary Hamming distance}
+\author{Xingyun Liu}
+\date{December 15, 2026. Research draft}
+\subjclass[2020]{Primary 11N05. Secondary 11A63, 11L20, 42C10}
+\keywords{Prime pairs, binary digits, Hamming distance, Walsh spectrum, multiplicative order}
+\begin{document}
+\begin{abstract}
+We count ordered pairs of odd primes below $2^{k+1}$ whose padded
+binary expansions differ in exactly $j$ places. The count is asymptotic to
+$4\cdot 2^k\binom{k}{j}/\log^2(2^{k+1})$ whenever both $j$ and $k-j$
+tend to infinity, with no further restriction on their rates of growth.
+At fixed even distances at least four, the main term for independent
+sampling underestimates the count. We identify a positive contribution
+to this excess from doubling orbits of rationals with odd denominators.
+The spectral measure near the constant character yields a
+stretched exponential bound for the error on interior shells
+in the limit of large dimension.
+\end{abstract}
+\maketitle
+
+\section{The counting problem}
+
+Write $M=2^k$. Every odd integer in $[1,2M)$ is $2x+1$ for a unique
+$k$-bit word $x$, with leading zeros retained. Let $N_k(j)$ count the
+\emph{ordered} pairs of odd primes in this interval at Hamming distance
+$j$. The common last digit contributes nothing to the distance. There
+are exactly $M\binom kj$ possible ordered pairs before imposing the
+prime conditions. Set
+\[
+ B_k(j)=\frac{\log^2(2M)}{4M\binom kj}N_k(j).
+\]
+The prime number theorem gives density asymptotic to $2/\log(2M)$
+among the odd numbers. Independence would therefore predict $B_k(j)$
+close to one. There are two immediate obstructions. Distance zero
+forces equality, while distance $k$ forces the primes to sum to $2M$.
+
+\begin{theorem}\label{th:main}
+There are absolute $C,c>0$ such that, for every integer $J\ge 3$,
+\begin{equation}\label{eq:interior}
+ \limsup_{k\to\infty}\ \max_{J\le j\le k-J}|B_k(j)-1|
+ \le C\exp(-c\sqrt J).
+\end{equation}
+In particular, for every sequence with $\min(j,k-j)\to\infty$,
+\[
+ N_k(j)\sim \frac{4M}{\log^2(2M)}\binom{k}{j}.
+\]
+\end{theorem}
+
+The order of limits in \eqref{eq:interior} is important. It permits,
+for example, $j=\lfloor\log\log\log k\rfloor$ as $k\to\infty$.
+It gives no threshold in $k$ uniform in $J$. The following lower bound
+shows why the growing-distance condition has mathematical content even
+at the end farthest from the Goldbach problem.
+
+\begin{theorem}\label{th:even}
+For every fixed even $j\ge4$,
+\[
+ \liminf_{k\to\infty}B_k(j)\ \ge\ 1+2^{-j-1}.
+\]
+In particular $N_k(4)\ge(33/8-o(1))M\binom k4/\log^2(2M)$.
+\end{theorem}
+
+The displayed excess comes just from reduction modulo three. We give a
+more precise description of the contribution from all odd moduli in
+Theorem~\ref{th:fixed} below. The short proof in
+Section~\ref{sec:local} uses only density and the excluded class
+modulo three. It gives the best possible constant from that local
+restriction alone. No asymptotic at distance $k$ is asserted.
+
+\subsection{Context and approach}
+Shi, Luca and Sol\'e \cite{SLS} use a packing argument to produce close
+primes in digit metrics. Here the distance is prescribed exactly and we
+retain the multiplicity of each mask. A useful contrast is Bourgain's
+estimate \cite[Proposition 2]{Bourgain} on the Walsh mass of the von
+Mangoldt function at degrees below $n^{4/7}(\log n)^{-2}$, with the
+constant character and the character of the least significant bit
+removed. We work on the odd half of the
+cube and need information at degrees proportional to its dimension.
+At these degrees rational frequencies have a persistent effect.
+
+There is an additive precedent in Linnik's problem on two primes
+and powers of two. See Gallagher~\cite{Ga} and Heath-Brown and
+Puchta~\cite{HP}. A mask $S$ changes $x$ by
+$\sum_{i\in S}(1-2x_i)2^i$. Its signs depend on the starting word.
+Thus counting representations with freely chosen powers by an
+ordinary additive convolution does not enforce the mask condition.
+
+The transition from the cyclic Fourier transform to the Walsh transform
+has two steps. First we group nearby cyclic frequencies, including all
+dyadic translates of a given odd rational, before estimating their
+energy. An orthogonal projection onto short progressions makes this
+possible without paying for the number of translates. Next, a rational
+that contributes near the bottom of the Walsh spectrum must have few
+changes of digit in a long middle block. Counting such blocks at
+several locations bounds the number of relevant denominators and
+numerators together. This gives a fixed spectral interval on which we
+can replace the prime weight by finite rational sums in an iterated
+limit. The location of their spectral mass then gives a sharper
+estimate on smaller intervals.
+
+\subsection*{Methodology and verification}
+We compare cyclic and Walsh coefficients before estimating
+individual distances. The uniform prime estimates are stated in
+Section~\ref{sec:packet}. The analytic arguments are separate from
+the finite transform checks at the end of the paper.
+The author selected the research programme and commissioned the
+preparation and review of these drafts. The working notes originated
+in the Haruka AI workflow. OpenAI Codex was used for mathematical
+derivations, writing, code and revisions. A prior version was supplied
+to Gemini 4 Neon High and Claude Fable 5.2 for AI-assisted scrutiny.
+The computational supplement contains the finite checks, source files
+and a description of their dependencies. These computations are not
+premises for the general theorems. Independent human verification of
+the arguments and references remains outstanding.
+
+\section{The cube and its rational frequencies}\label{sec:cube}
+Write $e(t)=\exp(2\pi i t)$ and use uniform probability on
+$0\le x<M$. Let
+\[
+ f(x)=\tfrac12\log(2x+1)\ind_{\{2x+1\ {\rm prime}\}},
+ \qquad
+ T_j v(x)=\binom kj^{-1}\sum_{|S|=j}v(x\oplus S),
+ \qquad T=T_1,
+\]
+where $\oplus S$ flips the digits indexed by $S\subset\{0,\ldots,k-1\}$,
+starting at the least significant digit. Write $Rv(x)=v(M-1-x)$ and
+$u_{k,j}=\ip f{T_jf}$, using $\ip vw=\E\overline v w$.
+Both marginals in this average are uniform on the cube. The chance
+that either candidate is below $M/k^4$ is $O(k^{-4})$. On the remaining
+pairs the two logarithms are $\log(2M)+O(\log k)$. Consequently
+\begin{equation}\label{eq:unweight}
+ B_k(j)=(1+O((\log k)/k))u_{k,j}+O(k^{-2})
+\end{equation}
+uniformly in $j$. We have $\E f=1+o(1)$ and $\norm f_2^2=O(k)$ by
+the prime number theorem.
+
+For a set $S$ write $w_S(x)=(-1)^{\sum_{i\in S}x_i}$, where $x_i$
+is bit $i$, and set $W_m=\sum_{|S|=m}|\ip{w_S}f|^2$. The eigenvalues
+of $T$ and $R$ on $w_S$ are $\lambda_m=1-2m/k$ and $(-1)^m$,
+respectively. For $I\subset[-1,1]$, let $\Pi_I$ project onto the
+$T$-eigenvalues in $I$. We also write $L_\delta=\Pi_{[1-2\delta,1]}$
+and $U_\delta=\Pi_{[-1,-1+2\delta]}$.
+
+For $r>1$ odd and $0\le a<r$, $(a,r)=1$, put
+\[
+ o_r=\ord_r(2),\quad c_{r,a}=\frac1{o_r}\sum_{i=0}^{o_r-1}
+             \cos(2\pi a2^i/r),\quad
+ H_{r,a}(x)=e(a(2x+1)/r).
+\]
+Include $(1,0)$ with $c_{1,0}=H_{1,0}=1$. All sums over $(r,a)$
+use these conventions. With $\mu$ the M\"obius function and $\varphi$
+Euler's totient, define
+\[
+ S_D=\sum_{r\le D}\sum_a\frac{\mu(r)}{\varphi(r)}H_{r,a},
+ \qquad w_r=\frac{\mu(r)^2}{\varphi(r)^2}.
+\]
+Here and below $D$ is fixed while $k$ tends to infinity.
+\begin{theorem}\label{th:edge}
+There are absolute constants $0<\delta_*<1/4$ and $c>0$ for which
+\begin{align}
+ \limsup_{k\to\infty}\norm{L_{\delta_*}(f-S_D)}_2^2
+     &\ll D^{-3/5} &&(D\ge 2), \label{eq:edge}\\
+ \norm{U_{\delta_*}f}_2^2&\ll \exp(-c k). \label{eq:hiedge}
+\end{align}
+In particular, for every continuous $\phi$ on $[-1,1]$ supported in
+$[1-2\delta_*,1]$,
+\begin{equation}\label{eq:law}
+ \lim_{k\to\infty}\sum_m W_m\phi(\lambda_m)
+ =\sum_{r,a} w_r\phi(c_{r,a}).
+\end{equation}
+\end{theorem}
+The right side of \eqref{eq:law} describes a locally weighted
+distribution of eigenvalues. We do not normalize the full spectral
+mass to one. Indeed the full mass grows with $k$.
+
+\begin{theorem}\label{th:fixed}
+For integers $l\ge2$ the series $b_l=\sum_{r,a}w_rc_{r,a}^{\,l}$ converges
+absolutely. There is an absolute $0<\rho<1$ such that for every fixed
+integer $j\ge3$,
+\begin{align*}
+ \limsup_{k\to\infty}|B_k(j)-b_j|&\ll\rho^{j-2},\\
+ \limsup_{k\to\infty}|B_k(k-j)-b_{j+1}|&\ll\rho^{j-2}.
+\end{align*}
+For even $j\ge4$ we also have $\liminf_{k\to\infty} B_k(j)\ge b_j$.
+\end{theorem}
+The extra power in $b_{j+1}$ is due to the phase of the complement
+map. The implicit constants in the two bounds are independent of $j$.
+For fixed $j$ the bounds allow a nonzero residual as $k$ tends to
+infinity. In particular, they do not assert convergence to $b_j$ or
+$b_{j+1}$. One can take $\rho=1-2\delta_*$ in the proof below.
+The choice of $\delta_*$ uses the saving $\eta$ in \eqref{eq:mmr}
+as well as the entropy and Fourier estimates. We do not optimize
+these constants or give a dimension threshold in \eqref{eq:interior}.
+
+\subsection{A sharp bound from a single residue restriction}\label{sec:local}
+The eigenvalue of $T_j$ on level $m$ is the mean $P_j(m)$ of the
+product of $j$ signs sampled without replacement from $m$ negative
+and $k-m$ positive signs. In particular $|P_j(m)|\le1$ and
+$P_{k-j}(m)=(-1)^mP_j(m)$. Differentiating the generating function
+$\sum_j\binom kj P_j(m)z^j=(1-z)^m(1+z)^{k-m}$ gives
+\begin{equation}\label{eq:kraw}
+ P_0=1,\quad P_1=\lambda_m,\qquad
+ (k-l)P_{l+1}=k\lambda_mP_l-lP_{l-1}.
+\end{equation}
+
+We prove Theorem~\ref{th:even} here without any estimates on
+exponential sums over primes. Suppose $A$ is any set of words of
+density $\alpha\gg 1/k$ with
+$|\{x\in A:3\mid 2x+1\}|/|A|=o(1)$. Put $g=\ind_A/\alpha$. For fixed $j=2d\ge4$ we claim
+\begin{equation}\label{eq:oneprime}
+ \liminf_{k\to\infty}\ip g{T_jg}\ge 1+2^{-j-1}.
+\end{equation}
+For the odd primes this gives the theorem by the prime number
+theorem, since $\alpha\sim 2/\log(2M)$ and only $3$ is exceptional.
+
+To compare sampling with and without replacement, the recurrence
+\eqref{eq:kraw} gives a polynomial in $\lambda=\lambda_m$ with
+leading coefficient $1+O_j(k^{-1})$ and coefficient $O_j(k^{-i})$
+at degree $j-2i$ for $1\le i\le d$, by induction. No other powers
+occur. For $|\lambda|\ge k^{-3/8}$ the relative error is
+$O_j(k^{-1/4})$. Below this threshold every term has size
+$O_j(k^{-3j/8})$. Since $\norm g_2^2=1/\alpha=O(k)$, Parseval gives
+\[
+ \ip g{T_jg}\ge(1-O_j(k^{-1/4}))\norm{T^d g}_2^2-o(1).
+\]
+
+Let $h(x)=\cos(2\pi(2x+1)/3)$. Then $\E h=o(1)$,
+$\norm h_2^2=1/2+o(1)$ and $\ip gh=-1/2+o(1)$.
+Flipping bit $i$ multiplies $H_{3,1}$ by
+$e(2^{i+1}(1-2x_i)/3)$. Its real part is $-1/2$ and its
+imaginary part is a fair sign times $\sqrt3/2$ under the uniform
+measure. These signs are independent. Hence
+$|Th+h/2|\le k^{-1/4}$ except on a set of measure
+$O(\exp(-c\sqrt k))$ by the exponential moment bound for signs.
+Every $T^i g$ has mean one and supremum $O(k)$, so self-adjointness
+gives $\ip{T^d g}h=(-1/2)^{d+1}+o(1)$. Projecting onto the
+orthogonal functions $1$ and $h-\E h$ gives \eqref{eq:oneprime}.
+
+One can compute the extremal example exactly. Take all words
+with $3\nmid 2x+1$ and write $z=-1/2$. Then $g=(1-h)/(1-\E h)$.
+For every mask $S$ of size $j$, put $y=x\oplus S$. We have
+$\E h=z^{k+1}$ and
+$\E h(x)h(y)=(z^j+z^{k-j+1})/2$. Indeed in
+$\E e(2(x-y)/3)$ every flipped bit gives a factor $z$.
+In $\E e((2x+2y+2)/3)$ the unflipped bits give factors $z$ after
+centering each bit, leaving the phase $e(2M/3)$ of real part $z$.
+The same centering gives the first moment. Thus
+\[
+ \ip g{T_jg}=
+ \frac{1-2z^{k+1}+(z^j+z^{k-j+1})/2}{(1-z^{k+1})^2}.
+\]
+This tends to the bound in \eqref{eq:oneprime}. Even at density
+asymptotic to $2/\log(2M)$ the constant cannot be improved using
+this restriction alone. Retain each eligible word independently
+with probability $3/\log(2M)$. For fixed $j>0$ the expected
+ordered count is multiplied by the square of this probability.
+Its variance is $O(M\binom kj^2)$ since disjoint pairs are
+independent. The relative variance is $O(k^4/M)$, and the size
+also concentrates by the binomial variance formula. This proves sharpness in the stated class of sets.
+
+\smallskip
+\noindent\emph{Additional moduli for primes.}
+For the primes one can do strictly better, still without the sieve or
+the packet estimates. For each fixed $D$, use all $H_{r,a}$ with
+$r\le D$ in place of $1,h$. This finite family has Gram matrix
+$I+o_D(1)$ by geometric summation. The prime number theorem in
+fixed progressions gives
+$\ip{H_{r,a}}g=\mu(r)/\varphi(r)+o(1)$.
+In $TH_{r,a}/H_{r,a}$ the mean of the real parts of the flip factors
+is $c_{r,a}+O_r(k^{-1})$ by periodicity. The imaginary part is an
+average of independent centered variables bounded by one in absolute
+value. The same exceptional-set argument as above gives
+$\ip{H_{r,a}}{T^d g}=c_{r,a}^d\mu(r)/\varphi(r)+o_D(1)$.
+Projecting first for fixed $D$ yields
+\[
+ \liminf_{k\to\infty}B_k(j)\ge\sum_{r\le D}\sum_a w_rc_{r,a}^{\,j}
+ \qquad(j\ge4\text{ fixed and even}).
+\]
+This also proves the lower bound in Theorem~\ref{th:fixed} by
+monotonicity. Convergence of the full series is proved separately
+below. At $j=4$ the four denominators $1,3,5,15$ alone give
+\[
+ 1+\frac1{32}+\frac1{1024}+\frac1{32768}=\frac{33825}{32768}.
+\]
+Indeed the unit groups modulo $3$ and $5$ are generated by $2$.
+Modulo $15$ the powers of $2$ and their negatives exhaust the units,
+so the cosine averages at these three moduli are respectively
+$-1/2,-1/4,1/8$.
+
+\section{A bounded second moment}\label{sec:sieve}
+
+The $L^2$ norm of $f$ is too large to use a dimension-free mixing bound
+directly. A single random bit flip removes this difficulty.
+\begin{lemma}\label{lem:sieve}
+We have $\norm{Tf}_2^2=\sum_m W_m\lambda_m^2\ll1$.
+\end{lemma}
+\begin{proof}
+Put $g(d)=\prod_{p\mid d}(p-2)^{-1}$ for odd squarefree $d$,
+including $g(1)=1$, and zero otherwise. For $h\ne0$ set
+$G(h)=\sum_{d\mid |h|}g(d)$. We use the uniform upper bound
+\begin{equation}\label{eq:brun}
+ \#\{0\le x<M:2x+1,\ 2x+1+2h\text{ both prime}\}
+ \ll M G(h)/\log^2 M .
+\end{equation}
+Here is an elementary sieve proof. Take $z=M^{1/100}$, and group odd
+primes in $(z^{2^{-a-1}},z^{2^{-a}}]$ for $a=0,1,\ldots$. For each
+group, if $s$ tests of nondivisibility fail, majorize $\ind_{s=0}$ by
+the nonnegative Bonferroni sum $\sum_{i\le2(a+1)}(-1)^i\binom si$.
+Multiply over the groups. The moduli in the expansion are at most
+$z^8$ since $\sum_{a\ge0}2(a+1)2^{-a}=8$. Each occurs once and
+selects at most $2^{O((\log k)^2)}$ residue classes by the Chinese
+remainder theorem, since an occupied group requires $2^a\le
+\log z/\log 3=O(k)$. Thus altogether at most
+$\sum_{a\le\log_2 k+O(1)}2(a+1)=O((\log k)^2)$ primes occur in
+one modulus and each imposes at most two classes. Replacing
+each residue count by its expected count thus costs $M^{0.08+o(1)}$.
+Pairs with a tested prime itself as one of the two forms contribute
+$O(z)$.
+
+In the uniform residue calculation the factors are independent, with
+$\nu_p=1$ excluded class for $p\mid h$ and two otherwise. By the
+Chebyshev bound and partial summation, $\sum\nu_p/p$ in each group
+is bounded by an absolute $A$. Thus the exact group survival probability
+is at least $e^{-3A}$, and consecutive even and odd truncations differ
+by at most $A^{2a+3}/(2a+3)!$. The ratio of the product of upper bounds to the true survival
+probability is therefore bounded by
+$\prod_{a\ge0}(1+e^{3A}A^{2a+3}/(2a+3)!)<\infty$.
+The resulting main term divided by $M$ is at most a constant times
+\[
+ \prod_{2<p\le z}(1-\nu_p/p)
+ \le G(h)\prod_{2<p\le z}(1-1/p)^2\ll G(h)(\log z)^{-2},
+\]
+where the last inequality follows by expanding the reciprocal Euler
+product and keeping integers up to $z$. This proves \eqref{eq:brun}.
+
+The next convergence is a weighted form of the
+multiplicative-order argument in the Romanoff problem
+\cite{Erdos}. We give the details because the sieve weights here
+are $1/(p-2)$ on odd primes. We claim
+\begin{equation}\label{eq:romanoff}
+ \sum_{d>1,\ d\ {\rm odd}}\frac{g(d)}{o_d}<\infty.
+\end{equation}
+Every $d$ with $o_d\le Y$ divides $\prod_{l\le Y}(2^l-1)$, whose
+logarithm is $O(Y^2)$. The sum of $g(d)$ over these $d$ is at most
+the product of $1+1/(p-2)$ over the odd prime factors. Primes above
+$Y^2$ contribute $O(1)$ to its logarithm. Below $Y^2$ the contribution
+is $O(\log\log(3Y))$, again by the Chebyshev bound. Dyadic summation
+of the resulting polylogarithmic bound gives \eqref{eq:romanoff}.
+
+For two distinct positions $i<i+l$, fixing the two bits gives
+$h=\pm2^i(2^l\pm1)$. Dropping the two bit constraints costs a factor
+at most four. Each odd $d>1$ dividing $h$ satisfies $o_d\mid 2l$.
+There are at most $2k/o_d$ possible $l$ and at most $k$ choices for
+$i$ per $l$. By \eqref{eq:romanoff}, the average of $G(h)$ over the
+positions and signs is bounded. Multiplying \eqref{eq:brun} by the
+maximum weight $O(k^2)$ and normalizing gives $u_{k,2}=O(1)$.
+Finally $\norm{Tf}_2^2=(1-1/k)u_{k,2}+u_{k,0}/k$ and
+$u_{k,0}=O(k)$.
+\end{proof}
+
+\section{Fourier estimates on a rational packet}\label{sec:packet}
+
+We use $\cF v(m)=M^{-1}\sum_{x<M}v(x)e(-mx/M)$ for $0\le m<M$.
+In particular the cyclic Fourier coefficients have the same normalization
+as the Walsh coefficients. Put $\|t\|_{\T}=\min_{n\in\Z}|t-n|$.
+
+\subsection{Three analytic inputs}
+We specify the prime estimates used in the argument. If $(a,q)=1$
+and $|\alpha-a/q|\le q^{-2}$, the Vinogradov--Vaughan estimate
+of Davenport~\cite[\S25]{Dav}, in the form recorded in
+\cite[Theorem 5.3]{ZK}, gives
+\begin{equation}\label{eq:vv}
+ \left|\sum_{n\le X}\Lambda(n)e(\alpha n)\right|
+ \ll (Xq^{-1/2}+X^{4/5}+\sqrt{Xq})\log^4(2X).
+\end{equation}
+For the binary digit sum $s_2$, Martin, Mauduit and Rivat
+\cite[Theorem 1, (9)]{MMR} give, uniformly in $\alpha$,
+\begin{equation}\label{eq:mmr}
+ \left|\sum_{n\le X}\Lambda(n)(-1)^{s_2(n)}e(\alpha n)\right|
+ \ll X^{1-\eta}
+\end{equation}
+for some absolute $\eta>0$. Here the base is two and the digit
+phase is $1/2$. In both cases the prime powers with exponent at least
+two cost $O(\sqrt X\log^2 X)$.
+
+We use three estimates from Thorner and Zaman \cite{TZ}, with
+equation numbers referring to arXiv version 2, pp.~4, 7 and 9. Let $\Theta(X;q,b)$
+denote the sum of $\log p$ over primes $p\le X$ in a reduced class $b$
+modulo $q$. For $2\le T_0,q\le Y=X-h<X$, differencing their (4.2)
+at the same height $T_0$ gives
+\begin{align}
+ &\Theta(X;q,b)-\Theta(Y;q,b)\notag\\
+ &\quad=\frac{1}{\varphi(q)}\left(h-
+  \sum_{\chi\bmod q}\overline{\chi(b)}
+   \sum_{\substack{\rho_\chi=\beta+i\gamma\\|\gamma|\le T_0}}
+       \int_Y^X t^{\rho_\chi-1}\,dt\right)
+ +O\left(\frac{X\log^2(2X)}{T_0}+\sqrt X+\log^2(2X)\right).
+ \label{eq:explicit}
+\end{align}
+Here the zero sum counts nontrivial zeros with multiplicity, including
+a possible exceptional real zero. The terms independent of the endpoint
+cancel. By their Theorem 2.1, (2.1), the number of these zeros with
+$\beta\ge\sigma$, over all characters modulo $q$, is
+$\ll(qT_0)^{3(1-\sigma)}$ for $0\le\sigma\le1$.
+Finally, if the squarefree kernel of $q$ is fixed, $q\to\infty$ and
+$h/\varphi(q)\ge X^{7/12+1/10}$, their (3.2) yields
+\begin{equation}\label{eq:power}
+ \Theta(X;q,b)-\Theta(Y;q,b)=(1+o(1))h/\varphi(q)
+\end{equation}
+uniformly in $b$. For clarity, the possible exceptional character
+is excluded for large $q$ by the fixed-kernel observation preceding
+(3.2). The denominator in the exponent of that error is
+$O((\log X\log\log X)^{3/4})$ in our range. We use
+\eqref{eq:power} only for each fixed odd part of the modulus.
+
+\subsection{The estimate}
+Fix $0<\eps<10^{-3}$, set $s=\lfloor\eps k\rfloor$, $P=2^s$,
+$H=M/P^2$, and let $a/r$ be reduced with $r\le P$ odd. Include
+$0/1$ and allow nonsquarefree $r$. A packet is the set of indices
+\[
+ \PP(a/r)=\left\{0\le m<M:
+  \min_{0\le b<P,\ b\in\Z}\left\|\frac mM-\frac bP-\frac ar\right\|_\T
+              \le \frac{2P}{M}\right\}.
+\]
+
+\begin{lemma}\label{lem:packet}
+Uniformly for $1<r\le P$,
+\begin{equation}\label{eq:packet}
+ \sum_{m\in\PP(a/r)}|\cF(f-1)(m)|^2\ll r^{-4/5}.
+\end{equation}
+For every fixed $D$, the union $\mathcal U_D$ of the packets with
+$r\le D$ satisfies
+\begin{equation}\label{eq:small}
+ \sum_{m\in\mathcal U_D}|\cF(f-S_D)(m)|^2=o_D(1).
+\end{equation}
+Here $o_D(1)$ denotes convergence as $k\to\infty$ with $D$ fixed.
+\end{lemma}
+
+\begin{proof}
+Partition $[0,M)\cap\Z$ into cells
+\[
+ lH\le x<(l+1)H,\qquad x\equiv b_0\pmod P.
+\]
+Let $\cE$ be averaging on this partition. Given a function $g$, put
+$F(x)=g(x)e(-ax/r)$. For every $m$ in the packet the demodulated
+frequency $\xi=m/M-a/r$ has $\|P\xi\|_\T\le2P^2/M$.
+The exponentials $e(\xi x)$ are orthonormal, since differences of
+distinct frequencies are nonzero grid frequencies modulo one. Thus
+every norm-one linear combination $v$ satisfies
+$\norm{v(\cdot+P)-v}_2\ll P^2/M$, with the very same exponential
+formula used for $x+P\ge M$. Telescoping on a cell of length $H/P$
+and applying Cauchy--Schwarz gives
+$\norm{v-\cE v}_2\le (H/P)\norm{v(\cdot+P)-v}_2\ll P^{-1}$.
+By duality,
+\begin{equation}\label{eq:packet_dual}
+ \left(\sum_{m\in\PP(a/r)}|\cF g(m)|^2\right)^{1/2}
+ \le \norm{\cE F}_2+O(\norm g_2/P).
+\end{equation}
+The right side contains no multiplicity factor for the dyadic
+translates. The cells with $l=0$ have total measure $P^{-2}$ and
+cost $O_D(k/P)$ in norm for $g=f-S_D$, or $O(k/P)$ for $g=f-1$.
+
+Take $l\ge1$, $X=2(l+1)H$, $h=2H$, $Y=X-h$.
+The prime condition in a cell uses $p\equiv2b_0+1\bmod 2P$ in
+$(Y,X]$. First let $r>1$ and set $q=2Pr$, $T_0=P^{10}$.
+All primes in the interval exceed the prime factors of $q$.
+Apply \eqref{eq:explicit} on the $\varphi(r)$ possible reduced
+classes modulo $q$, multiplying the class with residue $u\bmod r$
+by $e(-a\overline2(u-1)/r)$, where $2\overline2\equiv1\bmod r$.
+This is the desired phase $e(-ax/r)$ for $p=2x+1$. By the Chinese
+remainder theorem the coefficient of each character, before division
+by $\varphi(q)$, has magnitude at most $\sqrt r$. Indeed, apart from
+a constant phase it is a Gauss sum at a unit frequency modulo $r$.
+For conductor $r_0\mid r$, insertion of the coprimality condition by
+M\"obius inversion reduces its magnitude to
+$|\mu(r/r_0)\chi_0(r/r_0)|\sqrt{r_0}$, where $\chi_0$ is the inducing
+primitive character. This includes the principal coefficient.
+
+Each integral in \eqref{eq:explicit} is bounded by $h H^{\beta-1}$.
+The sum of $H^{\beta-1}$ over all the zeros there is $O(1)$.
+In fact the strip $v\le(1-\beta)\log H<v+1$ contributes at most
+\[
+ O\big(e^{-v}(qT_0)^{3(v+1)/\log H}\big),\qquad v=0,1,\ldots,
+\]
+using $\sigma=0$ for the last strip. This is summable since
+$3\log(qT_0)/\log H\le36\eps/(1-2\eps)+o(1)<1/2$.
+In particular the argument does not require a zero-free region
+uniform in the odd part $r$.
+
+Divide the twisted sum of $\log p$ by $2H/P$. The contribution of
+the main term and zeros is $O(\sqrt r/\varphi(r))$. Even summing the
+errors absolutely over all classes costs
+\[
+ \ll P^{-6}\log^2 M+P^4 M^{-1/2}+P^4 M^{-1}\log^2 M\ll P^{-5}.
+\]
+The cell average of the twist alone is $O(rP/H)$ by the geometric
+sum, since $P$ is coprime to $r$. Therefore the cell average for
+$g=f-1$ is $O(r^{-2/5})$, using
+$\varphi(r)\gg r^{9/10}$. In \eqref{eq:packet_dual} both
+$k/P$ and $\sqrt k/P$ are absorbed in this bound. This proves
+\eqref{eq:packet}.
+
+Now suppose $r\le D$ is fixed. For $q=2Pr$ one has
+$h/\varphi(q)\gg_D M/P^3$ and $X\le2M$. Thus \eqref{eq:power}
+applies. Summing its main terms with the twist gives, after the same
+normalization,
+\[
+ \frac{1}{\varphi(r)}\sum_{u\bmod r}^{*}e(-a\overline2(u-1)/r)
+ =e(a\overline2/r)\frac{\mu(r)}{\varphi(r)} ,
+\]
+with value one for $r=1$. The error is $o_D(1)$ uniformly on these
+cells. The identical main term comes from the unique frequency
+$2a'/r=a/r\bmod 1$ of $S_D$ after demodulation
+($a'=a\overline2\bmod r$). All other terms average to $O_D(P/H)$
+since their reduced denominators are odd and bounded in terms of $D$.
+For $\mu(r)=0$ the matching term has zero coefficient. Applying
+\eqref{eq:packet_dual} to $g=f-S_D$ and summing over finitely many
+packets proves \eqref{eq:small}.
+\end{proof}
+
+\section{From packets to Walsh degrees}\label{sec:transition}
+
+Passing from Walsh to cyclic Fourier coefficients has a long
+history. Compare Green~\cite[Proposition 2]{Green} for a single
+large Walsh coefficient and Bourgain~\cite[Section 1]{BW} for the
+trigonometric expansion of Walsh characters. We need the dependence
+on relative degree in the following estimate for a whole subspace.
+\begin{lemma}\label{lem:l1}
+For $0<\delta<1/4$ fixed and $k$ sufficiently large, every Walsh
+polynomial $v$ of degree at most $\delta k$ satisfies
+\[
+ \sum_{m=0}^{M-1}|\cF v(m)|
+ \le \exp(C_1\delta\log(1/\delta)k)\norm v_2
+\]
+with an absolute constant $C_1$.
+\end{lemma}
+\begin{proof}
+The magnitude of $\cF w_S(m)$ at $\alpha=m/M$ is the product
+of $|\sin(\pi 2^i\alpha)|$ for $i\in S$ and
+$|\cos(\pi 2^i\alpha)|$ elsewhere, by summation over individual bits.
+Sum these products over inverse images of zero under $k$ doublings.
+The two transfer operators are
+\[
+ \mathcal L_b F(t)=\sum_{u=t/2,(t+1)/2} h_b(u) F(u),\quad
+ h_0(u)=|\cos\pi u|,\quad h_1(u)=|\sin\pi u|.
+\]
+With $b_i=\ind_{i\in S}$ the sum is
+$(\mathcal L_{b_{k-1}}\cdots\mathcal L_{b_0}\mathbf1)(0)$:
+the outermost inverse step supplies the factor at $2^{k-1}\alpha$.
+In the supremum norm $\norm{\mathcal L_1}\le\sqrt2$, and
+$\norm{\mathcal L_0^\ell}\ll 1+\ell$. To see the latter, apply the
+positive operator to $1$. The summands at $u=(t+h)/2^\ell$,
+$0\le h<2^\ell$, are
+\[
+ \frac{|\sin(\pi 2^\ell u)|}{2^\ell|\sin(\pi u)|}
+ \le\min\{1,(2^{\ell+1}\|u\|_\T)^{-1}\}
+\]
+by continuity at the integers. Summing in order of distance to the
+nearest integer gives the bound. With $j=|S|$, split the product
+into $j+1$ cosine runs. The arithmetic-geometric mean inequality
+bounds its summed magnitude by $(Ck/(j+1))^{j+1}$. Expand $v$ in
+Walsh characters, use Cauchy--Schwarz and
+$\sum_{j\le\delta k}\binom kj\le(e/\delta)^{\delta k}$.
+\end{proof}
+
+Multiplication by $(-1)^{s_2(x)}$ complements Walsh indices.
+On $p=2x+1$ this multiplier is $-(-1)^{s_2(p)}$.
+By \eqref{eq:mmr} the twisted $f$ has every cyclic Fourier coefficient
+$O(e^{-c_0 k})$. Pairing with low-degree polynomials in
+Lemma~\ref{lem:l1} proves \eqref{eq:hiedge} for sufficiently small
+$\delta_*$.
+
+For the low degrees choose $\delta=\delta_*$, $\eps=L\delta\log(1/\delta)$,
+$\tau=64\eps$, taking $L>4C_1/\log 2$ fixed and then $\delta$ small
+enough that $\eps<10^{-3}$, $2H_2(1024\eps)<1/5$ and
+$4\eps\log 2+\tfrac12\delta\log 2+32\eps\log(3/4)<0$.
+This is possible because $\delta/\eps\to0$. For a grid frequency $\alpha$,
+write $d(\alpha)$ for the number of transitions between consecutive
+digits in its terminating $k$-digit binary expansion after the point.
+Call $a/r$ admissible if its packet contains a frequency with
+$d(\alpha)<\tau k$.
+
+\begin{lemma}\label{lem:entropy}
+For each dyadic $2\le B\le P$ there are $O(B^{1/5})$ admissible
+fractions with $B\le r<2B$ and $r\le P$.
+\end{lemma}
+\begin{proof}
+Consider positions $s+1$ through $k-s-3$ in the binary expansion of
+$a/r$. This block of $K=k-2s-3$ digits has at most $\tau k+2$
+transitions. Indeed the translate $b/P$ has no effect on these
+positions. Multiplying the allowed error by $2^{k-s-3}$ gives at most
+$1/4$. Thus the block, viewed as an integer modulo $2^K$, changes by
+at most one. A carry or borrow flips a terminal constant run and
+changes at most two transitions.
+
+Divide this middle block into full subblocks of length
+$\ell=2\log_2 B+3$, discarding the remainder. There are at least
+$k/(4\ell)$ full subblocks as $B\le P$. For large $k$, at least half
+have at most $16\tau\ell$ transitions. At any one subblock position
+multiplication by the corresponding power of two permutes reduced
+residues for each odd denominator. Distinct fractions so obtained
+are separated by at least $1/(4B^2)>2^{-\ell}$, hence have distinct
+$\ell$-digit prefixes. With $H_2$ denoting binary entropy, at most
+\[
+ 2\sum_{i\le16\tau\ell}\binom{\ell-1}{i}
+ \le 2^{1+\ell H_2(16\tau)}
+\]
+such prefixes have the required sparsity. Count incidences between
+fractions and sparse subblocks, then divide by half the number of
+subblocks. This costs no factor for their possible locations. Taking
+$2H_2(16\tau)<1/5$ proves the claim.
+\end{proof}
+
+\subsection{Proof of the edge approximation}
+Outside all packets, Dirichlet approximation gives
+$|\alpha/2-b/q|\le P/(qM)$, with $(b,q)=1$ and $P<q\le M/P$.
+Indeed if $q\le P$, decomposing $2b/q$ into its dyadic and odd
+parts would put $\alpha$ in a packet. By \eqref{eq:vv},
+$|\cF(f-1)(m)|\ll k^4 P^{-1/2}$ there. The mean has no coefficient
+on this set. By Lemma~\ref{lem:l1}, cyclic Parseval and duality,
+the contribution of these frequencies to the low projection is
+$o(1)$ in norm by the choice of $L$.
+
+For a cyclic character $e(\alpha x)$ the squared magnitudes of its
+Walsh coefficients give a product probability law: bit $i$ is selected
+independently with probability $\sin^2(\pi 2^i\alpha)$. Each transition
+gives one bit with probability at least $1/2$. Applying Markov's
+inequality to $2^{-|S|}$ gives
+\[
+ \norm{L_\delta e(\alpha x)}_2^2\le 2^{\delta k}(3/4)^{d(\alpha)} .
+\]
+There are $O(P^4)$ grid points in all packets together. As
+$\norm{f-1}_1=O(1)$, the points there with at least $\tau k$
+transitions contribute
+$O(P^4 2^{\delta k/2}(3/4)^{\tau k/2})=o(1)$ in projected norm.
+Among the remaining grid points outside $\mathcal U_D$, the
+\emph{unprojected} squared norm for $f-1$ is, by Parseval and
+Lemmas~\ref{lem:packet} and \ref{lem:entropy}, at most
+\[
+ \ll\sum_{\substack{B=2^i,\ i\ge1\\2B>D}}B^{1/5-4/5}\ll D^{-3/5}.
+\]
+Overlapping packets can only increase this upper bound.
+
+To make the decomposition explicit, let $Q$ project onto the
+cyclic frequencies of $\mathcal U_D$. Then
+\[
+ f-S_D=Q(f-S_D)+(I-Q)(f-1)-(I-Q)(S_D-1).
+\]
+The preceding bounds apply to the middle term after Walsh projection,
+since restricting the minor and high-transition sets preserves the
+absolute-value estimates.
+Outside $\mathcal U_D$ the cyclic energy of $S_D-1$ is $o_D(1)$.
+For a fixed rational character of frequency $\xi$, the magnitude at
+$m$ is bounded by $\min(1,(2M\|\xi-m/M\|_\T)^{-1})$. Outside its
+packet the squared tail is $O(1/P)$ by summing inverse squares.
+Inside $\mathcal U_D$ use \eqref{eq:small} for $f-S_D$ directly.
+Combining the estimates proves \eqref{eq:edge}.
+
+\section{An atomic law at the spectral edge}\label{sec:atomic}
+
+We give the details leading to \eqref{eq:law} and the rate in
+Theorem~\ref{th:main}. For fixed $(r,a)$ write $H_0=H_{r,a}$ and
+$c_0=c_{r,a}$. Directly from the bits,
+\begin{equation}\label{eq:eigen}
+ \frac{TH_0(x)}{H_0(x)}
+ =\frac1k\sum_{i=0}^{k-1}
+  \left(\cos\frac{2\pi a2^{i+1}}r+
+   \mathrm i(-1)^{x_i}\sin\frac{2\pi a2^{i+1}}r\right).
+\end{equation}
+The real average differs from $c_0$ by $O_r(k^{-1})$ by periodicity.
+Independence of the bits gives $\norm{(T-c_0)H_0}_2=O_r(k^{-1/2})$.
+Thus $\phi(T)H_0=\phi(c_0)H_0+o_{L^2}(1)$ for each continuous $\phi$,
+by polynomial approximation. Distinct characters in the finite sum
+$S_D$ are asymptotically orthogonal by geometric summation.
+
+For $\phi$ as in Theorem~\ref{th:edge} we may now replace $f$ by
+$S_D$ in $\ip f{\phi(T)f}$ with limiting error $O(\norm\phi_\infty
+D^{-3/10})$. Indeed $\norm{L_{\delta_*}f}_2$ is bounded by
+Lemma~\ref{lem:sieve}, and \eqref{eq:edge} gives the same bound in
+limsup for $S_D$. The resulting limit at fixed $D$ is
+$\sum_{r\le D}\sum_a w_r\phi(c_{r,a})$. Applying the argument first
+to $|\phi|$ gives absolute convergence. This proves \eqref{eq:law}.
+
+\begin{corollary}\label{cor:thin}
+For some absolute $c>0$ and every sufficiently small fixed $t>0$,
+\[
+ \limsup_{k\to\infty}\sum_{1\le m\le tk} W_m
+ \ll \exp(-c/t).
+\]
+\end{corollary}
+\begin{proof}
+No string of identical binary digits of $a/r$, $r>1$ odd and
+reduced, can have length greater than $\log_2 r$. After the appropriate
+doubling the fraction would be closer than $1/r$ to an integer.
+In the periodic word, each transition gives an orbit point in
+$[1/4,3/4]$ with nonpositive cosine. Counting the wrap-around
+transition in the period therefore gives $1-c_{r,a}\ge 1/\log_2 r$.
+For $D=\lfloor2^{1/(4t)}\rfloor$, every nonconstant term of $S_D$
+has $c_{r,a}\le1-4t$. Hence by \eqref{eq:eigen},
+\[
+ \norm{\Pi_{[1-2t,1)}H_{r,a}}_2\le
+ \frac{\norm{(T-c_{r,a})H_{r,a}}_2}{2t}=o_{t,D}(1).
+\]
+The constant term is excluded exactly. Taking $k\to\infty$ with
+this fixed $D$ and $t\le\delta_*$, \eqref{eq:edge} bounds the limsup
+by $O(D^{-3/5})=O(\exp(-3(\log 2)/(20t)))$.
+\end{proof}
+
+This use of a fixed interval in \eqref{eq:edge}, followed by a second
+cutoff in the denominators, avoids an entropy loss in the exponent of
+Corollary~\ref{cor:thin}.
+
+\section{Passage to exact distances}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $0<t\le\delta_*$ be small and $tk\le m\le(1-t)k$.
+Write $l=\min(j,k-j)$. To sample $l$ positions uniformly, first
+choose $l$ disjoint pairs of positions uniformly, then choose one
+member of each pair independently and fairly. If a pair has opposite
+signs the conditional expectation vanishes. In the first
+$\min(l,\lfloor tk/4\rfloor)$ pairs there remain at least $tk/2$
+positions of either sign just before each draw. The conditional
+probability of opposite signs is at least $t/2$. Consequently
+\[
+ |P_j(m)|\le\exp\big(-\tfrac12t\min(l,\lfloor tk/4\rfloor)\big).
+\]
+For $3\le l\le\lfloor tk/4\rfloor$ use \eqref{eq:kraw} twice.
+Bounding $|P_l|$ first by
+$2|\lambda_m||P_{l-1}|+2(l/k)|P_{l-2}|$, and expanding $P_{l-1}$
+in the same way, yields
+\[
+ |P_j(m)|\ll(\lambda_m^2+l/k)\exp(-t(l-3)/2).
+\]
+Summation against $W_m$, using Lemma~\ref{lem:sieve} and
+$\sum_m W_m=O(k)$, bounds the middle contribution by
+$O((1+l)\exp(-t(l-3)/2))$. For $l>\lfloor tk/4\rfloor$ it is
+$O(k\exp(-c t^2 k))$. The constant term of $u_{k,j}=\sum_m W_mP_j(m)$
+is $(\E f)^2\to1$. The remaining ends contribute in limsup at most
+$O(\exp(-c/t))$ by Corollary~\ref{cor:thin} and \eqref{eq:hiedge}.
+
+For each sufficiently large fixed $J$ take $t=J^{-1/2}$. Maximizing
+the first bound over $l\ge J$ and absorbing the polynomial factor gives
+\eqref{eq:interior} for $u_{k,j}$. A fixed small $t$ gives a uniform
+bound for the finitely many smaller $J\ge3$. Equation~\eqref{eq:unweight}
+proves the result for $B_k$. Finally, any sequence in the theorem
+eventually belongs to every fixed interior range. Let $J\to\infty$.
+\end{proof}
+
+\subsection{Fixed distances}
+For fixed $j\ge3$, uniformly over the levels, \eqref{eq:kraw} gives
+\begin{equation}\label{eq:replace}
+ P_j(m)=\lambda_m^j+O_j\big(k^{-1}|\lambda_m|^{j-2}+k^{-2}\big).
+\end{equation}
+This follows from the coefficient estimates in
+Section~\ref{sec:local}, whose induction also applies to odd $j$. Since
+$\sum W_m|\lambda_m|\ll\sqrt k$ by Lemma~\ref{lem:sieve}, the
+summed error in \eqref{eq:replace} is $o(1)$, also with a factor
+$(-1)^m$. This accounts for the exclusion of $j=2$, where the
+constant correction can have a nonvanishing sum.
+
+\begin{lemma}\label{lem:mom}
+For each fixed $l\ge0$,
+\[
+ \ip{H_{r,a}}{T^l f}\ \longrightarrow\
+ c_{r,a}^l\,\mu(r)/\varphi(r).
+\]
+\end{lemma}
+\begin{proof}
+For $l=0$ this is the prime number theorem in fixed progressions and
+the Ramanujan sum at a unit. In \eqref{eq:eigen} the imaginary part
+exceeds $k^{-1/4}$ in absolute value on a set of probability
+$O(e^{-c\sqrt k})$, by the exponential moment inequality
+$\cosh u\le e^{u^2/2}$. The nonnegative function $T^l f$ has mean
+$O(1)$ and supremum $O(k)$. Pairing it with $(T-c_{r,a})H_{r,a}$
+therefore costs $o(1)$, even though $\norm f_2$ grows. Induct on $l$
+using self-adjointness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Write $v=f-S_D$. For fixed $D$ and $l\ge0$,
+Lemma~\ref{lem:mom} and \eqref{eq:eigen} show that
+$\ip{H_{r,a}}{T^l v}=o_D(1)$ for $r\le D$. Thus
+\[
+ \norm{Tf}_2^2=\norm{Tv}_2^2+\sum_{r\le D}\sum_a w_r c_{r,a}^2+o_D(1).
+\]
+This proves absolute convergence for all $b_l$ with $l\ge2$ and
+bounds $\limsup_k\norm{Tv}_2^2$ independently of $D$.
+The complement obeys
+$RH_{r,a}=e(2Ma/r)\overline{H_{r,a}}$.
+Expand $f=S_D+v$, use the preceding orthogonality for the cross
+terms and \eqref{eq:replace} for the shells. This gives
+\begin{align*}
+ u_{k,j}&=\ip v{T^jv}+\sum_{r\le D}\sum_a w_r c_{r,a}^j+o_D(1),\\
+ u_{k,k-j}&=\ip v{RT^jv}+\sum_{r\le D}\sum_a w_r c_{r,a}^{j+1}+o_D(1).
+\end{align*}
+In the second line the initial phase is $e(2Ma/r)$. As $2M$ is a
+power of two, averaging within each doubling orbit leaves the sum
+unchanged. Pairing conjugate orbits replaces the phase by $c_{r,a}$.
+
+For the low end of $v$ use \eqref{eq:edge}. At the high end use
+\eqref{eq:hiedge} and the fact that $c_{r,a}\ge-1/2$:
+averaging $\cos(2x)=2\cos^2 x-1$ around an orbit gives
+$c_{r,a}\ge2c_{r,a}^2-1$. Hence the high projection of every fixed
+$S_D$ tends to zero by \eqref{eq:eigen}. In the middle,
+$|\lambda_m|^j\le(1-2\delta_*)^{j-2}\lambda_m^2$. Each residual inner
+product is therefore bounded in limsup by
+$O(D^{-3/5}+(1-2\delta_*)^{j-2})$. Let $D$ tend to infinity and use
+\eqref{eq:unweight}. When $j$ is even, $\ip v{T^jv}\ge0$. Keeping
+just $r=1,3$ in the positive series gives
+$1+2(1/4)(-1/2)^j$, as asserted.
+\end{proof}
+
+\section{A finite check and the boundary of the argument}
+One can check the normalization without any estimates on primes.
+Let $I$ be the indicator of the odd prime words. The unnormalized
+Walsh transform of the squared unnormalized Walsh transform of $I$,
+divided by $M$, gives the number of ordered pairs for every XOR mask.
+Grouping masks by weight gives $N_k(j)$. The counts at $k=3$, in order of increasing distance,
+are $(5,8,8,4)$. The diagonal counts the primes themselves, and all
+counts sum to the square of that number. The accompanying program
+checks both identities and compares the transform with direct
+enumeration for $3\le k\le12$. A separate check of Section~\ref{sec:local}
+counts pairs by both residues modulo three and their distance.
+It verifies the exact ratio at every even $4\le j\le\min(k,12)$
+through $k=128$, with direct enumeration through $k=8$.
+
+For comparison, the finite sum for $b_4$ through $r=511$ is
+$1.0348074006431$ rounded down. To reproduce it using integers,
+let $Y_r$ be the multiset of $\pm2^i\bmod r$ for $0\le i<o_r$.
+For $r>1$ the numerator of the fourth moment is a sum of Ramanujan
+sums:
+\[
+ \sum_a c_{r,a}^4=
+ \frac{1}{(2o_r)^4}\sum_{y_1,\ldots,y_4\in Y_r}
+ \sum_{d\mid(r,y_1+\cdots+y_4)}d\,\mu(r/d).
+\]
+The program counts pair sums modulo each divisor, then pairs opposite
+classes. The truncation gives a lower bound only. No estimate of
+the remaining tail is used.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $N_k(4)$ & $N_k(k/2)$ & $B_k(4)$ & $B_k(k/2)$ & $B_k(k)$\\
+\midrule
+ 8 & 2\,588 & 2\,588 & 1.4051 & 1.4051 & 0.8361\\
+12 & 133\,022 & 241\,146 & 1.3318 & 1.2934 & 0.7533\\
+16 & 4\,321\,128 & 29\,515\,126 & 1.2576 & 1.2147 & 0.7935\\
+20 & 115\,857\,482 & 4\,268\,669\,300 & 1.2080 & 1.1671 & 0.7548\\
+22 & 574\,429\,246 & 53\,507\,147\,212 & 1.1896 & 1.1491 & 0.7553\\
+\bottomrule
+\end{tabular}
+\end{center}
+The normalization uses the leading term for the prime density, not
+the observed density. The finite values include the resulting
+lower-order bias. They serve as checks on counting conventions.
+
+For a comparison on the weighted scale, define
+$b_j(D)=\sum_{r\le D}\sum_a w_r c_{r,a}^j$. At $k=20$ the two ends
+give the following rounded values. The last two columns compare the
+complementary shell with the next power, as in Theorem~\ref{th:fixed}.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$&$u_{20,j}$&$b_j(4001)$&$u_{20,20-j}$&$b_{j+1}(4001)$\\
+\midrule
+3&0.93258&0.93353&1.03082&1.03496\\
+4&1.02997&1.03496&0.98205&0.98437\\
+5&0.98234&0.98437&1.00681&1.00822\\
+6&1.00699&1.00822&0.99440&0.99616\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the XOR calculation uses $f$ in place of $I$. The real part of
+the cyclic Fourier transform of the uniform measure on the orbit of
+$1\bmod r$ gives the $c_{r,a}$. For example $b_4(1001)$ rounds to
+$1.03487$. Agreement between finite truncations gives no error bound
+for the infinite tail. Likewise the differences in the table cannot
+test whether the residual for fixed $j$ tends to zero.
+
+A normalization check is available at the first power if terms are
+grouped by denominator. Multiplication by two permutes the units, so
+$\sum_a c_{r,a}=\mu(r)$ by the Ramanujan sum. Hence
+\[
+ \lim_{D\to\infty} b_1(D)
+ =\sum_{r\ {\rm odd}}\frac{\mu(r)}{\varphi(r)^2}
+ =\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+The grouped series converges absolutely. This calculation gives no
+prime-pair asymptotic at distance one or at the complementary endpoint.
+
+At distance $k$ the mask is unique. Thus even a positive lower bound
+for $B_k(k)$ for all sufficiently large $k$ would imply binary
+Goldbach for all sufficiently large powers of two. The complementary
+estimate in Theorem~\ref{th:fixed} requires $j\ge3$ and gives no
+control at $j=0$.
+A different issue arises already at distance four: identifying
+the full limiting contribution outside the rational frequencies
+would decide whether the lower bound $b_4$ is sharp.
+
+\section*{Provenance and verification}
+The motivating question on antipodal noise for primes comes from the
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs}{\texttt{goldbach-proofs} project}.
+Haruka, an AI research assistant, developed the initial shell estimates,
+the packet method and the rational approximation at fixed spectral width.
+GPT-based assistants in Codex developed the spectral measure formulation
+and the second cutoff giving \eqref{eq:interior}, reviewed the arguments,
+prepared the numerical checks and wrote this manuscript.
+The Lean supplement includes the earlier endpoint implications.
+\texttt{ExactShell} proves the exact weighted prime-pair expansion,
+Parseval, the recurrence and the limit of the constant level.
+\texttt{ShortMiddle} and \texttt{LongMiddle} bound the kernels and
+their sums over middle levels. The latter uses recurrence and
+duality in place of random pairings. \texttt{SpectralCutoff}
+proves an abstract orbit bound, a real projection inequality and a
+conditional passage to an upper limit. \texttt{FourthShell} proves
+the fourth kernel bound and reduces the $33/32$ lower bound for the
+ordered count to three limiting inner products. The test function
+and its three limits remain to be formalized. The sieve, prime estimates
+on packets, limiting law, two-sided removal of weights and final prime-pair
+asymptotics are not certified by these checks. This draft has not
+undergone external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Bourgain}
+J. Bourgain, \emph{Monotone Boolean functions capture their primes},
+\href{https://arxiv.org/abs/1211.6760}{arXiv:1211.6760}.
+\bibitem{BW}
+J. Bourgain, \emph{Moebius--Walsh correlation bounds and an estimate of
+Mauduit and Rivat}, \href{https://arxiv.org/abs/1109.2784}{arXiv:1109.2784}.
+\bibitem{Dav}
+H. Davenport, \emph{Multiplicative Number Theory}, second edition,
+revised by H. L. Montgomery, Graduate Texts in Mathematics 74,
+Springer, 1980. \href{https://doi.org/10.1007/978-1-4757-5927-3}{doi:10.1007/978-1-4757-5927-3}.
+\bibitem{Erdos}
+P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1950-07.pdf}{\emph{On
+integers of the form $2^k+p$ and some related problems}} (1950).
+\bibitem{Ga}
+P.~X. Gallagher, \emph{Primes and powers of 2}, Invent. Math.
+\textbf{29} (1975), 125--142.
+\href{https://doi.org/10.1007/BF01390190}{doi:10.1007/BF01390190}.
+\bibitem{HP}
+D.~R. Heath-Brown and J.-C. Puchta,
+\emph{Integers represented as a sum of primes and powers of two},
+Asian J. Math. \textbf{6} (2002), 535--566.
+\href{https://arxiv.org/abs/math/0201299}{arXiv:math/0201299}.
+\bibitem{Green}
+B. Green, \emph{On (not) computing the M\"obius function using bounded
+depth circuits}, \href{https://arxiv.org/abs/1103.4991}{arXiv:1103.4991}.
+\bibitem{MMR}
+B. Martin, C. Mauduit and J. Rivat,
+\emph{Th\'eor\`eme des nombres premiers pour les fonctions digitales},
+Acta Arith. \textbf{165} (2014), 11--45.
+\href{https://doi.org/10.4064/aa165-1-2}{doi:10.4064/aa165-1-2}.
+\bibitem{SLS}
+M. Shi, F. Luca and P. Sol\'e, \emph{On the proximity of large primes},
+\href{https://arxiv.org/abs/1711.05793}{arXiv:1711.05793}.
+\bibitem{TZ}
+J. Thorner and A. Zaman, \emph{Refinements to the prime number theorem
+for arithmetic progressions},
+\href{https://doi.org/10.1007/s00209-023-03414-3}{Math. Z. \textbf{306} (2024), no.~3, Article 54},
+\href{https://arxiv.org/abs/2108.10878v2}{arXiv:2108.10878v2}.
+\bibitem{ZK}
+P. Zorin-Kranich, \emph{Variation estimates for averages along primes and
+polynomials},
+\href{https://doi.org/10.1016/j.jfa.2014.10.018}{J. Funct. Anal.
+\textbf{268} (2015), 210--238},
+\href{https://arxiv.org/abs/1403.4085}{arXiv:1403.4085}.
+\end{thebibliography}
+\end{document}

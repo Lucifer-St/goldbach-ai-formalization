@@ -1,0 +1,6 @@
+q=3 class_counts=OK AP=6 transverse_triples=18
+q=9 class_counts=OK AP=72 transverse_triples=4536
+q=27 class_counts=OK AP=702 transverse_triples=17550
+q=81 class_counts=OK AP=6480 transverse_triples=0
+q=243 class_counts=OK AP=0 transverse_triples=0
+q=729 class_counts=OK AP=0 transverse_triples=0

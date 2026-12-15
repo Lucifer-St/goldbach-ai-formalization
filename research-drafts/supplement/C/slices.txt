@@ -1,0 +1,7 @@
+q=3 modulus=X^1+[1]_3 targets=9 slices=27 OK
+q=9 modulus=X^2+[1]_3 targets=81 slices=729 OK
+q=27 modulus=X^3+[7]_3 targets=729 slices=19683 OK
+q=81 modulus=X^4+[5]_3 targets=6561 slices=531441 OK
+q=243 modulus=X^5+[7]_3 targets=486 slices=118098 OK
+q=729 modulus=X^6+[5]_3 targets=729 slices=531441 OK
+Total targets: 8595 total slices: 1201419
